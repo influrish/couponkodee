@@ -97,7 +97,7 @@ export default async function CouponsPage() {
       <div className="container py-8">
         {/* Page Header */}
         <section className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Scissors className="h-3.5 w-3.5" />
             Promo Codes &amp; Vouchers
           </div>
@@ -112,7 +112,7 @@ export default async function CouponsPage() {
         {/* Popular Stores for Coupons */}
         <section className="mb-8">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-semibold tracking-normal text-slate-500">
               Top Stores with Active Codes:
             </span>
             <Link

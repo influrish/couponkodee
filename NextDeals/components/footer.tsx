@@ -215,7 +215,7 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
               />
               
               <div className="mt-1">
-                <span className={`inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border ${themeConfig.taglineBg}`}>
+                <span className={`inline-block text-xs font-semibold tracking-normal px-2.5 py-0.5 rounded-md border ${themeConfig.taglineBg}`}>
                   {isCashbackEnabled
                     ? (brand.tagline || "The Smart Savings & Cashback Hub")
                     : (brand.tagline || "The Smart Savings & Cashback Hub").replace(/&?\s*Cashback/gi, "& Deals").replace(/Cashback/gi, "Deals")}
@@ -237,7 +237,7 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
           {/* DYNAMIC MIDDLE COLUMNS (Defaults to: Our Company, Important Links, Explore) */}
           {columns.map((col, idx) => (
             <div key={`${col.title}-${idx}`} className="space-y-3.5">
-              <h3 className={`text-sm font-bold uppercase tracking-wider ${themeConfig.heading}`}>
+              <h3 className={`text-sm font-semibold tracking-normal ${themeConfig.heading}`}>
                 {col.title}
               </h3>
               <ul className="space-y-2 text-xs">
@@ -260,7 +260,7 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
           {/* COLUMN 5: Follow Us (Conditional) */}
           {showSocialLinks && (
             <div className="space-y-3.5">
-              <h3 className={`text-sm font-bold uppercase tracking-wider ${themeConfig.heading}`}>
+              <h3 className={`text-sm font-semibold tracking-normal ${themeConfig.heading}`}>
                 Follow Us
               </h3>
               <p className={`text-xs leading-relaxed ${themeConfig.muted}`}>

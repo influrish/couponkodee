@@ -334,7 +334,7 @@ export function HomeDynamicContent({
                   <CircleDollarSign className="h-7 w-7 sm:h-8 sm:w-8 text-emerald-300" />
                 </div>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-emerald-200 text-xs font-semibold tracking-normal mb-2">
                     <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
                     Maximize Your Savings in {country.currency} {country.currencyCode}
                   </span>

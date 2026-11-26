@@ -94,7 +94,7 @@ export function CashbackExplorer({ stores }: CashbackExplorerProps) {
 
       {/* Country / Region Bar */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar justify-start sm:justify-center">
-        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0 mr-1.5 flex items-center gap-1">
+        <span className="text-xs font-semibold text-slate-500 tracking-normal shrink-0 mr-1.5 flex items-center gap-1">
           <Globe className="h-3.5 w-3.5 text-emerald-600" /> Country / Region:
         </span>
         {COUNTRIES.map((c) => {
@@ -265,7 +265,7 @@ export function CashbackExplorer({ stores }: CashbackExplorerProps) {
                         {store.cashbackRate || "Earn Cashback"}
                       </span>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-semibold tracking-normal text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                       Real Cash
                     </span>
                   </div>

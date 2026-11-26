@@ -46,7 +46,7 @@ export default async function StoresPage({
       <div className="container py-8">
         {/* 2. All Stores Title + Short Description */}
         <section className="mb-8 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Sparkles className="h-3.5 w-3.5" />
             Complete Store Directory
           </div>

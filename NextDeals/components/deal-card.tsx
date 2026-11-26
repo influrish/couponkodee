@@ -65,7 +65,7 @@ function DealCardContent({ product }: DealCardProps) {
   return (
     <article
       onClick={handleCardClick}
-      className="group flex flex-col justify-between h-full p-3 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 shadow-2xs hover:shadow-lg hover:shadow-purple-950/5 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+      className="group surface-card flex flex-col justify-between h-full p-3 sm:p-5 cursor-pointer"
     >
       <div className="flex-1 flex flex-col">
         {/* ==================== MOBILE LAYOUT (< 640px) ==================== */}
@@ -110,7 +110,7 @@ function DealCardContent({ product }: DealCardProps) {
           <div className="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               {logo && !logoError ? (
-                <span className="h-11 w-11 rounded-xl bg-white border border-slate-200/90 overflow-hidden flex items-center justify-center p-1.5 shadow-2xs shrink-0 group-hover:border-purple-200 transition-colors">
+                <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={logo}

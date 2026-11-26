@@ -250,7 +250,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {/* Category Header Banner */}
         <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm mb-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
               <ShoppingBag className="h-3.5 w-3.5" />
               Category Hub
             </div>
@@ -285,7 +285,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <section className="mb-12">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
+                <p className="text-xs font-semibold tracking-normal text-purple-700">
                   TOP BRANDS
                 </p>
                 <h2 className="text-xl font-extrabold text-slate-900">
@@ -383,7 +383,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {categoryCashbackStores.length > 0 && (
           <section className="mb-12">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <p className="text-xs font-semibold tracking-normal text-emerald-700">
                 MAXIMIZE REWARDS
               </p>
               <h2 className="text-xl font-extrabold text-slate-900">
@@ -463,7 +463,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {/* 3. COUPONS & DEALS IN THIS CATEGORY */}
         <section>
           <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
+            <p className="text-xs font-semibold tracking-normal text-purple-700">
               HANDPICKED &amp; VERIFIED
             </p>
             <h2 className="text-xl font-extrabold text-slate-900">

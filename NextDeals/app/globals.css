@@ -156,6 +156,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .surface-card, .surface-card:hover, .store-card, .store-card:hover, .step-card, .step-card:hover { transition: none; transform: none; }
     html .brand-ticker-track { animation: none !important; }
   }
 }
@@ -191,8 +192,7 @@
     font-size: var(--text-xs);
     line-height: var(--leading-xs);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
+    letter-spacing: var(--tracking-normal);
   }
 
   .section-link {
@@ -264,6 +264,29 @@
     font-weight: var(--weight-extrabold);
     font-size: var(--text-xl);
     overflow: hidden;
+  }
+
+  /* One surface for every offer card (coupon, deal, store offer, cashback). */
+  .surface-card {
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+  .surface-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+  }
+  .surface-card--static:hover {
+    transform: none;
+  }
+  .surface-logo {
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 2px);
+    background: #ffffff;
   }
 
   .step-card {

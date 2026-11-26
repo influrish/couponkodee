@@ -123,7 +123,7 @@ export default async function CategoriesPage() {
       <div className="container py-8">
         {/* Header */}
         <section className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Sparkles className="h-3.5 w-3.5" />
             Explore by Department
           </div>
@@ -212,7 +212,7 @@ export default async function CategoriesPage() {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`w-2.5 h-2.5 rounded-full ${cat.badgeColor}`} />
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <span className="text-xs font-semibold tracking-normal text-slate-500">
                         Department
                       </span>
                     </div>
@@ -232,7 +232,7 @@ export default async function CategoriesPage() {
 
                 {/* Popular Stores in this Category */}
                 <div className="mb-6">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2.5">
+                  <span className="text-xs font-semibold text-slate-500 tracking-normal block mb-2.5">
                     Popular Stores:
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
@@ -266,7 +266,7 @@ export default async function CategoriesPage() {
                 {/* Top 2 Offers */}
                 {categoryOffers.length > 0 && (
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-3">
+                    <span className="text-xs font-semibold text-slate-500 tracking-normal block mb-3">
                       Top Verified Deals:
                     </span>
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">

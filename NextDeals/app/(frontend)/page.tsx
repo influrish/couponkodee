@@ -274,7 +274,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section id="categories" className="section-block section-block--tight">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">SHOP BY INTEREST</p>
+              <p className="section-kicker">Shop by interest</p>
               <h2>Top Categories</h2>
             </div>
             <Link href="/categories" className="section-link hidden sm:inline-flex">
@@ -324,7 +324,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* 7. HOW IT WORKS (Configurable in Admin) */}
         <section id="how-it-works" className="section-block">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">{siteSettings.howItWorks.kicker || "EASY AS 1, 2, 3"}</p>
+            <p className="section-kicker justify-center">{siteSettings.howItWorks.kicker || "Easy as 1, 2, 3"}</p>
             <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
               {siteSettings.howItWorks.title}
             </h2>
@@ -374,7 +374,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* 8. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
         <section id="faqs" className="section-block">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">GOT QUESTIONS?</p>
+            <p className="section-kicker justify-center">Got questions?</p>
             <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
               {siteSettings.faqs.title}
             </h2>

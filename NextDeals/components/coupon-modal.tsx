@@ -142,7 +142,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-200">
+                <span className="text-xs font-semibold tracking-normal text-purple-200">
                   {coupon.merchant}
                 </span>
                 {coupon.isVerified !== false && (
@@ -174,7 +174,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
           {hasCode ? (
             /* Highlighted Coupon Box */
             <div className="rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50/90 to-indigo-50/60 p-4 sm:p-5 relative overflow-hidden text-center shadow-xs">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-700 mb-2">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold tracking-normal text-purple-700 mb-2">
                 <Scissors className="h-3.5 w-3.5 rotate-[-45deg]" />
                 <span>Copy and paste this code at checkout</span>
               </div>
@@ -218,7 +218,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
           ) : (
             /* Direct Deal Box */
             <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/90 to-teal-50/60 p-4 sm:p-5 relative overflow-hidden text-center shadow-xs">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold tracking-normal text-emerald-700 mb-1">
                 <Zap className="h-3.5 w-3.5" />
                 <span>Direct Deal • No Promo Code Needed</span>
               </div>

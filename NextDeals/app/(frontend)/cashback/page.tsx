@@ -93,7 +93,7 @@ export default async function CashbackPage() {
         {/* 1. HERO CASHBACK BANNER */}
         <section className="mb-10 rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-700 to-emerald-800 p-6 sm:p-10 md:p-12 text-white shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-900/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-200 mb-4 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-900/50 px-3.5 py-1 text-xs font-semibold tracking-normal text-emerald-200 mb-4 backdrop-blur-sm">
               <Zap className="h-3.5 w-3.5" />
               Real Bank-Transferable Money
             </div>
@@ -122,7 +122,7 @@ export default async function CashbackPage() {
         {/* 2. HOW CASHBACK WORKS (4 Simple Steps) */}
         <section className="mb-12">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <p className="text-xs font-semibold tracking-normal text-emerald-700">
               EASY AS 1, 2, 3, 4
             </p>
             <h2 className="text-2xl font-black text-slate-900 mt-1">
@@ -181,7 +181,7 @@ export default async function CashbackPage() {
           <section className="mb-12">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <p className="text-xs font-semibold tracking-normal text-emerald-700">
                   TOP OFFERS
                 </p>
                 <h2 className="text-xl font-extrabold text-slate-900">
@@ -201,7 +201,7 @@ export default async function CashbackPage() {
         {/* 4. CASHBACK STORES EXPLORER */}
         <section className="mb-14">
           <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <p className="text-xs font-semibold tracking-normal text-emerald-700">
               EXPLORE PARTNERS
             </p>
             <h2 className="text-2xl font-extrabold text-slate-900">
@@ -218,7 +218,7 @@ export default async function CashbackPage() {
         {/* 5. FREQUENTLY ASKED QUESTIONS */}
         <section className="max-w-3xl mx-auto pt-6 border-t border-slate-200">
           <div className="text-center mb-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
+            <p className="text-xs font-semibold tracking-normal text-purple-700">
               HAVE QUESTIONS?
             </p>
             <h2 className="text-2xl font-black text-slate-900 mt-1">

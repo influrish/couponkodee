@@ -173,7 +173,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
         >
           <div className="container flex items-center justify-center gap-2 flex-wrap">
             {announcement.badge && (
-              <span className="bg-white/20 text-white px-2 py-0.5 rounded-full text-xs uppercase font-bold tracking-wider">
+              <span className="bg-white/20 text-white px-2 py-0.5 rounded-full text-xs font-semibold tracking-normal">
                 {announcement.badge}
               </span>
             )}
@@ -237,7 +237,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   {item.label}
                   {item.badge && (
                     <span
-                      className={`rounded-full text-xs px-2 py-0.5 font-bold uppercase tracking-wider ${
+                      className={`rounded-full text-xs px-2 py-0.5 font-semibold tracking-normal ${
                         item.isCashback
                           ? "bg-emerald-100 text-emerald-800"
                           : "bg-purple-100 text-purple-800"

@@ -217,7 +217,7 @@ function SignUpForm() {
                 {/* Sign Up Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Full Name
                     </label>
                     <div className="relative flex items-center">
@@ -234,7 +234,7 @@ function SignUpForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Email Address
                     </label>
                     <div className="relative flex items-center">
@@ -251,7 +251,7 @@ function SignUpForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Password (min. 6 characters)
                     </label>
                     <div className="relative flex items-center">

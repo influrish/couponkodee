@@ -238,7 +238,7 @@ export default async function StorePage({ params }: StorePageProps) {
                   <CircleDollarSign className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-emerald-900/40 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+                  <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-emerald-900/40 px-2.5 py-0.5 text-xs font-semibold tracking-normal text-emerald-200">
                     <Zap className="h-3 w-3" /> Extra savings
                   </div>
                   <h2 className="text-lg font-extrabold sm:text-xl">

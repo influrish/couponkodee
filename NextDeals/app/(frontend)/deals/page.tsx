@@ -103,7 +103,7 @@ export default async function DealsPage({
       <div className="container py-8">
         {/* Page Header */}
         <section className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Flame className="h-3.5 w-3.5" />
             Top Price Drops &amp; Offers
           </div>
@@ -118,7 +118,7 @@ export default async function DealsPage({
         {/* Popular Stores Quick Strip */}
         <section className="mb-8">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-semibold tracking-normal text-slate-500">
               Popular Stores for Deals:
             </span>
             <Link

@@ -240,7 +240,7 @@ function CashbackCardContent({ offer }: CashbackCardProps) {
   const minSpend = spendMatch ? spendMatch[1] : "₹250"
 
   return (
-    <article className="group relative flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 lg:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_40px_rgba(79,70,229,0.12)] hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-300 overflow-hidden">
+    <article className="group surface-card surface-card--static relative flex flex-col justify-between p-4 sm:p-6 overflow-hidden">
       {/* Subtle ambient lilac corner glow */}
       <div className="pointer-events-none absolute -top-16 -right-16 w-52 h-52 rounded-full bg-purple-500/5 blur-3xl group-hover:bg-purple-500/10 transition-colors" />
 
