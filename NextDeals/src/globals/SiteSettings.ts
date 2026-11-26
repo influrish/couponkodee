@@ -151,7 +151,7 @@ export const SiteSettings: GlobalConfig = {
         {
           name: "kicker",
           type: "text",
-          defaultValue: "EASY AS 1, 2, 3",
+          defaultValue: "Easy as 1, 2, 3",
         },
         {
           name: "title",

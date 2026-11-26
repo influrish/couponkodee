@@ -392,7 +392,7 @@ export function HomeDynamicContent({
         <section id="deals" className="section-block">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">DON&apos;T MISS OUT IN {country.code}</p>
+              <p className="section-kicker">{country.code === "GLOBAL" ? "Today\u2019s deals" : `Today\u2019s deals in ${country.name}`}</p>
               <h2>{searchTerm ? `Deals for “${searchTerm}”` : `Trending Deals of the Day (${country.name})`}</h2>
             </div>
             <Link href="/deals" className="section-link hidden sm:inline-flex">

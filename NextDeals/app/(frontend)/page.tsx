@@ -120,8 +120,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       a: isCashbackEnabled ? faq.a : faq.a.replace(/,\s*or earn cashback/gi, "").replace(/or earn cashback/gi, ""),
     }))
   const knownQuestions = new Set(cmsFaqs.map((faq) => faq.q.trim().toLowerCase()))
+  // A default that asks the same thing as a CMS question in different words is skipped too.
+  const FREE_TO_USE = /free to use/i
+  const cmsCoversFreeToUse = cmsFaqs.some((faq) => FREE_TO_USE.test(faq.q))
   const defaultFaqs = PAGE_FAQS.home(metaContext)
     .filter((faq) => !knownQuestions.has(faq.question.trim().toLowerCase()))
+    .filter((faq) => !(cmsCoversFreeToUse && FREE_TO_USE.test(faq.question)))
     .map((faq) => ({ q: faq.question, a: faq.answer }))
   const visibleFaqs = [...cmsFaqs, ...defaultFaqs.slice(0, Math.max(0, MIN_HOME_FAQS - cmsFaqs.length))]
 
@@ -315,7 +319,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden flex items-center justify-center p-0 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1 group-hover:shadow-[0_10px_25px_rgba(124,58,237,0.18)]">
                     <img
                       src={imgUrl}
-                      alt={category.name}
+                      alt=""
                       width={112}
                       height={112}
                       className="w-full h-full object-contain select-none transition-transform duration-300 group-hover:scale-105"

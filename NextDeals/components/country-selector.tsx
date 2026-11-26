@@ -66,7 +66,7 @@ export function CountrySelector({
           onClick={() => setIsOpen(!isOpen)}
           className="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-purple-50/90 to-indigo-50/70 border border-purple-200/90 hover:border-purple-400 hover:shadow-xs transition-all text-left"
           title={`Current Region: ${country.name} (${country.code}) - Click to change`}
-          aria-label="Select Country or Region"
+          aria-label={`Region: ${country.name}. Select country or region`}
         >
           <div className="flex items-center gap-3 min-w-0">
             <CountryFlag code={country.code} size="lg" />
@@ -100,7 +100,7 @@ export function CountrySelector({
             compact ? "px-2.5 py-1.5" : "px-3.5 py-1.5"
           }`}
           title="Regions - Click to switch"
-          aria-label="Select Country or Region"
+          aria-label="Regions: select country or region"
         >
           <span>Regions</span>
           <ChevronDown

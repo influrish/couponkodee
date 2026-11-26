@@ -275,6 +275,7 @@ export function DealsExplorer({ initialOffers, stores, initialSearch = "" }: Dea
       {/* 5. Offers Grid */}
       {filteredOffers.length > 0 ? (
         <>
+          <h2 className="sr-only">Deals</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {visibleOffers.map((offer) => (
               <StoreOfferCard key={offer.id} offer={offer} />
