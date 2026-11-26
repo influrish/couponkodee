@@ -251,15 +251,20 @@ export function HomeDynamicContent({
                       <strong className="truncate group-hover:text-purple-700 transition-colors">
                         {store.name}
                       </strong>
-                      <span className="text-xs font-bold text-emerald-600 truncate mt-0.5 block">
-                        {isCashbackEnabled ? (store.cashbackRate || "Verified Coupons") : "Verified Coupons"}
-                      </span>
                       {(() => {
+                        // Only promise "Verified Coupons" when the store has live offers to show.
                         const count = getOfferCount(store)
                         return (
-                          <small className="text-slate-500 font-semibold whitespace-nowrap block mt-0.5">
-                            {count} {count === 1 ? "live offer" : "live offers"}
-                          </small>
+                          <>
+                            {count > 0 && (
+                              <span className="text-xs font-semibold text-emerald-700 truncate mt-0.5 block">
+                                {isCashbackEnabled ? (store.cashbackRate || "Verified Coupons") : "Verified Coupons"}
+                              </span>
+                            )}
+                            <small className="text-slate-500 font-medium whitespace-nowrap block mt-0.5">
+                              {formatOfferCount(count)}
+                            </small>
+                          </>
                         )
                       })()}
                     </div>
