@@ -4,6 +4,8 @@ vi.mock("@/lib/db-stores", () => ({
   getDbStores: vi.fn().mockResolvedValue([{ slug: "amazon" }, { slug: "nike" }]),
 }))
 
+vi.mock("@/lib/cms-settings", () => ({ getCashbackVisibility: vi.fn().mockResolvedValue(false) }))
+
 import robots from "@/app/robots"
 import sitemap from "@/app/sitemap"
 import { buildSiteGraph } from "@/lib/structured-data"
@@ -23,6 +25,7 @@ describe("sitemap", () => {
     const urls = entries.map((e) => e.url)
     expect(urls.some((u) => u.endsWith("/us/store/amazon"))).toBe(true)
     expect(urls.some((u) => u.endsWith("/global/store/nike"))).toBe(true)
+    expect(urls.some((u) => u.endsWith("/cashback"))).toBe(false)
     expect(new Set(urls).size).toBe(urls.length)
     const alternates = entries[0].alternates?.languages as Record<string, string>
     expect(alternates["x-default"]).toContain("/global")
