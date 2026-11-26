@@ -1,0 +1,22 @@
+# CouponKodee
+
+> CouponKodee is a coupon, deals and cashback website. It lists coupon codes, price drops and store offers from online retailers for shoppers in India, the US, the UK, the UAE, Canada, Australia, Singapore, and Germany and the EU. Links to stores are affiliate links: the site may earn a commission when you buy, at no extra cost to you.
+
+Each country has its own pages under a region prefix: /in, /us, /uk, /ae, /ca, /au, /sg, /de, and /global for all regions.
+
+## Main pages
+
+- [Coupon codes](https://couponkodee.com/global/coupons): coupon and promo codes with their conditions
+- [Deals](https://couponkodee.com/global/deals): current price drops and sales
+- [Stores](https://couponkodee.com/global/stores): directory of stores, each with its live offers
+- [Categories](https://couponkodee.com/global/categories): offers grouped by what you want to buy
+
+## Guides
+
+- [All guides](https://couponkodee.com/global/guides): explainers on how coupon codes work, why codes fail, how to compare deals and how coupon sites earn money
+
+## About the site
+
+- [Affiliate disclosure](https://couponkodee.com/global/affiliate-disclosure): how links and commission work
+- [FAQs](https://couponkodee.com/global/faqs)
+- [Contact](https://couponkodee.com/global/contact)

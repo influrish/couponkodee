@@ -39,7 +39,16 @@ export function buildMetaContext(region: string, cashback: boolean): MetaContext
     stores: isGlobal ? "" : joinNames((country?.popularStores ?? []).slice(0, 3)),
     isGlobal,
     cashback,
+    countryCode: code,
+    countryName: isGlobal ? "all supported regions" : (country?.name ?? ""),
+    currency: isGlobal || !country ? "" : `${country.currencyCode} (${country.currency})`,
   }
+}
+
+/** Wording context for the current request's region, used by page copy. */
+export async function getRequestMetaContext(cashback: boolean): Promise<MetaContext> {
+  const region = (await headers()).get("x-region") || DEFAULT_REGION
+  return buildMetaContext(region, cashback)
 }
 
 /** Title, description and social preview for a page in one region. Canonical and hreflang come from the layout. */

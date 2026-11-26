@@ -2,6 +2,12 @@ import Link from "@/components/localized-link"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
+import { JsonLd } from "@/components/json-ld"
+import { RelatedGuides } from "@/components/related-guides"
+import { SeoCopyBlock } from "@/components/seo-copy-block"
+import { getRequestMetaContext } from "@/lib/seo-meta"
+import { PAGE_FAQS, SEO_SECTIONS } from "@/lib/text"
+import { buildFaqJsonLd } from "@/lib/structured-data"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 import { HomeHero } from "@/components/home-hero"
 import { HomeDynamicContent } from "@/components/home-dynamic-content"
@@ -38,6 +44,9 @@ import {
   Zap,
 } from "lucide-react"
 import { getPageMetadata } from "@/lib/seo-meta"
+
+/** Shortest FAQ list shown on the homepage. */
+const MIN_HOME_FAQS = 5
 
 // ISR: Revalidate every 60 seconds
 export const revalidate = 60
@@ -100,6 +109,21 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   const siteSettings = await getSiteSettingsData()
   const isCashbackEnabled = siteSettings.cashbackVisibility === "on"
+  const metaContext = await getRequestMetaContext(isCashbackEnabled)
+
+  // The questions shown below and the FAQPage markup come from this one list, so they always match.
+  // Admin-managed questions come first; real defaults fill the list up to MIN_HOME_FAQS when the CMS has few.
+  const cmsFaqs = siteSettings.faqs.items
+    .filter((faq) => isCashbackEnabled || !faq.q.toLowerCase().includes("cashback"))
+    .map((faq) => ({
+      q: faq.q,
+      a: isCashbackEnabled ? faq.a : faq.a.replace(/,\s*or earn cashback/gi, "").replace(/or earn cashback/gi, ""),
+    }))
+  const knownQuestions = new Set(cmsFaqs.map((faq) => faq.q.trim().toLowerCase()))
+  const defaultFaqs = PAGE_FAQS.home(metaContext)
+    .filter((faq) => !knownQuestions.has(faq.question.trim().toLowerCase()))
+    .map((faq) => ({ q: faq.question, a: faq.answer }))
+  const visibleFaqs = [...cmsFaqs, ...defaultFaqs.slice(0, Math.max(0, MIN_HOME_FAQS - cmsFaqs.length))]
 
   let featuredProducts: any[] = []
   let coupons: any[] = []
@@ -369,6 +393,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
         {/* 8. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
         <section id="faqs" className="section-block">
+          <JsonLd data={buildFaqJsonLd(visibleFaqs.map((f) => ({ question: f.q, answer: f.a })))} />
           <div className="text-center max-w-2xl mx-auto mb-10">
             <p className="section-kicker justify-center">Got questions?</p>
             <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
@@ -382,14 +407,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </div>
 
           <div className="max-w-3xl mx-auto space-y-3.5">
-            {siteSettings.faqs.items
-              .filter((faq) => {
-                if (!isCashbackEnabled) {
-                  const q = faq.q.toLowerCase()
-                  if (q.includes("cashback")) return false
-                }
-                return true
-              })
+            {visibleFaqs
               .map((faq, i) => (
                 <details
                   key={i}
@@ -403,14 +421,16 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-90" />
                   </summary>
                   <div className="mt-3 text-xs text-slate-600 leading-relaxed pl-6.5 border-t border-slate-100 pt-3">
-                    {!isCashbackEnabled
-                      ? faq.a.replace(/,\s*or earn cashback/gi, "").replace(/or earn cashback/gi, "")
-                      : faq.a}
+                    {faq.a}
                   </div>
                 </details>
               ))}
           </div>
         </section>
+
+        {/* 8b. About, region notes and guides (copy lives in lib/text.ts) */}
+        <SeoCopyBlock section={SEO_SECTIONS.home(metaContext)} />
+        <RelatedGuides slugs={["how-coupon-codes-work", "promo-code-not-working", "compare-deals-before-you-buy"]} />
 
         {/* 9. NEWSLETTER SUBSCRIPTION (Configurable in Admin) */}
         <NewsletterSignup

@@ -26,6 +26,8 @@ describe("sitemap", () => {
     expect(urls.some((u) => u.endsWith("/us/store/amazon"))).toBe(true)
     expect(urls.some((u) => u.endsWith("/global/store/nike"))).toBe(true)
     expect(urls.some((u) => u.endsWith("/cashback"))).toBe(false)
+    expect(urls.some((u) => u.endsWith("/in/guides"))).toBe(true)
+    expect(urls.some((u) => u.endsWith("/global/guides/how-coupon-codes-work"))).toBe(true)
     expect(new Set(urls).size).toBe(urls.length)
     const alternates = entries[0].alternates?.languages as Record<string, string>
     expect(alternates["x-default"]).toContain("/global")
