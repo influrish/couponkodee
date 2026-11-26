@@ -14,7 +14,7 @@ export default async function AboutPage() {
     "Welcome to CouponKodee — your trusted destination for genuine online discounts, verified promo codes, and hand-curated shopping deals across leading brands and stores."
 
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -25,7 +25,7 @@ export default async function AboutPage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-4">{title}</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3">{title}</h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             {subtitle}
           </p>
@@ -39,7 +39,7 @@ export default async function AboutPage() {
           <>
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
-          <div className="border rounded-xl p-6 bg-card">
+          <div className="surface-card surface-card--static p-6">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
               <ShieldCheck className="h-6 w-6" />
             </div>
@@ -49,7 +49,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card">
+          <div className="surface-card surface-card--static p-6">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
               <Tag className="h-6 w-6" />
             </div>
@@ -59,7 +59,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card">
+          <div className="surface-card surface-card--static p-6">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
               <Sparkles className="h-6 w-6" />
             </div>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card">
+          <div className="surface-card surface-card--static p-6">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
               <Users className="h-6 w-6" />
             </div>
@@ -81,14 +81,14 @@ export default async function AboutPage() {
         </div>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Our Mission</h2>
+          <h2 className="text-2xl font-semibold">Our Mission</h2>
           <p className="text-muted-foreground leading-relaxed">
             Our mission is simple: to make every shopping rupee stretch further. We believe savvy shopping shouldn&apos;t involve jumping through hurdles or wasting time on invalid voucher codes. We combine automated deal tracking with human curation to deliver an honest, transparent savings experience.
           </p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">How We Work</h2>
+          <h2 className="text-2xl font-semibold">How We Work</h2>
           <p className="text-muted-foreground leading-relaxed">
             When you find a deal or coupon code on CouponKodee and click through to complete your purchase on a partner merchant site, we may earn an affiliate commission at no extra cost to you. This support enables us to maintain and enhance our service, expand merchant integrations, and keep all coupons free for our community.
           </p>

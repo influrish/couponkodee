@@ -165,7 +165,7 @@ function StoreOfferCardContent({
         }`}
       >
         {featured && (
-          <span className="absolute -top-2.5 left-4 rounded-full bg-amber-400 px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider text-amber-950 shadow-sm">
+          <span className="absolute -top-2.5 left-4 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-semibold text-amber-950">
             Top offer
           </span>
         )}
@@ -262,7 +262,7 @@ function StoreOfferCardContent({
             {logo && !logoError ? (
               <span className="h-[57px] max-h-[57px] w-auto max-w-[130px] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={logo}
                   alt={merchantName}
                   className="h-[57px] w-auto max-w-[130px] object-contain select-none"
@@ -292,7 +292,7 @@ function StoreOfferCardContent({
               {logo && !logoError ? (
                 <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={logo}
                     alt={merchantName}
                     className="h-full w-full object-contain"

@@ -469,20 +469,22 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
             <button
               type="button"
               onClick={() => toggleSection("company")}
-              className="w-full flex items-center justify-between py-3.5 px-5 text-left transition-colors"
+              className="w-full flex min-h-11 items-center justify-between py-3 px-5 text-left transition-colors"
               aria-expanded={!!openSections["company"]}
+              aria-controls="footer-panel-company"
             >
-              <span className={`text-sm font-bold ${themeConfig.heading}`}>
+              <span className={`text-sm font-semibold ${themeConfig.heading}`}>
                 Our Company
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                aria-hidden="true"
+                className={`w-4 h-4 text-slate-500 motion-safe:transition-transform duration-200 ${
                   openSections["company"] ? "rotate-180" : ""
                 }`}
               />
             </button>
             {openSections["company"] && (
-              <ul className="space-y-2.5 pb-4 px-5">
+              <ul id="footer-panel-company" className="space-y-2.5 pb-4 px-5">
                 {companyLinks.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -504,20 +506,22 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
             <button
               type="button"
               onClick={() => toggleSection("important")}
-              className="w-full flex items-center justify-between py-3.5 px-5 text-left transition-colors"
+              className="w-full flex min-h-11 items-center justify-between py-3 px-5 text-left transition-colors"
               aria-expanded={!!openSections["important"]}
+              aria-controls="footer-panel-important"
             >
-              <span className={`text-sm font-bold ${themeConfig.heading}`}>
+              <span className={`text-sm font-semibold ${themeConfig.heading}`}>
                 Important Links
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                aria-hidden="true"
+                className={`w-4 h-4 text-slate-500 motion-safe:transition-transform duration-200 ${
                   openSections["important"] ? "rotate-180" : ""
                 }`}
               />
             </button>
             {openSections["important"] && (
-              <ul className="space-y-2.5 pb-4 px-5">
+              <ul id="footer-panel-important" className="space-y-2.5 pb-4 px-5">
                 {importantLinks.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -539,20 +543,22 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
             <button
               type="button"
               onClick={() => toggleSection("explore")}
-              className="w-full flex items-center justify-between py-3.5 px-5 text-left transition-colors"
+              className="w-full flex min-h-11 items-center justify-between py-3 px-5 text-left transition-colors"
               aria-expanded={!!openSections["explore"]}
+              aria-controls="footer-panel-explore"
             >
-              <span className={`text-sm font-bold ${themeConfig.heading}`}>
+              <span className={`text-sm font-semibold ${themeConfig.heading}`}>
                 Explore
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                aria-hidden="true"
+                className={`w-4 h-4 text-slate-500 motion-safe:transition-transform duration-200 ${
                   openSections["explore"] ? "rotate-180" : ""
                 }`}
               />
             </button>
             {openSections["explore"] && (
-              <ul className="space-y-2.5 pb-4 px-5">
+              <ul id="footer-panel-explore" className="space-y-2.5 pb-4 px-5">
                 {exploreLinks.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -574,20 +580,22 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
             <button
               type="button"
               onClick={() => toggleSection("follow")}
-              className="w-full flex items-center justify-between py-3.5 px-5 text-left transition-colors"
+              className="w-full flex min-h-11 items-center justify-between py-3 px-5 text-left transition-colors"
               aria-expanded={!!openSections["follow"]}
+              aria-controls="footer-panel-follow"
             >
-              <span className={`text-sm font-bold ${themeConfig.heading}`}>
+              <span className={`text-sm font-semibold ${themeConfig.heading}`}>
                 Follow Us
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                aria-hidden="true"
+                className={`w-4 h-4 text-slate-500 motion-safe:transition-transform duration-200 ${
                   openSections["follow"] ? "rotate-180" : ""
                 }`}
               />
             </button>
             {openSections["follow"] && (
-              <div className="pb-4 px-5 space-y-3">
+              <div id="footer-panel-follow" className="pb-4 px-5 space-y-3">
                 <p className={`text-xs leading-relaxed ${themeConfig.muted}`}>
                   {isCashbackEnabled
                     ? "Stay updated with daily verified coupon drops & cashback alerts."

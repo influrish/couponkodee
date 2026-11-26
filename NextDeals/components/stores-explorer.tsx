@@ -269,7 +269,7 @@ export function StoresExplorer({ stores, initialSearch = "" }: StoresExplorerPro
                         >
                           {logo ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={logo}
                               alt={store.name}
                               className="h-full w-full object-contain"
@@ -308,7 +308,7 @@ export function StoresExplorer({ stores, initialSearch = "" }: StoresExplorerPro
                             >
                               {logo ? (
                                 // eslint-disable-next-line @next/next/no-img-element
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={logo}
                                   alt={store.name}
                                   className="h-full w-full object-contain"

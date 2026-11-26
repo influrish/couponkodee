@@ -7,7 +7,7 @@ export const generateMetadata = () => getPageMetadata("help")
 
 export default function HelpPage() {
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -18,14 +18,14 @@ export default function HelpPage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-4">Help Center</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3">Help Center</h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Need guidance navigating deals or redeeming coupons? Explore our help topics and quick answers below.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <Search className="h-5 w-5" />
             </div>
@@ -35,7 +35,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <ShoppingBag className="h-5 w-5" />
             </div>
@@ -45,7 +45,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <AlertCircle className="h-5 w-5" />
             </div>
@@ -55,21 +55,21 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <HelpCircle className="h-5 w-5" />
             </div>
             <h3 className="text-lg font-semibold">Reporting Broken Offers</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Spot an expired offer? We appreciate your help keeping CouponKodee accurate. Send us a quick note via our{" "}
-              <Link href="/contact" className="text-primary hover:underline font-medium">contact form</Link>{" "}
+              <Link href="/contact" className="text-primary underline underline-offset-2 font-medium hover:text-purple-900">contact form</Link>{" "}
               and we will investigate right away.
             </p>
           </div>
         </div>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Frequently Asked Topics</h2>
+          <h2 className="text-2xl font-semibold">Frequently Asked Topics</h2>
           <p className="text-muted-foreground leading-relaxed">
             For specific inquiries regarding store-specific return policies, product warranties, or order delivery, please reach out directly to the merchant from whom you purchased the items, as CouponKodee does not fulfill or process retail orders.
           </p>

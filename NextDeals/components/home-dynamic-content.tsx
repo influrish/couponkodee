@@ -194,12 +194,12 @@ export function HomeDynamicContent({
                 <Link
                   key={store.slug}
                   href={`/store/${store.slug}`}
-                  className="group relative rounded-2xl border border-slate-200 bg-white hover:border-purple-300 hover:shadow-md transition-all p-3 sm:store-card"
+                  className="group relative surface-card p-3 sm:store-card"
                 >
                   {/* MOBILE VIEW (< 640px) */}
                   <div className="sm:hidden flex flex-col items-center justify-between text-center w-full gap-2 py-1">
                     {/* Top: Full brand name with verified badge */}
-                    <span className="line-clamp-2 text-md font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
+                    <span className="line-clamp-2 text-md font-semibold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
                       <VerifiedName name={store.name} />
                     </span>
 
@@ -218,7 +218,7 @@ export function HomeDynamicContent({
                           onError={() => setFailedLogos((prev) => ({ ...prev, [store.slug]: true }))}
                         />
                       ) : (
-                        <span className="font-extrabold text-white text-base">{store.initial}</span>
+                        <span className="font-semibold text-white text-base">{store.initial}</span>
                       )}
                     </div>
 
@@ -290,7 +290,7 @@ export function HomeDynamicContent({
         <section id="coupons" className="section-block">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">HANDPICKED FOR {country.name.toUpperCase()}</p>
+              <p className="section-kicker">Handpicked for {country.name}</p>
               <h2>{searchTerm ? `Coupons for “${searchTerm}”` : `Best Verified Coupons & Promo Codes (${country.code})`}</h2>
             </div>
             <Link href="/coupons" className="section-link hidden sm:inline-flex">
@@ -324,7 +324,7 @@ export function HomeDynamicContent({
         {/* 3. CASHBACK SECTION FOR THIS REGION */}
         {isCashbackEnabled && (
           <section id="cashback" className="section-block">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-800 via-indigo-800 to-slate-900 p-6 sm:p-8 md:p-10 text-white shadow-xl border border-purple-500/30 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8">
+            <div className="relative overflow-hidden rounded-3xl bg-purple-900 p-6 sm:p-8 md:p-10 text-white border border-purple-500/30 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8">
               {/* Ambient decorative lighting */}
               <div className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-purple-500/25 blur-3xl" />
               <div className="pointer-events-none absolute -left-10 -bottom-10 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
@@ -338,7 +338,7 @@ export function HomeDynamicContent({
                     <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
                     Maximize Your Savings in {country.currency} {country.currencyCode}
                   </span>
-                  <h2 className="text-3xl font-extrabold text-white tracking-tight leading-snug">
+                  <h2 className="text-3xl font-semibold text-white tracking-tight leading-snug">
                     Earn Extra Cashback on Top of Store Discounts!
                   </h2>
                   <p className="mt-2 text-purple-100 text-sm sm:text-md max-w-2xl leading-relaxed">

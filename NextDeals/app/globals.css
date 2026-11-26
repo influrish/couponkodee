@@ -250,7 +250,7 @@
   }
   .store-card:hover {
     border-color: #c4b5fd;
-    box-shadow: 0 12px 24px rgba(76, 29, 149, 0.08);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     transform: translateY(-2px);
   }
   .store-card__logo {
@@ -299,12 +299,28 @@
   }
   .step-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(124, 58, 237, 0.08);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
   }
   .step-card p {
     color: hsl(var(--muted-foreground));
     font-size: var(--text-sm);
     line-height: 1.6;
+  }
+
+  /* Shared page rhythm for reading pages (about, contact, FAQs, legal) */
+  .page-narrow {
+    max-width: 56rem;
+  }
+  .page-header h1 {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-4xl);
+  }
+  .page-header p {
+    margin-top: 0.75rem;
+    max-width: 44rem;
+    color: hsl(var(--muted-foreground));
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
   }
 
   .empty-deals {

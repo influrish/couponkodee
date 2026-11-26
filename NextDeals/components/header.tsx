@@ -291,7 +291,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   </button>
 
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in slide-in-from-top-2">
+                    <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-slate-200 py-2 z-50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
                       <div className="px-4 py-2 border-b border-slate-100">
                         <p className="text-sm font-semibold text-slate-900 truncate">{user.name}</p>
                         <p className="text-xs text-slate-500 truncate">{user.email}</p>
@@ -375,7 +375,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
 
         {/* Mobile Navigation Drawer */}
         {mobileOpen && (
-          <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 animate-in fade-in slide-in-from-top-2">
+          <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
             {/* Mobile Search */}
             {features.showSearch && (
               <form action={searchAction} method="GET" className="relative">

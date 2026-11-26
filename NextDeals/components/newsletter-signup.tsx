@@ -66,7 +66,7 @@ export function NewsletterSignup({
         <Card className="max-w-2xl mx-auto text-center bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800">
           <CardContent className="p-8">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold mb-2 text-green-800 dark:text-green-200">Welcome to couponkodee!</h3>
+            <h3 className="text-2xl font-semibold mb-2 text-green-800 dark:text-green-200">Welcome to couponkodee!</h3>
             <p className="text-green-700 dark:text-green-300">
               You&apos;ll receive our best deals and exclusive offers straight to your inbox.
             </p>
@@ -79,13 +79,13 @@ export function NewsletterSignup({
   return (
     <section className="pt-12 sm:py-12 pb-[23px]">
       <Card
-        className="max-w-2xl mx-auto text-center border border-purple-200/80 shadow-md relative overflow-hidden bg-cover bg-center"
+        className="max-w-2xl mx-auto text-center border border-purple-200/80 shadow-sm relative overflow-hidden bg-cover bg-center"
         style={{ backgroundImage: "url('/images/shopping-bg.png')" }}
       >
         <div className="absolute inset-0 bg-white/85 backdrop-blur-xs pointer-events-none" />
         <CardContent className="p-8 relative z-10">
-          <Mail className="w-16 h-16 text-purple-600 mx-auto mb-4" />
-          <h3 className="article-title text-2xl font-bold mb-2 text-slate-900">{heading}</h3>
+          <Mail aria-hidden="true" className="w-10 h-10 text-purple-600 mx-auto mb-4" />
+          <h3 className="article-title text-2xl font-semibold mb-2 text-slate-900">{heading}</h3>
           <p className="text-slate-600 text-md leading-relaxed mb-6">
             {displaySubtitle}
           </p>
@@ -94,6 +94,9 @@ export function NewsletterSignup({
             <div className="flex flex-col sm:flex-row gap-3">
               <Input
                 type="text"
+                name="firstName"
+                autoComplete="given-name"
+                aria-label="First name (optional)"
                 placeholder="First name (optional)"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -101,6 +104,9 @@ export function NewsletterSignup({
               />
               <Input
                 type="email"
+                name="email"
+                autoComplete="email"
+                aria-label="Email address"
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -110,7 +116,7 @@ export function NewsletterSignup({
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 text-destructive text-sm">
+              <div role="alert" className="flex items-center gap-2 text-destructive text-sm">
                 <AlertCircle className="w-4 h-4" />
                 {error}
               </div>

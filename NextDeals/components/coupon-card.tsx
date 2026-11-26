@@ -115,7 +115,7 @@ function CouponCardContent({ coupon }: CouponCardProps) {
             {logo && !logoError ? (
               <span className="h-[57px] max-h-[57px] w-auto max-w-[130px] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={logo}
                   alt={coupon.merchant}
                   className="h-[57px] w-auto max-w-[130px] object-contain select-none"
@@ -145,7 +145,7 @@ function CouponCardContent({ coupon }: CouponCardProps) {
               {logo && !logoError ? (
                 <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={logo}
                     alt={coupon.merchant}
                     className="h-full w-full object-contain"

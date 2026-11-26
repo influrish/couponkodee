@@ -25,7 +25,7 @@ export function FeaturedDeals({ products }: FeaturedDealsProps) {
             <CardHeader className="p-0">
               <div className="relative overflow-hidden rounded-t-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={product.images?.[0]?.image?.url || "/placeholder.svg"}
                   alt={product.images?.[0]?.alt || product.title}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"

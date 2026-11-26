@@ -56,7 +56,7 @@ export function TrendingProducts({ products }: TrendingProductsProps) {
               <CardContent className="p-4">
                 <div className="relative mb-4 overflow-hidden rounded-lg bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={imgSrc}
                     alt={product.images?.[0]?.alt || product.title}
                     className="w-full h-32 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"

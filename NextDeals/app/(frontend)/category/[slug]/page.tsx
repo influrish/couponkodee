@@ -255,13 +255,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <div className="container py-8">
         {/* Category Header Banner */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm mb-10">
+        <section className="surface-card surface-card--static p-6 sm:p-8 mb-10">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
               <ShoppingBag className="h-3.5 w-3.5" />
               Category Hub
             </div>
-            <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-4xl font-semibold text-slate-900 tracking-tight">
               {categoryName} Coupons &amp; {isCashbackEnabled ? "Cashback" : "Deals"}
             </h1>
             <p className="mt-2 text-md text-slate-700 leading-relaxed">
@@ -293,9 +293,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <p className="text-xs font-semibold tracking-normal text-purple-700">
-                  TOP BRANDS
+                  Top brands
                 </p>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-xl font-semibold text-slate-900">
                   Popular {categoryName} Stores
                 </h2>
               </div>
@@ -315,12 +315,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   <Link
                     key={store.slug}
                     href={`/store/${store.slug}`}
-                    className="group flex flex-col justify-between p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-md transition-all"
+                    className="group surface-card flex flex-col justify-between p-3 sm:p-4"
                   >
                     {/* MOBILE LAYOUT (< 640px) */}
                     <div className="sm:hidden flex flex-col items-center justify-between text-center w-full gap-2 py-1">
                       {/* Top: Full brand name with verified badge */}
-                      <span className="line-clamp-2 text-md font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
+                      <span className="line-clamp-2 text-md font-semibold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
                         <VerifiedName name={store.name} />
                       </span>
 
@@ -393,7 +393,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               <p className="text-xs font-semibold tracking-normal text-emerald-700">
                 MAXIMIZE REWARDS
               </p>
-              <h2 className="text-xl font-extrabold text-slate-900">
+              <h2 className="text-xl font-semibold text-slate-900">
                 Top Cashback Rates in {categoryName}
               </h2>
             </div>
@@ -407,7 +407,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 return (
                   <article
                     key={`cashback-${store.slug}`}
-                    className="flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all"
+                    className="surface-card flex flex-col justify-between p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
@@ -471,9 +471,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <section>
           <div className="mb-4">
             <p className="text-xs font-semibold tracking-normal text-purple-700">
-              HANDPICKED &amp; VERIFIED
+              Handpicked &amp; verified
             </p>
-            <h2 className="text-xl font-extrabold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900">
               Best Coupons &amp; Deals for {categoryName}
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
@@ -501,7 +501,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center bg-white">
+            <div className="empty-deals bg-white">
               <p className="text-sm font-bold text-slate-700">No active offers found right now.</p>
               <p className="text-xs text-slate-500 mt-1">Please explore our other popular categories or stores.</p>
               <Link

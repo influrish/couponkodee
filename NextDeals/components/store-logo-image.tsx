@@ -45,7 +45,7 @@ export function StoreLogoImage({
       className={`shrink-0 flex items-center justify-center overflow-hidden bg-white border border-slate-200/90 shadow-2xs ${sizeClasses} ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <img loading="lazy" decoding="async"
         src={src}
         alt={alt}
         className="h-full w-full object-contain"

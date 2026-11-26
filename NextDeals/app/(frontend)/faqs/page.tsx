@@ -33,7 +33,7 @@ const faqs = [
 
 export default function FAQsPage() {
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -44,7 +44,7 @@ export default function FAQsPage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-4">Frequently Asked Questions</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-3">Frequently Asked Questions</h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Everything you need to know about using coupons, claiming deals, and shopping smarter with CouponKodee.
           </p>
@@ -52,14 +52,14 @@ export default function FAQsPage() {
 
         <div className="space-y-6 my-8">
           {faqs.map((faq, index) => (
-            <div key={index} className="border rounded-xl p-6 bg-card">
+            <div key={index} className="surface-card surface-card--static p-6">
               <h3 className="text-lg font-semibold mb-2">{faq.question}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{faq.answer}</p>
             </div>
           ))}
         </div>
 
-        <div className="border rounded-xl p-6 bg-muted/40 text-center space-y-3">
+        <div className="surface-card surface-card--static bg-muted/40 p-6 text-center space-y-3">
           <h3 className="font-semibold text-lg">Still have questions?</h3>
           <p className="text-sm text-muted-foreground">
             Can&apos;t find the answer you&apos;re looking for? Reach out to our friendly support team.

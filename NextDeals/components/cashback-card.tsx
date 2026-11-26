@@ -255,7 +255,7 @@ function CashbackCardContent({ offer }: CashbackCardProps) {
 
           {logo && !logoError ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <img loading="lazy" decoding="async"
               src={logo}
               alt={merchantName}
               className="relative z-10 w-full h-full object-contain drop-shadow-md select-none transition-transform duration-300 group-hover:scale-105"

@@ -11,7 +11,7 @@ export default async function AffiliateDisclosurePage() {
   const title = cmsPage?.title || "Affiliate Disclosure"
 
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -22,7 +22,7 @@ export default async function AffiliateDisclosurePage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-2">{title}</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-2">{title}</h1>
           <p className="text-sm text-muted-foreground">{cmsPage?.subtitle || "Compliance & Transparency Policy"}</p>
         </div>
 
@@ -39,7 +39,7 @@ export default async function AffiliateDisclosurePage() {
             </div>
 
         <div className="grid md:grid-cols-3 gap-6 my-8">
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <ExternalLink className="h-5 w-5" />
             </div>
@@ -49,7 +49,7 @@ export default async function AffiliateDisclosurePage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <DollarSign className="h-5 w-5" />
             </div>
@@ -59,7 +59,7 @@ export default async function AffiliateDisclosurePage() {
             </p>
           </div>
 
-          <div className="border rounded-xl p-6 bg-card space-y-3">
+          <div className="surface-card surface-card--static p-6 space-y-3">
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
               <ShieldCheck className="h-5 w-5" />
             </div>
@@ -71,24 +71,24 @@ export default async function AffiliateDisclosurePage() {
         </div>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Affiliate Programs We Participate In</h2>
+          <h2 className="text-2xl font-semibold">Affiliate Programs We Participate In</h2>
           <p className="text-muted-foreground leading-relaxed text-sm">
             CouponKodee participates in various affiliate marketing programs, including but not limited to Amazon Associates, Flipkart Affiliate Program, Cuelinks, vCommission, Impact, CJ Affiliate, and Rakuten Marketing. As an affiliate, we earn from qualifying purchases made through our referral links.
           </p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Amazon Associates Disclaimer</h2>
+          <h2 className="text-2xl font-semibold">Amazon Associates Disclaimer</h2>
           <p className="text-muted-foreground leading-relaxed text-sm">
             CouponKodee is a participant in the Amazon Services LLC Associates Program and Amazon Associates India, affiliate advertising programs designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in, Amazon.com, and affiliated sites.
           </p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Questions?</h2>
+          <h2 className="text-2xl font-semibold">Questions?</h2>
           <p className="text-muted-foreground leading-relaxed text-sm">
             If you have questions regarding our affiliate relationships or would like more information, feel free to contact us at{" "}
-            <a href="mailto:affiliates@couponkodee.com" className="text-primary hover:underline">
+            <a href="mailto:affiliates@couponkodee.com" className="text-primary underline underline-offset-2 hover:text-purple-900">
               affiliates@couponkodee.com
             </a>.
           </p>

@@ -135,7 +135,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
                 />
               </span>
             ) : (
-              <span className="h-12 w-12 rounded-2xl bg-white text-purple-800 font-extrabold text-lg flex items-center justify-center shadow-md shrink-0">
+              <span className="h-12 w-12 rounded-2xl bg-white text-purple-800 font-semibold text-lg flex items-center justify-center shadow-md shrink-0">
                 {coupon.merchant.charAt(0).toUpperCase()}
               </span>
             )}
@@ -161,7 +161,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
 
               <h2
                 id="coupon-modal-title"
-                className="text-lg sm:text-xl font-extrabold text-white leading-snug"
+                className="text-lg sm:text-xl font-semibold text-white leading-snug"
               >
                 {coupon.title}
               </h2>
@@ -180,7 +180,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-purple-200 rounded-xl p-2.5 sm:pl-5 shadow-xs">
-                <span className="font-mono text-2xl font-extrabold text-purple-950 tracking-widest select-all">
+                <span className="font-mono text-2xl font-semibold text-purple-950 tracking-widest select-all">
                   {coupon.code}
                 </span>
 
@@ -231,7 +231,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
           {/* Quick Steps */}
           <div className="space-y-2.5 text-xs text-slate-700">
             <div className="flex items-start gap-2.5">
-              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-semibold flex items-center justify-center shrink-0 mt-0.5">
                 1
               </span>
               <p>
@@ -250,7 +250,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
               </p>
             </div>
             <div className="flex items-start gap-2.5">
-              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-semibold flex items-center justify-center shrink-0 mt-0.5">
                 2
               </span>
               <p>
@@ -258,7 +258,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
               </p>
             </div>
             <div className="flex items-start gap-2.5">
-              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+              <span className="h-5 w-5 rounded-full bg-purple-100 text-purple-800 font-semibold flex items-center justify-center shrink-0 mt-0.5">
                 3
               </span>
               <p>

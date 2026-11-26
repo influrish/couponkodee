@@ -76,7 +76,7 @@ export function CountrySelector({
                 <span className="text-xs font-bold text-slate-900 truncate">
                   {country.name}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-purple-200/80 text-xs font-bold text-purple-900 uppercase">
+                <span className="px-2 py-0.5 rounded bg-purple-200/80 text-xs font-semibold text-purple-900 uppercase">
                   {country.code}
                 </span>
               </div>
@@ -114,7 +114,7 @@ export function CountrySelector({
       {/* Dropdown Popover */}
       {isOpen && (
         <div
-          className={`absolute mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ${
+          className={`absolute mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-3 z-50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 duration-150 ${
             fullWidth
               ? "left-0 right-0 w-full"
               : "right-0 w-80 sm:w-96 max-w-[calc(100vw-2rem)]"
@@ -153,7 +153,7 @@ export function CountrySelector({
                     <span className="text-xs font-bold text-slate-900 truncate">
                       {c.name}
                     </span>
-                    <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 uppercase">
+                    <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase">
                       {c.code}
                     </span>
                   </div>
