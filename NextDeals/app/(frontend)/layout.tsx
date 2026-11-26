@@ -14,6 +14,7 @@ import { getHeaderData, getFooterData, getCashbackVisibility } from "@/lib/cms-s
 import { headers } from "next/headers"
 import Script from "next/script"
 import { COUNTRIES } from "@/lib/countries-data"
+import { SITE_ORIGIN } from "@/lib/site-url"
 import { DEFAULT_REGION, FALLBACK_REGION, regionToCountryCode } from "@/lib/regions"
 
 export const dynamic = "force-dynamic"
@@ -52,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
   languages["x-default"] = regionUrl(FALLBACK_REGION, path)
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(SITE_ORIGIN),
     title: "CouponKodee | Verified Coupons, Deals & Cashback",
     description: "Save on every order with verified coupon codes, trending deals and cashback from top Indian and global stores.",
     alternates: { canonical: regionUrl(region, path), languages },

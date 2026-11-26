@@ -1,8 +1,10 @@
-import { redirect } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
+import { SITE_ORIGIN } from "@/lib/site-url"
+import { toJsonLd } from "@/lib/structured-data"
 import { getDbStores, getDbStoreBySlug, getDbSimilarStores } from "@/lib/db-stores"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOffersView } from "@/components/store-offers-view"
@@ -75,8 +77,13 @@ export default async function StorePage({ params }: StorePageProps) {
 
   if (!store) {
     // Banners and brand rotators link by display name (e.g. "best-buy"); send
-    // unknown slugs to the directory filtered by that name instead of a 404.
-    redirect(`/stores?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").slice(0, 100))}`)
+    // those to the directory filtered by that name. A slug that matches no store
+    // returns a real 404 so search engines don't index it as a soft 404.
+    const term = slug.replace(/[-_]+/g, " ").trim().toLowerCase()
+    const stores = await getDbStores(isCashbackEnabled)
+    const matchesAStore = term.length > 0 && stores.some((s) => s.name.toLowerCase().includes(term))
+    if (!matchesAStore) notFound()
+    redirect(`/stores?q=${encodeURIComponent(term.slice(0, 100))}`)
   }
 
   const offers = store.offers || []
@@ -101,7 +108,7 @@ export default async function StorePage({ params }: StorePageProps) {
 
   // Absolute, region-specific URLs for structured data
   const region = (await headers()).get("x-region") || DEFAULT_REGION
-  const siteBase = `${(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "")}/${region}`
+  const siteBase = `${SITE_ORIGIN}/${region}`
 
   const structuredData = [
     {
@@ -128,8 +135,7 @@ export default async function StorePage({ params }: StorePageProps) {
     <div className="min-h-screen bg-slate-50/60 pb-24 sm:pb-16">
       <script
         type="application/ld+json"
-        // "<" is escaped so store text can never close the script tag
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
 
       <Breadcrumb
