@@ -69,6 +69,16 @@ export async function getPageMetadata(page: PageKey): Promise<Metadata> {
   return buildPageMetadata(page, region, cashback)
 }
 
+export const MAX_TITLE_LENGTH = 60
+
+/** First candidate that fits in a search result title; falls back to a truncated last candidate. */
+export function fitTitle(candidates: string[], max = MAX_TITLE_LENGTH): string {
+  const fitting = candidates.find((c) => c.length <= max)
+  if (fitting) return fitting
+  const last = candidates[candidates.length - 1]
+  return `${last.slice(0, max - 1).trimEnd()}…`
+}
+
 /** Adds Open Graph and Twitter previews to metadata a page built itself (store, category, CMS pages). */
 export async function withSocialPreview(metadata: Metadata, path: string): Promise<Metadata> {
   const region = (await headers()).get("x-region") || DEFAULT_REGION

@@ -4,7 +4,9 @@ import { useState } from "react"
 import Link from "@/components/localized-link"
 import { ChevronDown, ShieldCheck } from "lucide-react"
 import { FooterData, defaultFooterData } from "@/lib/cms-types"
+import NextLink from "next/link"
 import { BrandLogo } from "@/components/brand-logo"
+import { COUNTRIES } from "@/lib/countries-data"
 
 interface FooterProps {
   initialData?: FooterData
@@ -371,6 +373,23 @@ export function Footer({ initialData, isCashbackEnabled = false }: FooterProps) 
         )}
 
         </div>
+
+        {/* Country pages: plain links so every regional site is reachable without JavaScript */}
+        <nav aria-label="Coupons by country" className={`mt-12 pt-6 border-t ${themeConfig.divider}`}>
+          <h3 className={`mb-3 text-sm font-semibold tracking-normal ${themeConfig.heading}`}>Coupons by country</h3>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {COUNTRIES.map((country) => (
+              <li key={country.code}>
+                <NextLink
+                  href={`/${country.code.toLowerCase()}`}
+                  className={`${themeConfig.subtext} ${accentConfig.linkHover} inline-block py-1 font-medium transition-colors`}
+                >
+                  {country.code === "GLOBAL" ? "Worldwide" : country.name}
+                </NextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Affiliate Disclosure Notice (if enabled) */}
         {disclosure?.showDisclosure && disclosure?.content && (

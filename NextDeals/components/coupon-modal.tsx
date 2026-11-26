@@ -281,7 +281,7 @@ export function CouponModal({ isOpen, onClose, coupon }: CouponModalProps) {
             <a
               href={redirectUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               <span>Continue to {coupon.merchant}</span>

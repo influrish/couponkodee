@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { SITE_ORIGIN } from "@/lib/site-url"
-import { withSocialPreview } from "@/lib/seo-meta"
+import { fitTitle, withSocialPreview } from "@/lib/seo-meta"
 import { toJsonLd } from "@/lib/structured-data"
 import { getDbStores, getDbStoreBySlug, getDbSimilarStores } from "@/lib/db-stores"
 import { Breadcrumb } from "@/components/breadcrumb"
@@ -65,8 +65,15 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const codes = offers.filter((o) => o.code).length
   const month = currentMonthLabel()
 
+  const offerPart = best ? `Up to ${best}% Off` : ""
   return withSocialPreview({
-    title: `${store.name} Coupons & Promo Codes${best ? `: Up to ${best}% Off` : ""} (${month}) | CouponKodee`,
+    title: fitTitle([
+      `${store.name} Coupons & Promo Codes${offerPart ? `: ${offerPart}` : ""} (${month}) | CouponKodee`,
+      `${store.name} Promo Codes${offerPart ? `: ${offerPart}` : ""} (${month}) | CouponKodee`,
+      `${store.name} Coupons${offerPart ? `: ${offerPart}` : ""} | CouponKodee`,
+      `${store.name} Coupons & Promo Codes | CouponKodee`,
+      `${store.name} Coupons | CouponKodee`,
+    ]),
     description: `${offers.length} verified ${store.name} offers for ${month}${codes ? `, including ${codes} working coupon ${codes === 1 ? "code" : "codes"}` : ""}${best ? `. Save up to ${best}%` : ""}. Tested daily; copy a code and shop in one click.`,
   }, `/store/${slug}`)
 }
@@ -217,7 +224,7 @@ export default async function StorePage({ params }: StorePageProps) {
                 id={PRIMARY_CTA_ID}
                 href={directStoreUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-purple-700 px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-purple-800 hover:shadow active:scale-[0.98]"
               >
                 Shop at {store.name}
@@ -254,7 +261,7 @@ export default async function StorePage({ params }: StorePageProps) {
               <a
                 href={directStoreUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-emerald-900 shadow-sm transition-all hover:bg-emerald-50"
               >
                 Activate Cashback

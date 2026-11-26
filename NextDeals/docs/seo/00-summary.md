@@ -58,3 +58,17 @@ Effort: S under half a day, M 1 to 3 days, L over 3 days.
 - Fonts self-hosted; GA4 loads with `afterInteractive`.
 
 See the other files in this folder for detail.
+
+
+## Fixed on branch feat/premium-redesign-seo since this audit was written
+
+Verified locally (unit tests, e2e tests, rendered HTML, production build). Not yet deployed, so the live site still shows the old behaviour until release.
+
+- Store titles are now at most 60 characters (a fitting helper picks the longest wording that fits); category titles too.
+- Affiliate anchors that point to /out now carry rel="sponsored noopener noreferrer".
+- The footer lists plain links to every country page ("Coupons by country").
+- Canonical, hreflang and Open Graph URLs fall back to https://couponkodee.com instead of localhost when NEXT_PUBLIC_SITE_URL is unset. Confirm the production build does not set it to a localhost value.
+- Sitemap and robots.txt routes exist (sitemap lists /cashback only while cashback is on).
+- Titles and descriptions are unique per country for the home, stores, coupons, deals, cashback and categories pages.
+
+Still open: unsubstantiated claims ("2.5M+ shoppers", "500+ stores", "100% verified"), http/www redirects and HSTS (Cloudflare settings), live Search Console and backlink data.

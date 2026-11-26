@@ -346,7 +346,7 @@ function CashbackCardContent({ offer }: CashbackCardProps) {
       <a
         href={`/out?url=${encodeURIComponent(offer.affiliateUrl)}&merchant=${encodeURIComponent(merchantKey)}`}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
         className="relative z-10 mt-4 flex items-center justify-center gap-2.5 w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 group/btn"
       >
         <span>Activate Cashback</span>

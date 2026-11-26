@@ -157,7 +157,7 @@ function DealCardContent({ product }: DealCardProps) {
           href={dealUrl}
           onClick={(e) => e.stopPropagation()}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="sponsored noopener noreferrer"
           className="w-full inline-flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl font-bold text-xs min-[360px]:text-xs sm:text-sm bg-purple-700 hover:bg-purple-800 text-white shadow-sm hover:shadow-md hover:shadow-purple-600/25 transition-all active:scale-[0.98]"
         >
           <span className="sm:hidden whitespace-nowrap tracking-tight">View Deal</span>

@@ -596,6 +596,7 @@ export function HeroSlidingBanners({
                     alt={`${slide.storeName} Official Offer Banner`}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/slide:scale-[1.02]"
                     loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     onError={() => setFailedBanners((prev) => ({ ...prev, [slide.id]: true }))}
                   />
                 )}
@@ -603,7 +604,7 @@ export function HeroSlidingBanners({
                 {/* Official Offer Pill Tag */}
                 {showOfficialBadge && (
                   <div className="absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-2xs sm:text-xs font-bold text-white border border-white/20 shadow-md pointer-events-none">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                     <span>Official Ongoing Offer</span>
                   </div>
                 )}

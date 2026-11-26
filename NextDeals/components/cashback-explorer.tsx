@@ -288,7 +288,7 @@ export function CashbackExplorer({ stores }: CashbackExplorerProps) {
                   <a
                     href={redirectUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm hover:shadow transition-all"
                   >
                     <span>Activate</span>

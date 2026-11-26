@@ -401,7 +401,7 @@ export function StoresExplorer({ stores, initialSearch = "" }: StoresExplorerPro
                       <a
                         href={directStoreUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-sm transition-all"
                         title={`Visit ${store.name} website`}
                       >

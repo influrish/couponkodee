@@ -78,7 +78,7 @@ export function ProductGrid({ products }: ProductGridProps) {
               <a
                 href={`/out?url=${encodeURIComponent(product.affiliateUrl)}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
               >
                 View Deal
               </a>

@@ -4,7 +4,7 @@ vi.mock("next/headers", () => ({ headers: vi.fn() }))
 vi.mock("@/lib/cms-settings", () => ({ getCashbackVisibility: vi.fn() }))
 
 import { COUNTRIES } from "@/lib/countries-data"
-import { buildPageMetadata } from "@/lib/seo-meta"
+import { buildPageMetadata, fitTitle } from "@/lib/seo-meta"
 import { PAGE_COPY, type PageKey } from "@/lib/text"
 
 const REGIONS = COUNTRIES.map((c) => c.code.toLowerCase())
@@ -40,5 +40,19 @@ describe("page metadata for every page and country", () => {
   it("points the social preview at the regional URL of the page", () => {
     const meta = buildPageMetadata("coupons", "uk", true)
     expect((meta.openGraph as { url: string }).url).toMatch(/\/uk\/coupons$/)
+  })
+})
+
+describe("fitTitle", () => {
+  it("returns the first candidate that fits in 60 characters", () => {
+    const long = "A Very Long Store Name Coupons & Promo Codes: Up to 70% Off (November 2026) | CouponKodee"
+    const short = "A Very Long Store Name Coupons | CouponKodee"
+    expect(fitTitle([long, short])).toBe(short)
+  })
+
+  it("truncates the last candidate with an ellipsis when nothing fits", () => {
+    const result = fitTitle(["x".repeat(80)])
+    expect(result.length).toBe(60)
+    expect(result.endsWith("…")).toBe(true)
   })
 })

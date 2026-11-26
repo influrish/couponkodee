@@ -74,7 +74,7 @@ export function FeaturedDeals({ products }: FeaturedDealsProps) {
               </div>
 
               <Button className="w-full" asChild>
-                <a href={product.affiliateUrl} target="_blank" rel="noopener noreferrer">
+                <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
                   View Deal
                 </a>
               </Button>

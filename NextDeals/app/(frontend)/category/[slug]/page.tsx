@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
-import { getRegionPhrase, withSocialPreview } from "@/lib/seo-meta"
+import { fitTitle, getRegionPhrase, withSocialPreview } from "@/lib/seo-meta"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOfferCard } from "@/components/store-offer-card"
 import { getBrandLogo } from "@/lib/brand-logos"
@@ -131,7 +131,11 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     const where = await getRegionPhrase()
     return withSocialPreview(
       {
-        title: `${meta.name} Coupons & Deals ${where} | CouponKodee`,
+        title: fitTitle([
+          `${meta.name} Coupons & Deals ${where} | CouponKodee`,
+          `${meta.name} Coupons ${where} | CouponKodee`,
+          `${meta.name} Deals | CouponKodee`,
+        ]),
         description: isCashbackEnabled
           ? meta.description
           : meta.description.replace(/and cashback\s*/gi, "").replace(/,\s*promo codes and cashback/gi, " and promo codes"),
@@ -449,7 +453,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                       <a
                         href={redirectUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored noopener noreferrer"
                         className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-sm font-bold text-white shadow-sm transition-all"
                       >
                         <span>Activate</span>
