@@ -1,12 +1,9 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { DollarSign, ExternalLink, ShieldCheck } from "lucide-react"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Affiliate Disclosure | CouponKodee",
-  description: "Read the CouponKodee Affiliate Disclosure to learn how we earn commissions through affiliate links at zero cost to you.",
-}
+export const generateMetadata = () => getPageMetadata("affiliateDisclosure")
 
 export default async function AffiliateDisclosurePage() {
   const cmsPage = await getCmsPage("affiliate-disclosure")

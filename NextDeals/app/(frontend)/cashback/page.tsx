@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "@/components/localized-link"
 import { getDbStores } from "@/lib/db-stores"
@@ -20,12 +19,9 @@ import {
   Wallet,
   Zap,
 } from "lucide-react"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Highest Cashback Offers & Rates | CouponKodee",
-  description:
-    "Earn extra cashback on top of store discounts from 500+ top Indian retailers. Transfer your real cash earnings directly to your bank account or UPI.",
-}
+export const generateMetadata = () => getPageMetadata("cashback")
 
 // ISR revalidation
 export const revalidate = 60

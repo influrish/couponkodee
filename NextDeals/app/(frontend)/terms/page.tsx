@@ -1,11 +1,8 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Terms of Service | CouponKodee",
-  description: "Read the Terms of Service governing the use of CouponKodee and its coupon aggregation services.",
-}
+export const generateMetadata = () => getPageMetadata("terms")
 
 export default async function TermsPage() {
   const cmsPage = await getCmsPage("terms")

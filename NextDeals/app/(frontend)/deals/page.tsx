@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import { getStoreOffers } from "@/lib/stores-data"
 import { getDbStores } from "@/lib/db-stores"
@@ -15,12 +14,9 @@ import {
 import { mergeOffers, relationSlug, slugifyMerchant } from "@/lib/offer-merge"
 import { getOfferCount } from "@/lib/offer-count"
 import { StoreTile } from "@/components/store-tile"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Best Trending Deals, Sales & Price Drops | CouponKodee",
-  description:
-    "Discover the biggest price drops, clearance sales, and limited-time deals from 500+ top Indian and global stores like Amazon, Myntra, Swiggy, and Flipkart.",
-}
+export const generateMetadata = () => getPageMetadata("deals")
 
 // ISR revalidation
 export const revalidate = 60

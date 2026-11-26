@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
+import { getRegionPhrase, withSocialPreview } from "@/lib/seo-meta"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOfferCard } from "@/components/store-offer-card"
 import { getBrandLogo } from "@/lib/brand-logos"
@@ -127,14 +128,16 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const meta = CATEGORY_META[slug]
 
   if (meta) {
-    return {
-      title: isCashbackEnabled
-        ? `${meta.name} Coupons, Promo Codes & Cashback Deals | CouponKodee`
-        : `${meta.name} Coupons & Promo Deals | CouponKodee`,
-      description: isCashbackEnabled
-        ? meta.description
-        : meta.description.replace(/and cashback\s*/gi, "").replace(/,\s*promo codes and cashback/gi, " and promo codes"),
-    }
+    const where = await getRegionPhrase()
+    return withSocialPreview(
+      {
+        title: `${meta.name} Coupons & Deals ${where} | CouponKodee`,
+        description: isCashbackEnabled
+          ? meta.description
+          : meta.description.replace(/and cashback\s*/gi, "").replace(/,\s*promo codes and cashback/gi, " and promo codes"),
+      },
+      `/category/${slug}`,
+    )
   }
 
   try {

@@ -1,5 +1,4 @@
 import Link from "@/components/localized-link"
-import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
@@ -38,15 +37,12 @@ import {
   Wallet,
   Zap,
 } from "lucide-react"
+import { getPageMetadata } from "@/lib/seo-meta"
 
 // ISR: Revalidate every 60 seconds
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "CouponKodee | Verified Coupons, Deals & Cashback",
-  description:
-    "Verified coupon codes, trending deals and cashback from top online stores worldwide. Pick your country, copy a code and save on every order.",
-}
+export const generateMetadata = () => getPageMetadata("home")
 
 interface HomePageProps {
   searchParams: Promise<{ q?: string }>

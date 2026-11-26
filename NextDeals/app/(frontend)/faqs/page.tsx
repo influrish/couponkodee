@@ -1,11 +1,8 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQs) | CouponKodee",
-  description: "Find answers to commonly asked questions about using CouponKodee coupons, promo codes, deals, and discounts.",
-}
+export const generateMetadata = () => getPageMetadata("faqs")
 
 const faqs = [
   {

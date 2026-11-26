@@ -15,6 +15,7 @@ import { headers } from "next/headers"
 import Script from "next/script"
 import { COUNTRIES } from "@/lib/countries-data"
 import { SITE_ORIGIN } from "@/lib/site-url"
+import { buildPageMetadata } from "@/lib/seo-meta"
 import { DEFAULT_REGION, FALLBACK_REGION, regionToCountryCode } from "@/lib/regions"
 
 export const dynamic = "force-dynamic"
@@ -54,8 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(SITE_ORIGIN),
-    title: "CouponKodee | Verified Coupons, Deals & Cashback",
-    description: "Save on every order with verified coupon codes, trending deals and cashback from top Indian and global stores.",
+    ...buildPageMetadata("home", region, true),
     alternates: { canonical: regionUrl(region, path), languages },
     icons: { icon: [{ url: "/brand-mark.svg", type: "image/svg+xml" }] },
   }

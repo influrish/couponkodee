@@ -1,12 +1,9 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { ShieldCheck, Sparkles, Tag, Users } from "lucide-react"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "About Us | CouponKodee",
-  description: "Learn more about CouponKodee, our mission to help shoppers save money with verified coupons and curated deals.",
-}
+export const generateMetadata = () => getPageMetadata("about")
 
 export default async function AboutPage() {
   const cmsPage = await getCmsPage("about")

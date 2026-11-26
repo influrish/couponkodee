@@ -1,11 +1,8 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | CouponKodee",
-  description: "Read the CouponKodee Privacy Policy to understand how we collect, use, and protect your information.",
-}
+export const generateMetadata = () => getPageMetadata("privacy")
 
 export default async function PrivacyPage() {
   const cmsPage = await getCmsPage("privacy")

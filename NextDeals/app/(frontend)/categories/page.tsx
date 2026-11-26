@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import {
   getStoresByCategory,
@@ -29,12 +28,9 @@ import {
   Utensils,
   Zap,
 } from "lucide-react"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Browse All Shopping Categories | CouponKodee",
-  description:
-    "Explore coupons, promo codes, and cashback offers across all top shopping categories: Fashion, Electronics, Food, Travel, Beauty, Home, and Grocery.",
-}
+export const generateMetadata = () => getPageMetadata("categories")
 
 // ISR revalidation
 export const revalidate = 60

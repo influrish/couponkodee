@@ -1,12 +1,9 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { HelpCircle, Search, ShoppingBag, AlertCircle } from "lucide-react"
 import Link from "@/components/localized-link"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Help Center | CouponKodee",
-  description: "Find helpful guides and tips on how to save money, find coupons, and troubleshoot promo codes on CouponKodee.",
-}
+export const generateMetadata = () => getPageMetadata("help")
 
 export default function HelpPage() {
   return (

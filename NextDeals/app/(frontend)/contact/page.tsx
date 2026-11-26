@@ -1,13 +1,10 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { ContactForm } from "@/components/contact-form"
 import { Mail, MessageSquare, MapPin } from "lucide-react"
 import { getSiteSettingsData, getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Contact Us | CouponKodee",
-  description: "Get in touch with the CouponKodee team for inquiries, merchant partnerships, or support.",
-}
+export const generateMetadata = () => getPageMetadata("contact")
 
 export default async function ContactPage() {
   const siteSettings = await getSiteSettingsData()

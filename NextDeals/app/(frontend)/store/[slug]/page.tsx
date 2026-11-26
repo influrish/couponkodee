@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { SITE_ORIGIN } from "@/lib/site-url"
+import { withSocialPreview } from "@/lib/seo-meta"
 import { toJsonLd } from "@/lib/structured-data"
 import { getDbStores, getDbStoreBySlug, getDbSimilarStores } from "@/lib/db-stores"
 import { Breadcrumb } from "@/components/breadcrumb"
@@ -64,10 +65,10 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const codes = offers.filter((o) => o.code).length
   const month = currentMonthLabel()
 
-  return {
+  return withSocialPreview({
     title: `${store.name} Coupons & Promo Codes${best ? `: Up to ${best}% Off` : ""} (${month}) | CouponKodee`,
     description: `${offers.length} verified ${store.name} offers for ${month}${codes ? `, including ${codes} working coupon ${codes === 1 ? "code" : "codes"}` : ""}${best ? `. Save up to ${best}%` : ""}. Tested daily; copy a code and shop in one click.`,
-  }
+  }, `/store/${slug}`)
 }
 
 export default async function StorePage({ params }: StorePageProps) {

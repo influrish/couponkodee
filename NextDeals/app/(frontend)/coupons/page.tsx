@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import { getStoreOffers } from "@/lib/stores-data"
 import { getDbStores } from "@/lib/db-stores"
@@ -14,12 +13,9 @@ import {
 import { mergeOffers, relationSlug, slugifyMerchant } from "@/lib/offer-merge"
 import { getOfferCount } from "@/lib/offer-count"
 import { StoreTile } from "@/components/store-tile"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Verified Coupons & Promo Codes | CouponKodee",
-  description:
-    "Find 100% verified coupon codes and promo vouchers for Amazon, Myntra, Swiggy, Flipkart, and 500+ top online stores. Copy codes with 1 click and save instantly.",
-}
+export const generateMetadata = () => getPageMetadata("coupons")
 
 // ISR revalidation
 export const revalidate = 60

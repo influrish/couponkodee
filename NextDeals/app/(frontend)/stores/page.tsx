@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import { getDbStores } from "@/lib/db-stores"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 import { Breadcrumb } from "@/components/breadcrumb"
@@ -12,12 +11,9 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "All Stores & Brands | CouponKodee - Verified Coupons & Exclusive Deals",
-  description:
-    "Browse 500+ top Indian and international online stores. Find verified coupon codes and exclusive discount vouchers.",
-}
+export const generateMetadata = () => getPageMetadata("stores")
 
 // ISR revalidation
 export const revalidate = 60
