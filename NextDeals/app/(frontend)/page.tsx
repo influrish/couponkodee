@@ -1,5 +1,8 @@
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { DEFAULT_REGION } from "@/lib/regions"
+import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 import { HomeHero } from "@/components/home-hero"
 import { HomeDynamicContent } from "@/components/home-dynamic-content"
@@ -42,7 +45,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: "CouponKodee | Verified Coupons, Deals & Cashback",
   description:
-    "Save on every order with verified coupon codes, trending deals and cashback from Amazon, Flipkart, Myntra, Swiggy and 500+ stores.",
+    "Verified coupon codes, trending deals and cashback from top online stores worldwide. Pick your country, copy a code and save on every order.",
 }
 
 interface HomePageProps {
@@ -97,6 +100,7 @@ const faqs = [
 export default async function HomePage({ searchParams }: HomePageProps) {
   const { q } = await searchParams
   const searchTerm = q?.trim()
+  const region = (await headers()).get("x-region") || DEFAULT_REGION
 
   const siteSettings = await getSiteSettingsData()
   const isCashbackEnabled = siteSettings.cashbackVisibility === "on"
@@ -252,6 +256,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <div className="couponkodee-home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(buildSiteGraph(region)) }} />
       {/* 1. HERO SECTION (Dynamic by Country & CMS) */}
       <HomeHero searchTerm={searchTerm} heroSettings={siteSettings.hero} />
 
