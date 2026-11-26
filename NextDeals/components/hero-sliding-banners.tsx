@@ -652,7 +652,7 @@ export function HeroSlidingBanners({
               e.stopPropagation()
               setCurrentSlide(idx)
             }}
-            className="group/dot inline-flex items-center justify-center p-1.5"
+            className="group/dot inline-flex min-h-[24px] min-w-[24px] items-center justify-center p-1.5"
             aria-label={`Go to banner slide ${idx + 1}`}
             aria-current={currentSlide === idx ? "true" : undefined}
           >

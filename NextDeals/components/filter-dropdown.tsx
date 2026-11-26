@@ -237,7 +237,7 @@ export function RegionFilterDropdown({
         }`}
         aria-expanded={isOpen}
       >
-        <span className="text-slate-500 font-semibold">Region:</span>
+        <span className="text-slate-600 font-semibold">Region:</span>
         <CountryFlag code={country.code} size="sm" />
         <span className="truncate max-w-[130px] sm:max-w-[180px]">{country.name}</span>
         <span className="px-1.5 py-0.5 rounded bg-purple-100 text-2xs font-bold text-purple-800 uppercase">

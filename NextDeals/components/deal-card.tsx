@@ -129,7 +129,7 @@ function DealCardContent({ product }: DealCardProps) {
               </span>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1 text-2xs font-semibold text-emerald-600">
+            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
               <BadgeCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
               <span>Verified</span>
             </span>

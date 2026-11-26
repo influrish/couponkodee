@@ -72,7 +72,7 @@ export function CountrySelector({
             <CountryFlag code={country.code} size="lg" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs font-semibold text-slate-500">Region:</span>
+                <span className="text-xs font-semibold text-slate-600">Region:</span>
                 <span className="text-xs font-bold text-slate-900 truncate">
                   {country.name}
                 </span>

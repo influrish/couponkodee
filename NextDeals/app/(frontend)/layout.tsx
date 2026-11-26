@@ -89,9 +89,15 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
           <CashbackProvider enabled={isCashbackEnabled}>
             <CountryProvider initialCode={countryCode}>
               <AuthProvider>
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-purple-800 focus:shadow-lg"
+                >
+                  Skip to main content
+                </a>
                 <div className="min-h-screen flex flex-col overflow-x-clip w-full">
                   <Header initialData={headerData} isCashbackEnabled={isCashbackEnabled} />
-                  <main className="flex-1 w-full overflow-x-clip">{children}</main>
+                  <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-clip outline-none">{children}</main>
                   <Footer initialData={footerData} isCashbackEnabled={isCashbackEnabled} />
                 </div>
               </AuthProvider>

@@ -149,6 +149,17 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
     signupBtn: "bg-purple-700 hover:bg-purple-800 text-white shadow-purple-200",
   }
 
+  // Escape closes the user menu and the mobile drawer (keyboard users)
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return
+      setUserMenuOpen(false)
+      setMobileOpen(false)
+    }
+    document.addEventListener("keydown", handleEscape)
+    return () => document.removeEventListener("keydown", handleEscape)
+  }, [])
+
   // Close user dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -168,7 +179,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
       {announcement.enabled && announcement.text && (isCashbackEnabled || (!/cashback/i.test(announcement.text) && announcement.link !== "/cashback")) && (
         <aside
           aria-label="Announcement"
-          className={`text-sm py-2 px-4 text-center font-bold border-b border-purple-900/20 shadow-xs relative z-50 ${announcementBgClasses}`}
+          className={`text-sm py-2 px-4 text-center font-semibold border-b border-purple-900/20 shadow-xs relative z-50 ${announcementBgClasses}`}
           style={Object.keys(customAnnouncementStyle).length > 0 ? customAnnouncementStyle : undefined}
         >
           <div className="container flex items-center justify-center gap-2 flex-wrap">
@@ -207,10 +218,11 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
             {features.showSearch && (
               <div className="hidden lg:flex flex-1 max-w-sm xl:max-w-md mx-2">
                 <form action={searchAction} method="GET" className="relative w-full">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                  <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
                   <input
-                    type="text"
+                    type="search"
                     name="q"
+                    aria-label="Search stores, coupons and deals"
                     placeholder={search.placeholder || "Search 500+ stores, coupons or deals..."}
                     className="w-full text-ellipsis pl-10 pr-24 py-2 rounded-full border border-slate-300 bg-slate-50 focus:bg-white focus:border-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-100 text-sm text-slate-800 transition-all"
                   />
@@ -225,7 +237,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
             )}
 
             {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center space-x-1 lg:space-x-2">
+            <nav aria-label="Primary" className="hidden xl:flex items-center space-x-1 lg:space-x-2">
               {menuItems.map((item) => (
                 <Link
                   key={item.label}
@@ -261,6 +273,8 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   <button
                     type="button"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
+                    aria-haspopup="menu"
+                    aria-expanded={userMenuOpen}
                     className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-all text-sm font-semibold text-slate-800 shadow-xs"
                   >
                     <div className="h-7 w-7 rounded-full bg-purple-700 text-white flex items-center justify-center font-bold text-xs">
@@ -365,10 +379,11 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
             {/* Mobile Search */}
             {features.showSearch && (
               <form action={searchAction} method="GET" className="relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
                 <input
-                  type="text"
+                  type="search"
                   name="q"
+                  aria-label="Search stores, coupons and deals"
                   placeholder={search.placeholder || "Search 500+ stores, coupons or deals..."}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:outline-none focus:border-purple-600"
                 />
@@ -376,7 +391,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
             )}
 
             {/* Mobile Nav Links: Home, Stores, Categories, Coupons, Deals, Cashback */}
-            <div className="grid grid-cols-2 gap-2">
+            <nav aria-label="Mobile" className="grid grid-cols-2 gap-2">
               {allNavItems.map((item) => (
                 <Link
                   key={item.label}
@@ -384,7 +399,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   target={item.openInNewTab ? "_blank" : undefined}
                   rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-sm font-bold text-slate-700 hover:text-purple-700"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-sm font-semibold text-slate-700 hover:text-purple-700"
                 >
                   <span>{item.label}</span>
                   {item.badge && (
@@ -400,7 +415,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   )}
                 </Link>
               ))}
-            </div>
+            </nav>
 
             {/* Mobile Auth */}
             <div className="pt-2 border-t border-slate-100">
@@ -450,14 +465,14 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                   <Link
                     href="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 text-center py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700"
+                    className="flex-1 text-center py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700"
                   >
                     {features.loginLabel || "Sign In"}
                   </Link>
                   <Link
                     href="/signup"
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 text-center py-2.5 rounded-xl bg-purple-700 text-white text-sm font-bold"
+                    className="flex-1 text-center py-2.5 rounded-xl bg-purple-700 text-white text-sm font-semibold"
                   >
                     {features.signupLabel || "Join Free"}
                   </Link>
