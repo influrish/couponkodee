@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+
+    <!-- Ensure referrer is sent as the origin only -->
+    <meta name="referrer" content="origin">
+    <meta http-equiv="Referrer-Policy" content="origin">
+
+    <!-- Prevent search engines from indexing -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Prevent caching -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        // Fixed URL to redirect
+        const targetUrl = "https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3094875&clickref=1265";
+
+        // Delay slightly to ensure referrer is sent correctly
+        setTimeout(() => {
+            window.location.replace(targetUrl);
+        }, 500);
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    Redirecting...
+</body>
+</html>
