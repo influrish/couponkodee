@@ -85,6 +85,13 @@ export default async function AffiliateDisclosurePage() {
         </section>
 
         <section className="space-y-4">
+          <h2 className="text-2xl font-semibold">Trademarks</h2>
+          <p className="text-muted-foreground leading-relaxed text-sm">
+            All product trademarks, logos, and brand names belong to their respective owners. Their use on CouponKodee is for identification only and does not imply endorsement.
+          </p>
+        </section>
+
+        <section className="space-y-4">
           <h2 className="text-2xl font-semibold">Questions?</h2>
           <p className="text-muted-foreground leading-relaxed text-sm">
             If you have questions regarding our affiliate relationships or would like more information, feel free to contact us at{" "}
