@@ -121,6 +121,12 @@ export interface SiteSettingsData {
     bannerHoverPause?: boolean
     banners?: HeroBannerItem[]
   }
+  offersByCategory: {
+    enabled: boolean
+    title: string
+    cardsPerTab: number
+    hiddenCategories: string[]
+  }
   howItWorks: {
     kicker: string
     title: string
@@ -287,6 +293,12 @@ export const defaultSiteSettingsData: SiteSettingsData = {
     autoSlideInterval: 4.5,
     showOfficialBadge: true,
     bannerHoverPause: true,
+  },
+  offersByCategory: {
+    enabled: true,
+    title: "Offers By Category",
+    cardsPerTab: 6,
+    hiddenCategories: [],
   },
   howItWorks: {
     kicker: "Easy as 1, 2, 3",

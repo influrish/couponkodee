@@ -2,12 +2,11 @@ import Link from "@/components/localized-link"
 import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
-import { JsonLd } from "@/components/json-ld"
+import { FaqSection } from "@/components/faq-section"
+import { HowItWorks } from "@/components/how-it-works"
 import { RelatedGuides } from "@/components/related-guides"
-import { SeoCopyBlock } from "@/components/seo-copy-block"
 import { getRequestMetaContext } from "@/lib/seo-meta"
-import { PAGE_FAQS, SEO_SECTIONS } from "@/lib/text"
-import { buildFaqJsonLd } from "@/lib/structured-data"
+import { PAGE_FAQS } from "@/lib/text"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 import { HomeHero } from "@/components/home-hero"
 import { HomeDynamicContent } from "@/components/home-dynamic-content"
@@ -28,7 +27,6 @@ import {
   CircleDollarSign,
   Gift,
   Heart,
-  HelpCircle,
   Home,
   Plane,
   Search,
@@ -291,6 +289,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         initialCashbacks={cashbacks}
         initialDeals={featuredProducts}
         searchTerm={searchTerm}
+        offersByCategory={siteSettings.offersByCategory}
       />
 
       <div className="container">
@@ -346,94 +345,28 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
 
         {/* 7. HOW IT WORKS (Configurable in Admin) */}
-        <section id="how-it-works" className="section-block">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">{siteSettings.howItWorks.kicker || "Easy as 1, 2, 3"}</p>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
-              {siteSettings.howItWorks.title}
-            </h2>
-            <p className="text-md text-slate-600 mt-2">
-              {!isCashbackEnabled
-                ? siteSettings.howItWorks.subtitle.replace(/and automatic cashback tracking\.?/gi, "and instant coupon discounts.")
-                : siteSettings.howItWorks.subtitle}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {siteSettings.howItWorks.steps.map((rawStep, idx) => {
-              const bgColors = [
-                "bg-purple-100 text-purple-700",
-                "bg-amber-100 text-amber-700",
-                "bg-emerald-100 text-emerald-700",
-                "bg-blue-100 text-blue-700",
-              ]
-              const colorClass = bgColors[idx % bgColors.length]
-              let title = rawStep.title
-              let description = rawStep.description
-
-              if (!isCashbackEnabled) {
-                if (idx === 0) {
-                  description = description.replace(/or cashback link\s*/gi, "")
-                } else if (idx === 2 || title.toLowerCase().includes("cashback")) {
-                  title = "Enjoy Instant Savings"
-                  description = "Save money instantly with verified promo codes and discount deals applied directly at checkout."
-                }
+        <HowItWorks
+          className="section-block"
+          title={siteSettings.howItWorks.title}
+          description={
+            !isCashbackEnabled
+              ? siteSettings.howItWorks.subtitle.replace(/and automatic cashback tracking\.?/gi, "and instant coupon discounts.")
+              : siteSettings.howItWorks.subtitle
+          }
+          steps={siteSettings.howItWorks.steps.map((step, idx) => {
+            if (isCashbackEnabled) return { title: step.title, description: step.description }
+            if (idx === 0) return { title: step.title, description: step.description.replace(/or cashback link\s*/gi, "") }
+            if (idx === 2 || step.title.toLowerCase().includes("cashback")) {
+              return {
+                title: "Enjoy Instant Savings",
+                description: "Save money instantly with verified promo codes and discount deals applied directly at checkout.",
               }
+            }
+            return { title: step.title, description: step.description }
+          })}
+        />
 
-              return (
-                <div key={idx} className="step-card flex flex-col items-center text-center">
-                  <div className={`w-14 h-14 rounded-2xl ${colorClass} flex items-center justify-center font-extrabold text-xl mb-4 shadow-sm`}>
-                    {rawStep.stepNumber || idx + 1}
-                  </div>
-                  <h3 className="font-extrabold text-slate-900 text-base mb-2">{title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* 8. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
-        <section id="faqs" className="section-block">
-          <JsonLd data={buildFaqJsonLd(visibleFaqs.map((f) => ({ question: f.q, answer: f.a })))} />
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">Got questions?</p>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
-              {siteSettings.faqs.title}
-            </h2>
-            <p className="text-md text-slate-600 mt-2">
-              {!isCashbackEnabled
-                ? siteSettings.faqs.subtitle.replace(/and earning cashback\.?/gi, "and finding the best discounts.")
-                : siteSettings.faqs.subtitle}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3.5">
-            {visibleFaqs
-              .map((faq, i) => (
-                <details
-                  key={i}
-                  className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-sm text-slate-800 hover:text-purple-700">
-                    <span className="flex items-center gap-2.5">
-                      <HelpCircle className="h-4 w-4 text-purple-600 shrink-0" />
-                      {faq.q}
-                    </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-90" />
-                  </summary>
-                  <div className="mt-3 text-xs text-slate-600 leading-relaxed pl-6.5 border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </div>
-                </details>
-              ))}
-          </div>
-        </section>
-
-        {/* 8b. About, region notes and guides (copy lives in lib/text.ts) */}
-        <SeoCopyBlock section={SEO_SECTIONS.home(metaContext)} />
+        {/* 8. Guides */}
         <RelatedGuides slugs={["how-coupon-codes-work", "promo-code-not-working", "compare-deals-before-you-buy"]} />
 
         {/* 9. NEWSLETTER SUBSCRIPTION (Configurable in Admin) */}
@@ -445,6 +378,18 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               : siteSettings.newsletter.subtitle
           }
           buttonText={siteSettings.newsletter.buttonText}
+        />
+
+        {/* 10. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
+        <FaqSection
+          className="section-block"
+          title={siteSettings.faqs.title}
+          subtitle={
+            !isCashbackEnabled
+              ? siteSettings.faqs.subtitle.replace(/and earning cashback\.?/gi, "and finding the best discounts.")
+              : siteSettings.faqs.subtitle
+          }
+          faqs={visibleFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))}
         />
       </div>
     </div>

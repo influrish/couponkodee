@@ -1,12 +1,11 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import Link from "@/components/localized-link"
 import { useCountry } from "@/components/country-context"
 import { CountryFlag } from "@/components/country-flag"
 import { isEntityInCountry } from "@/lib/countries-data"
 import { StoreItem, getStoreOffers } from "@/lib/stores-data"
-import { getBrandLogo } from "@/lib/brand-logos"
 import { CouponCard } from "@/components/coupon-card"
 import { CashbackCard } from "@/components/cashback-card"
 import { DealCard } from "@/components/deal-card"
@@ -21,8 +20,8 @@ import {
   Zap,
 } from "lucide-react"
 import { useCashbackVisibility } from "@/components/cashback-context"
-import { formatOfferCount, getOfferCount } from "@/lib/offer-count"
-import { VerifiedName } from "@/components/store-tile"
+import { PopularStores } from "@/components/popular-stores"
+import { OffersByCategory } from "@/components/offers-by-category"
 
 interface HomeDynamicContentProps {
   allStores: StoreItem[]
@@ -30,6 +29,7 @@ interface HomeDynamicContentProps {
   initialCashbacks: any[]
   initialDeals: any[]
   searchTerm?: string
+  offersByCategory: { enabled: boolean; title: string; cardsPerTab: number; hiddenCategories: string[] }
 }
 
 export function HomeDynamicContent({
@@ -38,10 +38,10 @@ export function HomeDynamicContent({
   initialCashbacks,
   initialDeals,
   searchTerm = "",
+  offersByCategory,
 }: HomeDynamicContentProps) {
   const { country } = useCountry()
   const isCashbackEnabled = useCashbackVisibility()
-  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({})
 
   // 1. Stores operating in active region
   const regionalStores = useMemo(() => {
@@ -176,115 +176,7 @@ export function HomeDynamicContent({
     <div>
       <div className="container">
         {/* 1. POPULAR REGIONAL STORES */}
-        <section id="stores" className="section-block pt-0">
-          <div className="section-heading">
-            <div>
-              <h2 className="mt-0">Popular Stores &amp; {isCashbackEnabled ? "Cashback" : "Offers"}</h2>
-            </div>
-            <Link href="/stores" className="section-link hidden sm:inline-flex">
-              View all {regionalStores.length} stores <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
-            {regionalStores.slice(0, 8).map((store) => {
-              const isFailed = failedLogos[store.slug]
-              const logo = !isFailed ? (store.logoUrl || getBrandLogo(store.slug) || getBrandLogo(store.name)) : null
-              return (
-                <Link
-                  key={store.slug}
-                  href={`/store/${store.slug}`}
-                  className="group relative surface-card p-3 sm:store-card"
-                >
-                  {/* MOBILE VIEW (< 640px) */}
-                  <div className="sm:hidden flex flex-col items-center justify-between text-center w-full gap-2 py-1">
-                    {/* Top: Full brand name with verified badge */}
-                    <span className="line-clamp-2 text-md font-semibold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
-                      <VerifiedName name={store.name} />
-                    </span>
-
-                    {/* Below: Brand logo */}
-                    <div
-                      className={`h-[52px] w-[52px] rounded-xl overflow-hidden shadow-2xs flex items-center justify-center my-0.5 ${
-                        logo ? "bg-white border border-slate-200/80 p-1" : store.bg
-                      }`}
-                    >
-                      {logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={logo}
-                          alt={store.name}
-                          className="h-full w-full object-contain"
-                          onError={() => setFailedLogos((prev) => ({ ...prev, [store.slug]: true }))}
-                        />
-                      ) : (
-                        <span className="font-semibold text-white text-base">{store.initial}</span>
-                      )}
-                    </div>
-
-                    {/* Below the logo: live offer count */}
-                    <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">
-                      {formatOfferCount(getOfferCount(store))}
-                    </span>
-                  </div>
-
-                  {/* DESKTOP / TABLET VIEW (>= 640px) UNCHANGED */}
-                  <div className="hidden sm:flex items-center gap-[0.85rem] w-full">
-                    <span
-                      className={`store-card__logo overflow-hidden ${
-                        logo ? "bg-white border border-slate-200 p-1" : store.bg
-                      }`}
-                    >
-                      {logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={logo}
-                          alt={store.name}
-                          className="h-full w-full object-contain"
-                          onError={() => setFailedLogos((prev) => ({ ...prev, [store.slug]: true }))}
-                        />
-                      ) : (
-                        store.initial
-                      )}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <strong className="truncate group-hover:text-purple-700 transition-colors">
-                        {store.name}
-                      </strong>
-                      {(() => {
-                        // Only promise "Verified Coupons" when the store has live offers to show.
-                        const count = getOfferCount(store)
-                        return (
-                          <>
-                            {count > 0 && (
-                              <span className="text-xs font-semibold text-emerald-700 truncate mt-0.5 block">
-                                {isCashbackEnabled ? (store.cashbackRate || "Verified Coupons") : "Verified Coupons"}
-                              </span>
-                            )}
-                            <small className="text-slate-500 font-medium whitespace-nowrap block mt-0.5">
-                              {formatOfferCount(count)}
-                            </small>
-                          </>
-                        )
-                      })()}
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all shrink-0" />
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-
-          {/* Mobile-only "View all stores →" Button (Beneath Store Cards) */}
-          <div className="mt-3.5 sm:hidden flex justify-center">
-            <Link
-              href="/stores"
-              className="section-link w-full justify-center py-2.5"
-            >
-              View all {regionalStores.length} stores <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
+        <PopularStores stores={regionalStores} title={`Popular Stores & ${isCashbackEnabled ? "Cashback" : "Offers"}`} />
 
         {/* 2. BEST VERIFIED COUPONS FOR THIS REGION */}
         <section id="coupons" className="section-block">
@@ -386,6 +278,16 @@ export function HomeDynamicContent({
               </div>
             </div>
           </section>
+        )}
+
+        {/* 3b. OFFERS BY CATEGORY (tabs, offers and size managed in the admin) */}
+        {offersByCategory.enabled && (
+          <OffersByCategory
+            stores={allStores}
+            title={offersByCategory.title}
+            cardsPerTab={offersByCategory.cardsPerTab}
+            hiddenCategories={offersByCategory.hiddenCategories}
+          />
         )}
 
         {/* 4. TRENDING DEALS OF THE DAY FOR THIS REGION */}
