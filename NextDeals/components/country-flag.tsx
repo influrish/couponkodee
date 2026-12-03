@@ -5,12 +5,12 @@ import React from "react"
 interface CountryFlagProps {
   code?: string
   className?: string
-  size?: "sm" | "md" | "lg"
+  size?: "sm" | "md" | "lg" | "xl"
 }
 
 interface FlagSvgProps {
   label: string
-  size: "sm" | "md" | "lg"
+  size: "sm" | "md" | "lg" | "xl"
   className?: string
   children: React.ReactNode
 }
@@ -20,6 +20,7 @@ function FlagSvg({ label, size, className = "", children }: FlagSvgProps) {
     sm: { width: 18, height: 12 },
     md: { width: 22, height: 15 },
     lg: { width: 27, height: 18 },
+    xl: { width: 36, height: 24 },
   }[size]
 
   return (
