@@ -5,9 +5,7 @@ import {
   ArrowRight,
   BadgeCheck,
   Check,
-  CheckCircle2,
-  Copy,
-  ShieldCheck,
+  ExternalLink,
   Zap,
 } from "lucide-react"
 
@@ -45,6 +43,8 @@ function splitDiscount(badge: string, isCoupon: boolean): { amount: string; labe
 
 import { getBrandLogo } from "@/lib/brand-logos"
 import { CouponModal } from "@/components/coupon-modal"
+import { CouponRevealButton } from "@/components/coupon-reveal-button"
+import { GetDealButton } from "@/components/get-deal-button"
 import { useCashbackVisibility } from "@/components/cashback-context"
 
 function cleanOfferTitle(title: string, discount?: string | null): string {
@@ -165,7 +165,7 @@ function StoreOfferCardContent({
         }`}
       >
         {featured && (
-          <span className="absolute -top-2.5 left-4 rounded-full bg-amber-400 px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider text-amber-950 shadow-sm">
+          <span className="absolute -top-2.5 left-4 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-semibold text-amber-950">
             Top offer
           </span>
         )}
@@ -245,7 +245,7 @@ function StoreOfferCardContent({
   return (
     <article
       onClick={handleCardClick}
-      className="group flex flex-col justify-between h-full p-3 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 shadow-2xs hover:shadow-lg hover:shadow-purple-950/5 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+      className="group surface-card flex flex-col justify-between h-full p-3 sm:p-5 cursor-pointer"
     >
       <div className="flex-1 flex flex-col">
         {/* ==================== MOBILE LAYOUT FOR ALL OFFER CARDS (< 640px) ==================== */}
@@ -262,7 +262,7 @@ function StoreOfferCardContent({
             {logo && !logoError ? (
               <span className="h-[57px] max-h-[57px] w-auto max-w-[130px] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={logo}
                   alt={merchantName}
                   className="h-[57px] w-auto max-w-[130px] object-contain select-none"
@@ -290,9 +290,9 @@ function StoreOfferCardContent({
           <div className="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               {logo && !logoError ? (
-                <span className="h-11 w-11 rounded-xl bg-white border border-slate-200/90 overflow-hidden flex items-center justify-center p-1.5 shadow-2xs shrink-0 group-hover:border-purple-200 transition-colors">
+                <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={logo}
                     alt={merchantName}
                     className="h-full w-full object-contain"
@@ -309,7 +309,7 @@ function StoreOfferCardContent({
               </span>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1 text-2xs font-semibold text-emerald-600">
+            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
               <BadgeCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
               <span>Verified</span>
             </span>
@@ -332,45 +332,35 @@ function StoreOfferCardContent({
 
       </div>
 
-      {/* 4. Standardized CTA Action */}
-      <div className="mt-2.5 sm:mt-4">
-        <button
-          type="button"
-          onClick={handleAction}
-          className={`w-full inline-flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl font-bold text-xs min-[360px]:text-xs sm:text-sm transition-all shadow-sm active:scale-[0.98] ${
-            copied
-              ? "bg-emerald-600 text-white shadow-emerald-600/20"
-              : isCashback
-              ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20 hover:shadow-md"
-              : "bg-purple-700 hover:bg-purple-800 text-white shadow-purple-600/20 hover:shadow-md hover:shadow-purple-600/25"
-          }`}
-        >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-200 shrink-0" />
-              <span className="whitespace-nowrap tracking-tight">Copied! Store Opened</span>
-            </>
-          ) : isCoupon ? (
-            <>
-              <Copy className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-              <span className="sm:hidden whitespace-nowrap tracking-tight">View Coupon</span>
-              <span className="hidden sm:inline whitespace-nowrap tracking-tight">Copy Code &amp; Visit Store</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-0.5 transition-transform group-hover:translate-x-0.5" />
-            </>
-          ) : isCashback ? (
-            <>
-              <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-              <span className="whitespace-nowrap tracking-tight">Activate Cashback &amp; Shop</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-0.5 transition-transform group-hover:translate-x-0.5" />
-            </>
-          ) : (
-            <>
-              <span className="sm:hidden whitespace-nowrap tracking-tight">View Deal</span>
-              <span className="hidden sm:inline whitespace-nowrap tracking-tight">Get Deal &amp; Visit Store</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-0.5 transition-transform group-hover:translate-x-0.5" />
-            </>
-          )}
-        </button>
+      {/* 4. Action: reveal a coupon code, or a single "Get deal" button */}
+      <div className="mt-2.5 sm:mt-4" onClick={(event) => event.stopPropagation()}>
+        {isCoupon && offer.code ? (
+          <>
+            <CouponRevealButton code={offer.code} merchant={merchantName} revealed={copied} onReveal={handleAction} />
+            <a
+              href={redirectUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="mt-1.5 flex min-h-10 items-center justify-center gap-1 rounded-lg text-sm font-semibold text-violet-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"
+            >
+              Visit store <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 !bg-transparent" />
+            </a>
+            <span role="status" className="sr-only">
+              {copied ? "Code copied. The store opened in a new tab." : ""}
+            </span>
+          </>
+        ) : isCashback ? (
+          <button
+            type="button"
+            onClick={handleAction}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            <Zap aria-hidden="true" className="h-4 w-4 shrink-0" />
+            Activate Cashback &amp; Shop
+          </button>
+        ) : (
+          <GetDealButton href={redirectUrl} merchant={merchantName} />
+        )}
       </div>
 
       {/* Pop of Code / Offer Details Modal */}

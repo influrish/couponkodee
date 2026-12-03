@@ -1,11 +1,8 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | CouponKodee",
-  description: "Read the CouponKodee Privacy Policy to understand how we collect, use, and protect your information.",
-}
+export const generateMetadata = () => getPageMetadata("privacy")
 
 export default async function PrivacyPage() {
   const cmsPage = await getCmsPage("privacy")
@@ -13,7 +10,7 @@ export default async function PrivacyPage() {
   const title = cmsPage?.title || "Privacy Policy"
 
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -24,7 +21,7 @@ export default async function PrivacyPage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-2">{title}</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-2">{title}</h1>
           <p className="text-sm text-muted-foreground">{cmsPage?.subtitle || "Last updated: September 2026"}</p>
         </div>
 
@@ -85,7 +82,7 @@ export default async function PrivacyPage() {
           <h2 className="text-xl font-semibold">6. Contact Information</h2>
           <p className="text-muted-foreground leading-relaxed text-sm">
             If you have questions regarding this Privacy Policy or wish to request data deletion, please contact us at{" "}
-            <a href="mailto:privacy@couponkodee.com" className="text-primary hover:underline">
+            <a href="mailto:privacy@couponkodee.com" className="text-primary underline underline-offset-2 hover:text-purple-900">
               privacy@couponkodee.com
             </a>.
           </p>

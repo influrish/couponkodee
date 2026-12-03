@@ -111,7 +111,7 @@ export function StoreOffersView({ storeName, offers }: StoreOffersViewProps) {
     <div className="space-y-5">
       {/* 1. In-Store Search & Verified Toggle */}
       {visibleBaseOffers.length > SEARCH_THRESHOLD && (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 surface-card surface-card--static p-3.5">
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
             <input
@@ -248,7 +248,7 @@ export function StoreOffersView({ storeName, offers }: StoreOffersViewProps) {
           })}
         </div>
       ) : (
-        <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center bg-white shadow-xs">
+        <div className="empty-deals bg-white">
           <p className="text-base font-extrabold text-slate-900">
             No matching offers found
           </p>

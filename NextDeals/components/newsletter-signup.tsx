@@ -1,12 +1,7 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
-import { Button } from "@/components/ui/button" // Reverted import
-import { Input } from "@/components/ui/input" // Reverted import
-import { Card, CardContent } from "@/components/ui/card" // Reverted import
-import { Mail, CheckCircle, AlertCircle } from "lucide-react"
+import { useState, type FormEvent } from "react"
+import { AlertCircle, CheckCircle2 } from "lucide-react"
 import { useCashbackVisibility } from "@/components/cashback-context"
 
 interface NewsletterSignupProps {
@@ -21,109 +16,91 @@ export function NewsletterSignup({
   buttonText = "Subscribe",
 }: NewsletterSignupProps = {}) {
   const isCashbackEnabled = useCashbackVisibility()
-  const displaySubtitle = !isCashbackEnabled
-    ? subtitle.replace(/,\s*fresh deal or cashback offer/gi, " or fresh deal").replace(/or cashback offer/gi, "")
-    : subtitle
+  const displaySubtitle = isCashbackEnabled
+    ? subtitle
+    : subtitle.replace(/,\s*fresh deal or cashback offer/gi, " or fresh deal").replace(/or cashback offer/gi, "")
+
   const [email, setEmail] = useState("")
-  const [firstName, setFirstName] = useState("")
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault()
     setIsLoading(true)
     setError("")
 
     try {
       const response = await fetch("/api/newsletter", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, firstName }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, firstName: "" }),
       })
-
       const data = await response.json()
 
       if (response.ok) {
         setIsSubscribed(true)
         setEmail("")
-        setFirstName("")
       } else {
         setError(data.error || "Something went wrong")
       }
-    } catch (error) {
+    } catch {
       setError("Network error. Please try again.")
     } finally {
       setIsLoading(false)
     }
   }
 
-  if (isSubscribed) {
-    return (
-      <section className="pt-12 sm:py-12 pb-[23px]">
-        <Card className="max-w-2xl mx-auto text-center bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800">
-          <CardContent className="p-8">
-            <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold mb-2 text-green-800 dark:text-green-200">Welcome to couponkodee!</h3>
-            <p className="text-green-700 dark:text-green-300">
-              You&apos;ll receive our best deals and exclusive offers straight to your inbox.
-            </p>
-          </CardContent>
-        </Card>
-      </section>
-    )
-  }
-
   return (
-    <section className="pt-12 sm:py-12 pb-[23px]">
-      <Card
-        className="max-w-2xl mx-auto text-center border border-purple-200/80 shadow-md relative overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/shopping-bg.png')" }}
-      >
-        <div className="absolute inset-0 bg-white/85 backdrop-blur-xs pointer-events-none" />
-        <CardContent className="p-8 relative z-10">
-          <Mail className="w-16 h-16 text-purple-600 mx-auto mb-4" />
-          <h3 className="article-title text-2xl font-bold mb-2 text-slate-900">{heading}</h3>
-          <p className="text-slate-600 text-md leading-relaxed mb-6">
-            {displaySubtitle}
-          </p>
+    <section aria-labelledby="newsletter-heading" className="mt-12 pb-2">
+      <div className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+        <div>
+          <h2 id="newsletter-heading" className="text-xl font-semibold tracking-tight text-slate-900">
+            {heading}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">{displaySubtitle}</p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4 max-w-md mx-auto">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Input
-                type="text"
-                placeholder="First name (optional)"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                className="flex-1"
-              />
-              <Input
+        {isSubscribed ? (
+          <p role="status" className="flex items-center gap-2 text-md font-medium text-emerald-700">
+            <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 !bg-transparent" />
+            You&apos;re subscribed. Watch your inbox for fresh deals.
+          </p>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <label htmlFor="newsletter-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="newsletter-email"
                 type="email"
+                name="email"
+                autoComplete="email"
                 placeholder="Enter your email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
                 required
-                className="flex-1"
+                className="h-11 min-w-0 sm:flex-1 rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-100"
               />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="h-11 shrink-0 rounded-lg bg-violet-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:opacity-60"
+              >
+                {isLoading ? "Subscribing..." : buttonText}
+              </button>
             </div>
-
             {error && (
-              <div className="flex items-center gap-2 text-destructive text-sm">
-                <AlertCircle className="w-4 h-4" />
+              <p role="alert" className="mt-2 flex items-center gap-1.5 text-sm font-medium text-red-700">
+                <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 !bg-transparent" />
                 {error}
-              </div>
+              </p>
             )}
-
-            <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
-              {isLoading ? "Subscribing..." : buttonText}
-            </Button>
+            <p className="mt-2 text-xs text-slate-500">No spam. Unsubscribe anytime.</p>
           </form>
-
-          <p className="text-xs text-muted-foreground mt-4">No spam, unsubscribe anytime. We respect your privacy.</p>
-        </CardContent>
-      </Card>
+        )}
+      </div>
     </section>
   )
 }

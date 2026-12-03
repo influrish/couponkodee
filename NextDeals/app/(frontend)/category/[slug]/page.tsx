@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
+import { fitTitle, getRegionPhrase, withSocialPreview } from "@/lib/seo-meta"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOfferCard } from "@/components/store-offer-card"
 import { getBrandLogo } from "@/lib/brand-logos"
@@ -127,14 +128,20 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const meta = CATEGORY_META[slug]
 
   if (meta) {
-    return {
-      title: isCashbackEnabled
-        ? `${meta.name} Coupons, Promo Codes & Cashback Deals | CouponKodee`
-        : `${meta.name} Coupons & Promo Deals | CouponKodee`,
-      description: isCashbackEnabled
-        ? meta.description
-        : meta.description.replace(/and cashback\s*/gi, "").replace(/,\s*promo codes and cashback/gi, " and promo codes"),
-    }
+    const where = await getRegionPhrase()
+    return withSocialPreview(
+      {
+        title: fitTitle([
+          `${meta.name} Coupons & Deals ${where} | CouponKodee`,
+          `${meta.name} Coupons ${where} | CouponKodee`,
+          `${meta.name} Deals | CouponKodee`,
+        ]),
+        description: isCashbackEnabled
+          ? meta.description
+          : meta.description.replace(/and cashback\s*/gi, "").replace(/,\s*promo codes and cashback/gi, " and promo codes"),
+      },
+      `/category/${slug}`,
+    )
   }
 
   try {
@@ -248,13 +255,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <div className="container py-8">
         {/* Category Header Banner */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm mb-10">
+        <section className="surface-card surface-card--static p-6 sm:p-8 mb-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
               <ShoppingBag className="h-3.5 w-3.5" />
               Category Hub
             </div>
-            <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-4xl font-semibold text-slate-900 tracking-tight">
               {categoryName} Coupons &amp; {isCashbackEnabled ? "Cashback" : "Deals"}
             </h1>
             <p className="mt-2 text-md text-slate-700 leading-relaxed">
@@ -285,10 +292,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <section className="mb-12">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
-                  TOP BRANDS
+                <p className="text-xs font-semibold tracking-normal text-purple-700">
+                  Top brands
                 </p>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-xl font-semibold text-slate-900">
                   Popular {categoryName} Stores
                 </h2>
               </div>
@@ -308,12 +315,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   <Link
                     key={store.slug}
                     href={`/store/${store.slug}`}
-                    className="group flex flex-col justify-between p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-md transition-all"
+                    className="group surface-card flex flex-col justify-between p-3 sm:p-4"
                   >
                     {/* MOBILE LAYOUT (< 640px) */}
                     <div className="sm:hidden flex flex-col items-center justify-between text-center w-full gap-2 py-1">
                       {/* Top: Full brand name with verified badge */}
-                      <span className="line-clamp-2 text-md font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
+                      <span className="line-clamp-2 text-md font-semibold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
                         <VerifiedName name={store.name} />
                       </span>
 
@@ -383,10 +390,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {categoryCashbackStores.length > 0 && (
           <section className="mb-12">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <p className="text-xs font-semibold tracking-normal text-emerald-700">
                 MAXIMIZE REWARDS
               </p>
-              <h2 className="text-xl font-extrabold text-slate-900">
+              <h2 className="text-xl font-semibold text-slate-900">
                 Top Cashback Rates in {categoryName}
               </h2>
             </div>
@@ -400,7 +407,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 return (
                   <article
                     key={`cashback-${store.slug}`}
-                    className="flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all"
+                    className="surface-card flex flex-col justify-between p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
@@ -446,7 +453,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                       <a
                         href={redirectUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored noopener noreferrer"
                         className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-sm font-bold text-white shadow-sm transition-all"
                       >
                         <span>Activate</span>
@@ -463,10 +470,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {/* 3. COUPONS & DEALS IN THIS CATEGORY */}
         <section>
           <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
-              HANDPICKED &amp; VERIFIED
+            <p className="text-xs font-semibold tracking-normal text-purple-700">
+              Handpicked &amp; verified
             </p>
-            <h2 className="text-xl font-extrabold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900">
               Best Coupons &amp; Deals for {categoryName}
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
@@ -494,7 +501,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center bg-white">
+            <div className="empty-deals bg-white">
               <p className="text-sm font-bold text-slate-700">No active offers found right now.</p>
               <p className="text-xs text-slate-500 mt-1">Please explore our other popular categories or stores.</p>
               <Link

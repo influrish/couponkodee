@@ -1,5 +1,9 @@
+import { headers } from "next/headers"
 import Link from "@/components/localized-link"
 import { ChevronRight } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
+import { DEFAULT_REGION } from "@/lib/regions"
+import { buildBreadcrumbJsonLd } from "@/lib/structured-data"
 
 interface BreadcrumbItem {
   label: string
@@ -13,7 +17,8 @@ interface BreadcrumbProps {
   className?: string
 }
 
-export function Breadcrumb({ items, variant = "inline", className = "" }: BreadcrumbProps) {
+export async function Breadcrumb({ items, variant = "inline", className = "" }: BreadcrumbProps) {
+  const region = (await headers()).get("x-region") || DEFAULT_REGION
   const trail = (
     <nav aria-label="Breadcrumb" className={variant === "inline" ? className : undefined}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
@@ -36,13 +41,21 @@ export function Breadcrumb({ items, variant = "inline", className = "" }: Breadc
     </nav>
   )
 
+  const markup = <JsonLd data={buildBreadcrumbJsonLd(items, region)} />
+
   if (variant === "bar") {
     return (
       <div className={`border-b border-slate-200 bg-white ${className}`}>
+        {markup}
         <div className="container py-3">{trail}</div>
       </div>
     )
   }
 
-  return trail
+  return (
+    <>
+      {markup}
+      {trail}
+    </>
+  )
 }

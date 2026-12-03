@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { withSocialPreview } from "@/lib/seo-meta"
 import { notFound } from "next/navigation"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { getCmsPage } from "@/lib/cms-settings"
@@ -17,13 +18,16 @@ export async function generateMetadata({ params }: DynamicPageProps): Promise<Me
     }
   }
 
-  return {
-    title: page.metaTitle || `${page.title} | CouponKodee`,
-    description:
-      page.metaDescription ||
-      page.subtitle ||
-      `Read ${page.title} on CouponKodee - India's leading cashback & coupons platform.`,
-  }
+  return withSocialPreview(
+    {
+      title: page.metaTitle || `${page.title} | CouponKodee`,
+      description:
+        page.metaDescription ||
+        page.subtitle ||
+        `Read ${page.title} on CouponKodee, your guide to verified coupons, deals and cashback.`,
+    },
+    `/p/${slug}`,
+  )
 }
 
 export default async function DynamicCmsPage({ params }: DynamicPageProps) {

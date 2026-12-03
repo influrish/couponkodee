@@ -121,6 +121,12 @@ export interface SiteSettingsData {
     bannerHoverPause?: boolean
     banners?: HeroBannerItem[]
   }
+  offersByCategory: {
+    enabled: boolean
+    title: string
+    cardsPerTab: number
+    hiddenCategories: string[]
+  }
   howItWorks: {
     kicker: string
     title: string
@@ -288,8 +294,14 @@ export const defaultSiteSettingsData: SiteSettingsData = {
     showOfficialBadge: true,
     bannerHoverPause: true,
   },
+  offersByCategory: {
+    enabled: true,
+    title: "Offers By Category",
+    cardsPerTab: 6,
+    hiddenCategories: [],
+  },
   howItWorks: {
-    kicker: "EASY AS 1, 2, 3",
+    kicker: "Easy as 1, 2, 3",
     title: "How CouponKodee Works",
     subtitle:
       "Start saving in three easy steps with verified promo codes and instant discounts.",

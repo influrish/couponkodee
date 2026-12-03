@@ -1371,6 +1371,12 @@ export interface SiteSetting {
         }[]
       | null;
   };
+  offersByCategory?: {
+    enabled?: boolean | null;
+    title?: string | null;
+    cardsPerTab?: number | null;
+    hiddenCategories?: ('fashion' | 'electronics' | 'food' | 'travel' | 'beauty' | 'home' | 'grocery')[] | null;
+  };
   howItWorks?: {
     kicker?: string | null;
     title?: string | null;

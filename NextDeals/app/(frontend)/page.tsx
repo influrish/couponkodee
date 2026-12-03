@@ -1,5 +1,12 @@
 import Link from "@/components/localized-link"
-import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { DEFAULT_REGION } from "@/lib/regions"
+import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
+import { FaqSection } from "@/components/faq-section"
+import { HowItWorks } from "@/components/how-it-works"
+import { RelatedGuides } from "@/components/related-guides"
+import { getRequestMetaContext } from "@/lib/seo-meta"
+import { PAGE_FAQS } from "@/lib/text"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 import { HomeHero } from "@/components/home-hero"
 import { HomeDynamicContent } from "@/components/home-dynamic-content"
@@ -20,7 +27,6 @@ import {
   CircleDollarSign,
   Gift,
   Heart,
-  HelpCircle,
   Home,
   Plane,
   Search,
@@ -35,15 +41,15 @@ import {
   Wallet,
   Zap,
 } from "lucide-react"
+import { getPageMetadata } from "@/lib/seo-meta"
+
+/** Shortest FAQ list shown on the homepage. */
+const MIN_HOME_FAQS = 5
 
 // ISR: Revalidate every 60 seconds
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "CouponKodee | Verified Coupons, Deals & Cashback",
-  description:
-    "Save on every order with verified coupon codes, trending deals and cashback from Amazon, Flipkart, Myntra, Swiggy and 500+ stores.",
-}
+export const generateMetadata = () => getPageMetadata("home")
 
 interface HomePageProps {
   searchParams: Promise<{ q?: string }>
@@ -97,9 +103,29 @@ const faqs = [
 export default async function HomePage({ searchParams }: HomePageProps) {
   const { q } = await searchParams
   const searchTerm = q?.trim()
+  const region = (await headers()).get("x-region") || DEFAULT_REGION
 
   const siteSettings = await getSiteSettingsData()
   const isCashbackEnabled = siteSettings.cashbackVisibility === "on"
+  const metaContext = await getRequestMetaContext(isCashbackEnabled)
+
+  // The questions shown below and the FAQPage markup come from this one list, so they always match.
+  // Admin-managed questions come first; real defaults fill the list up to MIN_HOME_FAQS when the CMS has few.
+  const cmsFaqs = siteSettings.faqs.items
+    .filter((faq) => isCashbackEnabled || !faq.q.toLowerCase().includes("cashback"))
+    .map((faq) => ({
+      q: faq.q,
+      a: isCashbackEnabled ? faq.a : faq.a.replace(/,\s*or earn cashback/gi, "").replace(/or earn cashback/gi, ""),
+    }))
+  const knownQuestions = new Set(cmsFaqs.map((faq) => faq.q.trim().toLowerCase()))
+  // A default that asks the same thing as a CMS question in different words is skipped too.
+  const FREE_TO_USE = /free to use/i
+  const cmsCoversFreeToUse = cmsFaqs.some((faq) => FREE_TO_USE.test(faq.q))
+  const defaultFaqs = PAGE_FAQS.home(metaContext)
+    .filter((faq) => !knownQuestions.has(faq.question.trim().toLowerCase()))
+    .filter((faq) => !(cmsCoversFreeToUse && FREE_TO_USE.test(faq.question)))
+    .map((faq) => ({ q: faq.question, a: faq.answer }))
+  const visibleFaqs = [...cmsFaqs, ...defaultFaqs.slice(0, Math.max(0, MIN_HOME_FAQS - cmsFaqs.length))]
 
   let featuredProducts: any[] = []
   let coupons: any[] = []
@@ -252,6 +278,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <div className="couponkodee-home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(buildSiteGraph(region)) }} />
       {/* 1. HERO SECTION (Dynamic by Country & CMS) */}
       <HomeHero searchTerm={searchTerm} heroSettings={siteSettings.hero} />
 
@@ -262,6 +289,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         initialCashbacks={cashbacks}
         initialDeals={featuredProducts}
         searchTerm={searchTerm}
+        offersByCategory={siteSettings.offersByCategory}
       />
 
       <div className="container">
@@ -269,7 +297,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section id="categories" className="section-block section-block--tight">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">SHOP BY INTEREST</p>
+              <p className="section-kicker">Shop by interest</p>
               <h2>Top Categories</h2>
             </div>
             <Link href="/categories" className="section-link hidden sm:inline-flex">
@@ -290,7 +318,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden flex items-center justify-center p-0 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-1 group-hover:shadow-[0_10px_25px_rgba(124,58,237,0.18)]">
                     <img
                       src={imgUrl}
-                      alt={category.name}
+                      alt=""
                       width={112}
                       height={112}
                       className="w-full h-full object-contain select-none transition-transform duration-300 group-hover:scale-105"
@@ -317,99 +345,29 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
 
         {/* 7. HOW IT WORKS (Configurable in Admin) */}
-        <section id="how-it-works" className="section-block">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">{siteSettings.howItWorks.kicker || "EASY AS 1, 2, 3"}</p>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
-              {siteSettings.howItWorks.title}
-            </h2>
-            <p className="text-md text-slate-600 mt-2">
-              {!isCashbackEnabled
-                ? siteSettings.howItWorks.subtitle.replace(/and automatic cashback tracking\.?/gi, "and instant coupon discounts.")
-                : siteSettings.howItWorks.subtitle}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {siteSettings.howItWorks.steps.map((rawStep, idx) => {
-              const bgColors = [
-                "bg-purple-100 text-purple-700",
-                "bg-amber-100 text-amber-700",
-                "bg-emerald-100 text-emerald-700",
-                "bg-blue-100 text-blue-700",
-              ]
-              const colorClass = bgColors[idx % bgColors.length]
-              let title = rawStep.title
-              let description = rawStep.description
-
-              if (!isCashbackEnabled) {
-                if (idx === 0) {
-                  description = description.replace(/or cashback link\s*/gi, "")
-                } else if (idx === 2 || title.toLowerCase().includes("cashback")) {
-                  title = "Enjoy Instant Savings"
-                  description = "Save money instantly with verified promo codes and discount deals applied directly at checkout."
-                }
+        <HowItWorks
+          className="section-block"
+          title={siteSettings.howItWorks.title}
+          description={
+            !isCashbackEnabled
+              ? siteSettings.howItWorks.subtitle.replace(/and automatic cashback tracking\.?/gi, "and instant coupon discounts.")
+              : siteSettings.howItWorks.subtitle
+          }
+          steps={siteSettings.howItWorks.steps.map((step, idx) => {
+            if (isCashbackEnabled) return { title: step.title, description: step.description }
+            if (idx === 0) return { title: step.title, description: step.description.replace(/or cashback link\s*/gi, "") }
+            if (idx === 2 || step.title.toLowerCase().includes("cashback")) {
+              return {
+                title: "Enjoy Instant Savings",
+                description: "Save money instantly with verified promo codes and discount deals applied directly at checkout.",
               }
+            }
+            return { title: step.title, description: step.description }
+          })}
+        />
 
-              return (
-                <div key={idx} className="step-card flex flex-col items-center text-center">
-                  <div className={`w-14 h-14 rounded-2xl ${colorClass} flex items-center justify-center font-extrabold text-xl mb-4 shadow-sm`}>
-                    {rawStep.stepNumber || idx + 1}
-                  </div>
-                  <h3 className="font-extrabold text-slate-900 text-base mb-2">{title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* 8. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
-        <section id="faqs" className="section-block">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="section-kicker justify-center">GOT QUESTIONS?</p>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
-              {siteSettings.faqs.title}
-            </h2>
-            <p className="text-md text-slate-600 mt-2">
-              {!isCashbackEnabled
-                ? siteSettings.faqs.subtitle.replace(/and earning cashback\.?/gi, "and finding the best discounts.")
-                : siteSettings.faqs.subtitle}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3.5">
-            {siteSettings.faqs.items
-              .filter((faq) => {
-                if (!isCashbackEnabled) {
-                  const q = faq.q.toLowerCase()
-                  if (q.includes("cashback")) return false
-                }
-                return true
-              })
-              .map((faq, i) => (
-                <details
-                  key={i}
-                  className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-sm text-slate-800 hover:text-purple-700">
-                    <span className="flex items-center gap-2.5">
-                      <HelpCircle className="h-4 w-4 text-purple-600 shrink-0" />
-                      {faq.q}
-                    </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-90" />
-                  </summary>
-                  <div className="mt-3 text-xs text-slate-600 leading-relaxed pl-6.5 border-t border-slate-100 pt-3">
-                    {!isCashbackEnabled
-                      ? faq.a.replace(/,\s*or earn cashback/gi, "").replace(/or earn cashback/gi, "")
-                      : faq.a}
-                  </div>
-                </details>
-              ))}
-          </div>
-        </section>
+        {/* 8. Guides */}
+        <RelatedGuides slugs={["how-coupon-codes-work", "promo-code-not-working", "compare-deals-before-you-buy"]} />
 
         {/* 9. NEWSLETTER SUBSCRIPTION (Configurable in Admin) */}
         <NewsletterSignup
@@ -420,6 +378,18 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               : siteSettings.newsletter.subtitle
           }
           buttonText={siteSettings.newsletter.buttonText}
+        />
+
+        {/* 10. FREQUENTLY ASKED QUESTIONS (FAQ - Configurable in Admin) */}
+        <FaqSection
+          className="section-block"
+          title={siteSettings.faqs.title}
+          subtitle={
+            !isCashbackEnabled
+              ? siteSettings.faqs.subtitle.replace(/and earning cashback\.?/gi, "and finding the best discounts.")
+              : siteSettings.faqs.subtitle
+          }
+          faqs={visibleFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))}
         />
       </div>
     </div>

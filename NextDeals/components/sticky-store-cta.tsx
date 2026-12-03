@@ -40,7 +40,7 @@ export function StickyStoreCta({ storeName, href, watchId, offerCount }: StickyS
         <a
           href={href}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="sponsored noopener noreferrer"
           tabIndex={visible ? 0 : -1}
           className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-purple-700 px-5 text-sm font-bold text-white shadow-sm active:scale-[0.98]"
         >

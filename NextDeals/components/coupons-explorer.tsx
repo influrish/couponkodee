@@ -202,6 +202,7 @@ export function CouponsExplorer({ initialCoupons, stores }: CouponsExplorerProps
       {/* 4. Coupons Grid */}
       {filteredCoupons.length > 0 ? (
         <>
+          <h2 className="sr-only">Coupon codes</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {visibleCoupons.map((coupon) => (
               <StoreOfferCard key={coupon.id} offer={coupon} />

@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import {
   getStoresByCategory,
@@ -29,12 +28,14 @@ import {
   Utensils,
   Zap,
 } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
+import { RelatedGuides } from "@/components/related-guides"
+import { SeoCopyBlock } from "@/components/seo-copy-block"
+import { getPageMetadata, getRequestMetaContext } from "@/lib/seo-meta"
+import { buildItemListJsonLd } from "@/lib/structured-data"
+import { CATEGORY_DESCRIPTIONS, PAGE_INTRO, SEO_SECTIONS } from "@/lib/text"
 
-export const metadata: Metadata = {
-  title: "Browse All Shopping Categories | CouponKodee",
-  description:
-    "Explore coupons, promo codes, and cashback offers across all top shopping categories: Fashion, Electronics, Food, Travel, Beauty, Home, and Grocery.",
-}
+export const generateMetadata = () => getPageMetadata("categories")
 
 // ISR revalidation
 export const revalidate = 60
@@ -43,7 +44,7 @@ const CATEGORY_LIST = [
   {
     slug: "fashion",
     name: "Fashion & Apparel",
-    description: "Clothing, footwear, designer apparel & accessories from Myntra, Ajio, and H&M.",
+    description: CATEGORY_DESCRIPTIONS.fashion,
     image: "/categories/fashion.png",
     icon: ShoppingBag,
     color: "bg-rose-50 text-rose-700 border-rose-200",
@@ -52,7 +53,7 @@ const CATEGORY_LIST = [
   {
     slug: "electronics",
     name: "Mobiles & Electronics",
-    description: "Smartphones, laptops, headphones & home appliances from Amazon, Flipkart, and Samsung.",
+    description: CATEGORY_DESCRIPTIONS.electronics,
     image: "/categories/electronics.png",
     icon: Smartphone,
     color: "bg-blue-50 text-blue-700 border-blue-200",
@@ -61,7 +62,7 @@ const CATEGORY_LIST = [
   {
     slug: "food",
     name: "Food & Dining",
-    description: "Online meal delivery, pizzas, burgers & restaurants from Swiggy, Zomato, and Domino's.",
+    description: CATEGORY_DESCRIPTIONS.food,
     image: "/categories/food.png",
     icon: Utensils,
     color: "bg-orange-50 text-orange-700 border-orange-200",
@@ -70,7 +71,7 @@ const CATEGORY_LIST = [
   {
     slug: "travel",
     name: "Travel & Flights",
-    description: "Domestic & international flights, hotels, and vacation packages from MakeMyTrip & Cleartrip.",
+    description: CATEGORY_DESCRIPTIONS.travel,
     image: "/categories/travel.png",
     icon: Plane,
     color: "bg-sky-50 text-sky-700 border-sky-200",
@@ -79,7 +80,7 @@ const CATEGORY_LIST = [
   {
     slug: "beauty",
     name: "Beauty & Wellness",
-    description: "Cosmetics, skincare, perfumes, and health wellness from Nykaa, Tata 1mg, and Netmeds.",
+    description: CATEGORY_DESCRIPTIONS.beauty,
     image: "/categories/beauty.png",
     icon: Heart,
     color: "bg-pink-50 text-pink-700 border-pink-200",
@@ -88,7 +89,7 @@ const CATEGORY_LIST = [
   {
     slug: "home",
     name: "Home & Living",
-    description: "Furniture, decor, kitchen appliances & home improvements from Pepperfry and IKEA.",
+    description: CATEGORY_DESCRIPTIONS.home,
     image: "/categories/home.png",
     icon: Home,
     color: "bg-amber-50 text-amber-700 border-amber-200",
@@ -97,7 +98,7 @@ const CATEGORY_LIST = [
   {
     slug: "grocery",
     name: "Grocery & Essentials",
-    description: "Daily essentials, fresh produce, and 10-minute grocery delivery from Zepto and Blinkit.",
+    description: CATEGORY_DESCRIPTIONS.grocery,
     image: "/categories/grocery.png",
     icon: ShoppingCart,
     color: "bg-purple-50 text-purple-700 border-purple-200",
@@ -108,6 +109,7 @@ const CATEGORY_LIST = [
 export default async function CategoriesPage() {
   const isCashbackEnabled = await getCashbackVisibility()
   const allStores = await getDbStores(isCashbackEnabled)
+  const context = await getRequestMetaContext(isCashbackEnabled)
 
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16">
@@ -123,18 +125,12 @@ export default async function CategoriesPage() {
       <div className="container py-8">
         {/* Header */}
         <section className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Sparkles className="h-3.5 w-3.5" />
             Explore by Department
           </div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">
-            Browse All Shopping Categories
-          </h1>
-          <p className="mt-2 text-md text-slate-700 leading-relaxed">
-            {isCashbackEnabled
-              ? "Find the best verified coupons, exclusive promo codes, and highest cashback rates organized by your favorite shopping interests."
-              : "Find the best verified coupons and exclusive promo codes organized by your favorite shopping interests."}
-          </p>
+          <h1 className="text-4xl font-semibold text-slate-900 tracking-tight">{PAGE_INTRO.categories.h1(context)}</h1>
+          <p className="mt-2 text-md text-slate-700 leading-relaxed">{PAGE_INTRO.categories.lead(context)}</p>
         </section>
 
         {/* 1. CATEGORY GRID CARDS */}
@@ -212,7 +208,7 @@ export default async function CategoriesPage() {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`w-2.5 h-2.5 rounded-full ${cat.badgeColor}`} />
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <span className="text-xs font-semibold tracking-normal text-slate-500">
                         Department
                       </span>
                     </div>
@@ -232,7 +228,7 @@ export default async function CategoriesPage() {
 
                 {/* Popular Stores in this Category */}
                 <div className="mb-6">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2.5">
+                  <span className="text-xs font-semibold text-slate-500 tracking-normal block mb-2.5">
                     Popular Stores:
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
@@ -266,7 +262,7 @@ export default async function CategoriesPage() {
                 {/* Top 2 Offers */}
                 {categoryOffers.length > 0 && (
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-3">
+                    <span className="text-xs font-semibold text-slate-500 tracking-normal block mb-3">
                       Top Verified Deals:
                     </span>
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -293,6 +289,17 @@ export default async function CategoriesPage() {
             )
           })}
         </div>
+
+        {/* Explainer and guides (copy lives in lib/text.ts) */}
+        <SeoCopyBlock section={SEO_SECTIONS.categories(context)} />
+        <RelatedGuides slugs={["compare-deals-before-you-buy", "best-time-to-find-deals", "check-online-store-is-legit"]} />
+        <JsonLd
+          data={buildItemListJsonLd(
+            PAGE_INTRO.categories.h1(context),
+            CATEGORY_LIST.map((cat) => ({ name: cat.name, href: `/category/${cat.slug}` })),
+            context.countryCode.toLowerCase(),
+          )}
+        />
       </div>
     </div>
   )

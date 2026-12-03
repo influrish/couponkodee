@@ -266,7 +266,7 @@ export function PopularBrandsRotator({
                     <div className="h-[47px] w-[47px] sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl overflow-hidden shrink-0 shadow-xs border border-slate-200/60 bg-white p-0.5 flex items-center justify-center transition-transform group-hover:scale-105">
                       {logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <img decoding="async"
                           src={logo}
                           alt={storeName}
                           className="h-full w-full object-contain"

@@ -44,7 +44,7 @@ export function StoreTile({ store }: { store: StoreTileStore }) {
     >
       {/* Mobile: name first, then logo and count */}
       <div className="flex w-full flex-col items-center justify-between gap-2 py-1 text-center sm:hidden">
-        <span className="line-clamp-2 text-md font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
+        <span className="line-clamp-2 text-md font-semibold leading-snug text-slate-900 transition-colors group-hover:text-purple-700">
           <VerifiedName name={store.name} />
         </span>
         <div className="my-0.5 flex h-[52px] w-[52px] items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1 shadow-2xs">

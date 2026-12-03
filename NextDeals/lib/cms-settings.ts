@@ -203,6 +203,17 @@ export async function getSiteSettingsData(): Promise<SiteSettingsData> {
               }))
             : undefined,
         },
+        offersByCategory: {
+          enabled: globalData.offersByCategory?.enabled ?? defaultSiteSettingsData.offersByCategory.enabled,
+          title: globalData.offersByCategory?.title || defaultSiteSettingsData.offersByCategory.title,
+          cardsPerTab: Math.min(
+            12,
+            Math.max(3, Number(globalData.offersByCategory?.cardsPerTab) || defaultSiteSettingsData.offersByCategory.cardsPerTab),
+          ),
+          hiddenCategories: Array.isArray(globalData.offersByCategory?.hiddenCategories)
+            ? globalData.offersByCategory.hiddenCategories.map(String)
+            : [],
+        },
         howItWorks: {
           kicker: globalData.howItWorks?.kicker || defaultSiteSettingsData.howItWorks.kicker,
           title: globalData.howItWorks?.title || defaultSiteSettingsData.howItWorks.title,

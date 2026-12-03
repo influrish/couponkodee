@@ -151,7 +151,7 @@ export const SiteSettings: GlobalConfig = {
         {
           name: "kicker",
           type: "text",
-          defaultValue: "EASY AS 1, 2, 3",
+          defaultValue: "Easy as 1, 2, 3",
         },
         {
           name: "title",
@@ -193,6 +193,47 @@ export const SiteSettings: GlobalConfig = {
             { name: "title", type: "text", required: true },
             { name: "description", type: "textarea", required: true },
           ],
+        },
+      ],
+    },
+    {
+      name: "offersByCategory",
+      type: "group",
+      label: "Homepage 'Offers By Category' Section",
+      admin: {
+        description:
+          "Tabs come from each store's Category. Offers come from Stores, Coupon Offers and Deals, so editing those updates this section.",
+      },
+      fields: [
+        {
+          name: "enabled",
+          type: "checkbox",
+          defaultValue: true,
+          admin: { description: "Show this section on the homepage" },
+        },
+        { name: "title", type: "text", defaultValue: "Offers By Category" },
+        {
+          name: "cardsPerTab",
+          type: "number",
+          defaultValue: 6,
+          min: 3,
+          max: 12,
+          admin: { description: "Offer cards shown under each category tab (3 to 12)" },
+        },
+        {
+          name: "hiddenCategories",
+          type: "select",
+          hasMany: true,
+          options: [
+            { label: "Fashion & Apparel", value: "fashion" },
+            { label: "Mobiles & Electronics", value: "electronics" },
+            { label: "Food & Dining", value: "food" },
+            { label: "Travel & Flights", value: "travel" },
+            { label: "Beauty & Wellness", value: "beauty" },
+            { label: "Home & Living", value: "home" },
+            { label: "Grocery & Essentials", value: "grocery" },
+          ],
+          admin: { description: "Categories to leave out of the tabs" },
         },
       ],
     },

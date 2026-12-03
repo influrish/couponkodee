@@ -14,6 +14,8 @@ import { getHeaderData, getFooterData, getCashbackVisibility } from "@/lib/cms-s
 import { headers } from "next/headers"
 import Script from "next/script"
 import { COUNTRIES } from "@/lib/countries-data"
+import { SITE_ORIGIN } from "@/lib/site-url"
+import { buildPageMetadata } from "@/lib/seo-meta"
 import { DEFAULT_REGION, FALLBACK_REGION, regionToCountryCode } from "@/lib/regions"
 
 export const dynamic = "force-dynamic"
@@ -52,9 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
   languages["x-default"] = regionUrl(FALLBACK_REGION, path)
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-    title: "CouponKodee | Verified Coupons, Deals & Cashback",
-    description: "Save on every order with verified coupon codes, trending deals and cashback from top Indian and global stores.",
+    metadataBase: new URL(SITE_ORIGIN),
+    ...buildPageMetadata("home", region, true),
     alternates: { canonical: regionUrl(region, path), languages },
     icons: { icon: [{ url: "/brand-mark.svg", type: "image/svg+xml" }] },
   }
@@ -88,9 +89,15 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
           <CashbackProvider enabled={isCashbackEnabled}>
             <CountryProvider initialCode={countryCode}>
               <AuthProvider>
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-purple-800 focus:shadow-lg"
+                >
+                  Skip to main content
+                </a>
                 <div className="min-h-screen flex flex-col overflow-x-clip w-full">
                   <Header initialData={headerData} isCashbackEnabled={isCashbackEnabled} />
-                  <main className="flex-1 w-full overflow-x-clip">{children}</main>
+                  <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-clip outline-none">{children}</main>
                   <Footer initialData={footerData} isCashbackEnabled={isCashbackEnabled} />
                 </div>
               </AuthProvider>

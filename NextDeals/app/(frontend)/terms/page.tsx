@@ -1,11 +1,8 @@
-import type { Metadata } from "next"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { getCmsPage } from "@/lib/cms-settings"
+import { getPageMetadata } from "@/lib/seo-meta"
 
-export const metadata: Metadata = {
-  title: "Terms of Service | CouponKodee",
-  description: "Read the Terms of Service governing the use of CouponKodee and its coupon aggregation services.",
-}
+export const generateMetadata = () => getPageMetadata("terms")
 
 export default async function TermsPage() {
   const cmsPage = await getCmsPage("terms")
@@ -13,7 +10,7 @@ export default async function TermsPage() {
   const title = cmsPage?.title || "Terms of Service"
 
   return (
-    <div className="container py-8 max-w-4xl">
+    <div className="container py-8 sm:py-12 max-w-4xl">
       <Breadcrumb
         className="mb-6"
         items={[
@@ -24,7 +21,7 @@ export default async function TermsPage() {
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-2">{title}</h1>
+          <h1 className="text-4xl font-semibold tracking-tight mb-2">{title}</h1>
           <p className="text-sm text-muted-foreground">{cmsPage?.subtitle || "Last updated: September 2026"}</p>
         </div>
 

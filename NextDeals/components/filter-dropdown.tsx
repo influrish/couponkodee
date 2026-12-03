@@ -100,7 +100,7 @@ export function FilterDropdown({
       {/* Popover Dropdown */}
       {isOpen && (
         <div
-          className={`absolute mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 max-w-[calc(100vw-2rem)] ${
+          className={`absolute mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5 z-50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 duration-150 max-w-[calc(100vw-2rem)] ${
             align === "right" ? "right-0" : "left-0"
           } ${gridCols ? "w-64 sm:w-72" : "min-w-[190px] sm:min-w-[220px]"}`}
         >
@@ -237,10 +237,10 @@ export function RegionFilterDropdown({
         }`}
         aria-expanded={isOpen}
       >
-        <span className="text-slate-500 font-semibold">Region:</span>
+        <span className="text-slate-600 font-semibold">Region:</span>
         <CountryFlag code={country.code} size="sm" />
         <span className="truncate max-w-[130px] sm:max-w-[180px]">{country.name}</span>
-        <span className="px-1.5 py-0.5 rounded bg-purple-100 text-2xs font-bold text-purple-800 uppercase">
+        <span className="px-1.5 py-0.5 rounded bg-purple-100 text-xs font-semibold text-purple-800 uppercase">
           {country.code}
         </span>
         <ChevronDown
@@ -251,7 +251,7 @@ export function RegionFilterDropdown({
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 w-72 sm:w-80 max-w-[calc(100vw-2rem)]">
+        <div className="absolute left-0 mt-2 rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5 z-50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 duration-150 w-72 sm:w-80 max-w-[calc(100vw-2rem)]">
           <div className="max-h-60 overflow-y-auto space-y-1 pr-1 scrollbar-thin">
             {COUNTRIES.map((c) => {
               const isSelected = c.code === country.code
@@ -274,7 +274,7 @@ export function RegionFilterDropdown({
                     <span className="text-xs font-bold text-slate-900 truncate">
                       {c.name}
                     </span>
-                    <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 uppercase">
+                    <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase">
                       {c.code}
                     </span>
                   </div>

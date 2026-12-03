@@ -102,9 +102,9 @@ function SignUpForm() {
 
   return (
     <div className="min-h-[85vh] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="w-full max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full max-w-4xl surface-card surface-card--static overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Perks & Branding Column */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-950 p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-purple-950 p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
           {/* Subtle Background Glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -125,7 +125,7 @@ function SignUpForm() {
               </div>
             )}
 
-            <h2 className="text-3xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-3xl font-semibold text-white tracking-tight leading-tight">
               {isCashbackEnabled
                 ? "Start earning real money while shopping."
                 : "Start saving money on every single order."}
@@ -186,7 +186,7 @@ function SignUpForm() {
                 <Sparkles className="h-3 w-3 text-emerald-600" />
                 Claim ₹50 Welcome Bonus
               </div>
-              <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
                 Create your free account
               </h1>
               <p className="mt-1 text-sm text-slate-600">
@@ -200,7 +200,7 @@ function SignUpForm() {
                 <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h3 className="text-lg font-extrabold text-emerald-900">Account Created Successfully!</h3>
+                <h3 className="text-lg font-semibold text-emerald-900">Account Created Successfully!</h3>
                 <p className="text-xs font-semibold text-emerald-800">
                   Your ₹50 Welcome Bonus has been credited to your wallet. Redirecting you to the best deals...
                 </p>
@@ -217,12 +217,14 @@ function SignUpForm() {
                 {/* Sign Up Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="signup-name" className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Full Name
                     </label>
                     <div className="relative flex items-center">
                       <User className="absolute left-3.5 h-4 w-4 text-slate-500 pointer-events-none" />
                       <input
+                        id="signup-name"
+                        autoComplete="name"
                         type="text"
                         required
                         value={name}
@@ -234,12 +236,14 @@ function SignUpForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="signup-email" className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Email Address
                     </label>
                     <div className="relative flex items-center">
                       <Mail className="absolute left-3.5 h-4 w-4 text-slate-500 pointer-events-none" />
                       <input
+                        id="signup-email"
+                        autoComplete="email"
                         type="email"
                         required
                         value={email}
@@ -251,12 +255,14 @@ function SignUpForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="signup-password" className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                       Password (min. 6 characters)
                     </label>
                     <div className="relative flex items-center">
                       <Lock className="absolute left-3.5 h-4 w-4 text-slate-500 pointer-events-none" />
                       <input
+                        id="signup-password"
+                        autoComplete="new-password"
                         type={showPassword ? "text" : "password"}
                         required
                         value={password}
@@ -300,7 +306,7 @@ function SignUpForm() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full mt-2 py-3 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full mt-2 py-3 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <span>Creating Account...</span>

@@ -1,9 +1,10 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { ArrowRight, BadgeCheck, Check, CheckCircle2, Copy, ShieldCheck } from "lucide-react"
+import { BadgeCheck, ExternalLink } from "lucide-react"
 import { getBrandLogo } from "@/lib/brand-logos"
 import { CouponModal } from "@/components/coupon-modal"
+import { CouponRevealButton } from "@/components/coupon-reveal-button"
 
 export interface CouponCardProps {
   coupon: {
@@ -98,7 +99,7 @@ function CouponCardContent({ coupon }: CouponCardProps) {
   return (
     <article
       onClick={handleCardClick}
-      className="group flex flex-col justify-between h-full p-3 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 shadow-2xs hover:shadow-lg hover:shadow-purple-950/5 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+      className="group surface-card flex flex-col justify-between h-full p-3 sm:p-5 cursor-pointer"
     >
       <div className="flex-1 flex flex-col">
         {/* ==================== MOBILE LAYOUT (< 640px) ==================== */}
@@ -115,7 +116,7 @@ function CouponCardContent({ coupon }: CouponCardProps) {
             {logo && !logoError ? (
               <span className="h-[57px] max-h-[57px] w-auto max-w-[130px] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={logo}
                   alt={coupon.merchant}
                   className="h-[57px] w-auto max-w-[130px] object-contain select-none"
@@ -143,9 +144,9 @@ function CouponCardContent({ coupon }: CouponCardProps) {
           <div className="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               {logo && !logoError ? (
-                <span className="h-11 w-11 rounded-xl bg-white border border-slate-200/90 overflow-hidden flex items-center justify-center p-1.5 shadow-2xs shrink-0 group-hover:border-purple-200 transition-colors">
+                <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={logo}
                     alt={coupon.merchant}
                     className="h-full w-full object-contain"
@@ -162,7 +163,7 @@ function CouponCardContent({ coupon }: CouponCardProps) {
               </span>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1 text-2xs font-semibold text-emerald-600">
+            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
               <BadgeCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
               <span>Verified</span>
             </span>
@@ -184,31 +185,31 @@ function CouponCardContent({ coupon }: CouponCardProps) {
         </div>
       </div>
 
-      {/* 4. CTA Action (Both Mobile & Desktop) */}
-      <div className="mt-2.5 sm:mt-4">
-        <button
-          type="button"
-          onClick={handleCopyAndShop}
-          className={`w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl font-bold text-xs min-[360px]:text-xs sm:text-sm transition-all shadow-sm active:scale-[0.98] ${
-            copied
-              ? "bg-emerald-600 text-white shadow-emerald-600/20"
-              : "bg-purple-700 hover:bg-purple-800 text-white shadow-purple-600/20 hover:shadow-md hover:shadow-purple-600/25"
-          }`}
+      {/* 4. Actions: reveal and copy the code, or go straight to the store */}
+      <div className="mt-2.5 sm:mt-4" onClick={(event) => event.stopPropagation()}>
+        {coupon.code ? (
+          <CouponRevealButton code={coupon.code} merchant={coupon.merchant} revealed={copied} onReveal={handleCopyAndShop} />
+        ) : (
+          <a
+            href={redirectUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="flex h-12 w-full items-center justify-center rounded-xl bg-violet-700 text-sm font-semibold text-white transition-colors hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
+          >
+            Get deal
+          </a>
+        )}
+        <a
+          href={redirectUrl}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="mt-1.5 flex min-h-10 items-center justify-center gap-1 rounded-lg text-sm font-semibold text-violet-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"
         >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-200 shrink-0" />
-              <span className="whitespace-nowrap tracking-tight">Copied! Store Opened</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-              <span className="sm:hidden whitespace-nowrap tracking-tight">View Coupon</span>
-              <span className="hidden sm:inline whitespace-nowrap tracking-tight">Copy Code &amp; Visit Store</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-0.5 transition-transform group-hover:translate-x-0.5" />
-            </>
-          )}
-        </button>
+          Visit store <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 !bg-transparent" />
+        </a>
+        <span role="status" className="sr-only">
+          {copied ? "Code copied. The store opened in a new tab." : ""}
+        </span>
       </div>
 
       {/* Coupon Modal */}

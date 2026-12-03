@@ -1,8 +1,9 @@
-import { redirect } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
-import { DEFAULT_REGION } from "@/lib/regions"
+import { fitTitle, withSocialPreview } from "@/lib/seo-meta"
+import { toJsonLd } from "@/lib/structured-data"
 import { getDbStores, getDbStoreBySlug, getDbSimilarStores } from "@/lib/db-stores"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOffersView } from "@/components/store-offers-view"
@@ -62,10 +63,17 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const codes = offers.filter((o) => o.code).length
   const month = currentMonthLabel()
 
-  return {
-    title: `${store.name} Coupons & Promo Codes${best ? `: Up to ${best}% Off` : ""} (${month}) | CouponKodee`,
+  const offerPart = best ? `Up to ${best}% Off` : ""
+  return withSocialPreview({
+    title: fitTitle([
+      `${store.name} Coupons & Promo Codes${offerPart ? `: ${offerPart}` : ""} (${month}) | CouponKodee`,
+      `${store.name} Promo Codes${offerPart ? `: ${offerPart}` : ""} (${month}) | CouponKodee`,
+      `${store.name} Coupons${offerPart ? `: ${offerPart}` : ""} | CouponKodee`,
+      `${store.name} Coupons & Promo Codes | CouponKodee`,
+      `${store.name} Coupons | CouponKodee`,
+    ]),
     description: `${offers.length} verified ${store.name} offers for ${month}${codes ? `, including ${codes} working coupon ${codes === 1 ? "code" : "codes"}` : ""}${best ? `. Save up to ${best}%` : ""}. Tested daily; copy a code and shop in one click.`,
-  }
+  }, `/store/${slug}`)
 }
 
 export default async function StorePage({ params }: StorePageProps) {
@@ -75,8 +83,13 @@ export default async function StorePage({ params }: StorePageProps) {
 
   if (!store) {
     // Banners and brand rotators link by display name (e.g. "best-buy"); send
-    // unknown slugs to the directory filtered by that name instead of a 404.
-    redirect(`/stores?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").slice(0, 100))}`)
+    // those to the directory filtered by that name. A slug that matches no store
+    // returns a real 404 so search engines don't index it as a soft 404.
+    const term = slug.replace(/[-_]+/g, " ").trim().toLowerCase()
+    const stores = await getDbStores(isCashbackEnabled)
+    const matchesAStore = term.length > 0 && stores.some((s) => s.name.toLowerCase().includes(term))
+    if (!matchesAStore) notFound()
+    redirect(`/stores?q=${encodeURIComponent(term.slice(0, 100))}`)
   }
 
   const offers = store.offers || []
@@ -99,10 +112,6 @@ export default async function StorePage({ params }: StorePageProps) {
     store.slug
   )}`
 
-  // Absolute, region-specific URLs for structured data
-  const region = (await headers()).get("x-region") || DEFAULT_REGION
-  const siteBase = `${(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "")}/${region}`
-
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -113,23 +122,13 @@ export default async function StorePage({ params }: StorePageProps) {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteBase },
-        { "@type": "ListItem", position: 2, name: "Stores", item: `${siteBase}/stores` },
-        { "@type": "ListItem", position: 3, name: store.name, item: `${siteBase}/store/${store.slug}` },
-      ],
-    },
   ]
 
   return (
     <div className="min-h-screen bg-slate-50/60 pb-24 sm:pb-16">
       <script
         type="application/ld+json"
-        // "<" is escaped so store text can never close the script tag
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
 
       <Breadcrumb
@@ -143,7 +142,7 @@ export default async function StorePage({ params }: StorePageProps) {
 
       <div className="container py-5 sm:py-8">
         {/* Store hero: compact on mobile so the first offers are visible without scrolling */}
-        <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:mb-8 sm:rounded-3xl sm:p-7">
+        <section className="surface-card surface-card--static mb-5 p-4 sm:mb-8 sm:p-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
             <div className="flex min-w-0 items-start gap-4 sm:items-center sm:gap-5">
               <StoreLogoImage
@@ -164,7 +163,7 @@ export default async function StorePage({ params }: StorePageProps) {
               />
 
               <div className="min-w-0">
-                <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                   {store.name} Coupons &amp; Offers
                 </h1>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
@@ -210,7 +209,7 @@ export default async function StorePage({ params }: StorePageProps) {
                 id={PRIMARY_CTA_ID}
                 href={directStoreUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-purple-700 px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-purple-800 hover:shadow active:scale-[0.98]"
               >
                 Shop at {store.name}
@@ -225,17 +224,17 @@ export default async function StorePage({ params }: StorePageProps) {
 
         {/* Cashback highlight (when enabled) */}
         {store.cashbackRate && isCashbackEnabled && (
-          <section className="mb-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 p-5 text-white shadow-md sm:mb-8 sm:p-6">
+          <section className="mb-6 rounded-2xl bg-emerald-700 p-5 text-white sm:mb-8 sm:p-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div className="flex items-start gap-3">
                 <div className="shrink-0 rounded-xl bg-white/20 p-2.5 backdrop-blur-sm">
                   <CircleDollarSign className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-emerald-900/40 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+                  <div className="mb-1 inline-flex items-center gap-1 rounded-full bg-emerald-900/40 px-2.5 py-0.5 text-xs font-semibold tracking-normal text-emerald-200">
                     <Zap className="h-3 w-3" /> Extra savings
                   </div>
-                  <h2 className="text-lg font-extrabold sm:text-xl">
+                  <h2 className="text-lg font-semibold sm:text-xl">
                     Earn {store.cashbackRate} on {store.name}
                   </h2>
                   <p className="mt-1 max-w-xl text-sm leading-relaxed text-emerald-100">
@@ -247,7 +246,7 @@ export default async function StorePage({ params }: StorePageProps) {
               <a
                 href={directStoreUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-emerald-900 shadow-sm transition-all hover:bg-emerald-50"
               >
                 Activate Cashback
@@ -261,15 +260,15 @@ export default async function StorePage({ params }: StorePageProps) {
           {/* Offers */}
           <div className="space-y-6 lg:col-span-2">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">All {store.name} offers</h2>
+              <h2 className="text-xl font-semibold text-slate-900">All {store.name} offers</h2>
               <p className="mt-0.5 text-sm text-slate-600">Best savings first. Codes copy automatically when you click.</p>
             </div>
 
             <StoreOffersView storeName={store.name} offers={offers} />
 
             {/* How to use */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <h2 className="mb-3 flex items-center gap-2 text-base font-extrabold text-slate-900">
+            <section className="surface-card surface-card--static p-5 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900">
                 <HelpCircle className="h-4 w-4 text-purple-600" />
                 How to use {store.name} coupons
               </h2>
@@ -295,8 +294,8 @@ export default async function StorePage({ params }: StorePageProps) {
             </section>
 
             {/* FAQ (also published as FAQPage structured data) */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <h2 className="mb-2 text-base font-extrabold text-slate-900">{store.name} coupon FAQs</h2>
+            <section className="surface-card surface-card--static p-5 sm:p-6">
+              <h2 className="mb-2 text-base font-semibold text-slate-900">{store.name} coupon FAQs</h2>
               <div className="divide-y divide-slate-100">
                 {faqs.map((faq) => (
                   <details key={faq.question} className="group py-3">
@@ -313,7 +312,7 @@ export default async function StorePage({ params }: StorePageProps) {
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="surface-card surface-card--static p-5">
               <h3 className="mb-4 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">{store.name} at a glance</h3>
               <dl className="space-y-3 text-sm">
                 <div className="flex items-center justify-between">
@@ -344,7 +343,7 @@ export default async function StorePage({ params }: StorePageProps) {
             </div>
 
             {similarStores.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="surface-card surface-card--static p-5">
                 <h3 className="mb-3 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
                   Similar {store.categoryName} stores
                 </h3>

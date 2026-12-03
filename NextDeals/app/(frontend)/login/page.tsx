@@ -71,9 +71,9 @@ function LoginForm() {
 
   return (
     <div className="min-h-[85vh] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="w-full max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full max-w-4xl surface-card surface-card--static overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Perks & Branding Column */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-950 p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-purple-950 p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
           {/* Subtle Background Glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -86,7 +86,7 @@ function LoginForm() {
               Member Benefits
             </div>
 
-            <h2 className="text-3xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-3xl font-semibold text-white tracking-tight leading-tight">
               Save more on every single purchase.
             </h2>
 
@@ -142,7 +142,7 @@ function LoginForm() {
         <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <div className="max-w-md mx-auto w-full">
             <div className="mb-6">
-              <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
                 Welcome back
               </h1>
               <p className="mt-1 text-sm text-slate-600">
@@ -160,12 +160,15 @@ function LoginForm() {
             {/* Sign In Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 tracking-normal mb-1.5">
                   Email Address
                 </label>
                 <div className="relative flex items-center">
                   <Mail className="absolute left-3.5 h-4 w-4 text-slate-500 pointer-events-none" />
                   <input
+                    id="login-email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={email}
@@ -178,7 +181,7 @@ function LoginForm() {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 tracking-normal">
                     Password
                   </label>
                   <button
@@ -192,6 +195,9 @@ function LoginForm() {
                 <div className="relative flex items-center">
                   <Lock className="absolute left-3.5 h-4 w-4 text-slate-500 pointer-events-none" />
                   <input
+                    id="login-password"
+                    name="password"
+                    autoComplete="current-password"
                     type={showPassword ? "text" : "password"}
                     required
                     value={password}
@@ -224,7 +230,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full mt-2 py-3 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full mt-2 py-3 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <span>Signing In...</span>

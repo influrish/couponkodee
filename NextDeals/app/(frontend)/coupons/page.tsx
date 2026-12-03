@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "@/components/localized-link"
 import { getStoreOffers } from "@/lib/stores-data"
 import { getDbStores } from "@/lib/db-stores"
@@ -8,18 +7,17 @@ import { CouponsExplorer, CouponItem } from "@/components/coupons-explorer"
 import {
   ChevronRight,
   Scissors,
-  ShieldCheck,
-  Zap,
 } from "lucide-react"
 import { mergeOffers, relationSlug, slugifyMerchant } from "@/lib/offer-merge"
 import { getOfferCount } from "@/lib/offer-count"
 import { StoreTile } from "@/components/store-tile"
+import { FaqSection } from "@/components/faq-section"
+import { RelatedGuides } from "@/components/related-guides"
+import { SeoCopyBlock } from "@/components/seo-copy-block"
+import { getPageMetadata, getRequestMetaContext } from "@/lib/seo-meta"
+import { PAGE_FAQS, PAGE_INTRO, SEO_SECTIONS } from "@/lib/text"
 
-export const metadata: Metadata = {
-  title: "Verified Coupons & Promo Codes | CouponKodee",
-  description:
-    "Find 100% verified coupon codes and promo vouchers for Amazon, Myntra, Swiggy, Flipkart, and 500+ top online stores. Copy codes with 1 click and save instantly.",
-}
+export const generateMetadata = () => getPageMetadata("coupons")
 
 // ISR revalidation
 export const revalidate = 60
@@ -27,6 +25,7 @@ export const revalidate = 60
 export default async function CouponsPage() {
   const isCashbackEnabled = await getCashbackVisibility()
   const stores = await getDbStores(isCashbackEnabled)
+  const context = await getRequestMetaContext(isCashbackEnabled)
 
   // 1. Gather all coupon offers from static stores data
   const staticCoupons: CouponItem[] = stores.flatMap((store) => {
@@ -97,22 +96,18 @@ export default async function CouponsPage() {
       <div className="container py-8">
         {/* Page Header */}
         <section className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 text-purple-800 px-3 py-1 text-xs font-semibold tracking-normal mb-3">
             <Scissors className="h-3.5 w-3.5" />
             Promo Codes &amp; Vouchers
           </div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">
-            Verified Coupon Codes &amp; Discounts
-          </h1>
-          <p className="mt-2 text-md text-slate-700 leading-relaxed">
-            Tested and verified promo codes updated daily. Click &ldquo;Copy Code &amp; Shop&rdquo; to copy your discount code to your clipboard and auto-redirect to the store checkout.
-          </p>
+          <h1 className="text-4xl font-semibold text-slate-900 tracking-tight">{PAGE_INTRO.coupons.h1(context)}</h1>
+          <p className="mt-2 text-md text-slate-700 leading-relaxed">{PAGE_INTRO.coupons.lead(context)}</p>
         </section>
 
         {/* Popular Stores for Coupons */}
         <section className="mb-8">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-semibold tracking-normal text-slate-500">
               Top Stores with Active Codes:
             </span>
             <Link
@@ -144,51 +139,10 @@ export default async function CouponsPage() {
           }))}
         />
 
-        {/* SEO & Guide */}
-        <section className="mt-16 pt-10 border-t border-slate-200">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm max-w-4xl mx-auto">
-            <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
-              How CouponKodee Codes Work
-            </h2>
-            <p className="text-sm sm:text-md text-slate-700 leading-relaxed mb-6">
-              Never pay full price again. When you find a store offer with a coupon code, clicking the button automatically copies the code to your clipboard and opens the merchant’s checkout in a new window with tracking enabled.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <Scissors className="h-4 w-4 text-purple-600" />
-                  <span>1-Click Copy</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Your coupon code is copied instantly without needing to manually highlight text.
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                  <span>Hand-Tested Daily</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Broken and expired coupon codes are pruned automatically to save your time.
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <Zap className="h-4 w-4 text-amber-600" />
-                  <span>{isCashbackEnabled ? "Stack with Cashback" : "Exclusive Discounts"}</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {isCashbackEnabled
-                    ? "Apply your coupon for instant checkout price drop and earn extra cashback too!"
-                    : "Apply your coupon for instant checkout price drop and enjoy maximum savings on every order."}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+                {/* Explainer, FAQs and guides (copy lives in lib/text.ts) */}
+        <SeoCopyBlock section={SEO_SECTIONS.coupons(context)} />
+        <FaqSection faqs={PAGE_FAQS.coupons(context)} />
+        <RelatedGuides slugs={["how-coupon-codes-work", "promo-code-not-working", "stack-coupons-and-cashback"]} />
       </div>
     </div>
   )
