@@ -1,4 +1,6 @@
+import { ArrowRight } from "lucide-react"
 import Link from "@/components/localized-link"
+import { SectionHeader } from "@/components/section-header"
 import { GUIDES, getGuide, type Guide } from "@/lib/guides"
 
 interface RelatedGuidesProps {
@@ -7,7 +9,7 @@ interface RelatedGuidesProps {
   heading?: string
 }
 
-/** A short block of guide links for listing pages and the end of an article. */
+/** A short row of guide links for listing pages and the end of an article. */
 export function RelatedGuides({ slugs, heading = "Guides to help you save" }: RelatedGuidesProps) {
   const guides: Guide[] = slugs
     ? slugs.map((slug) => getGuide(slug)).filter((g): g is Guide => Boolean(g))
@@ -16,23 +18,27 @@ export function RelatedGuides({ slugs, heading = "Guides to help you save" }: Re
 
   return (
     <section className="mt-12" aria-labelledby="related-guides-heading">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-        <h2 id="related-guides-heading" className="text-2xl font-semibold text-slate-900">
-          {heading}
-        </h2>
-        <Link href="/guides" className="text-sm font-semibold text-purple-700 hover:underline">
-          All guides
-        </Link>
-      </div>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <SectionHeader
+        id="related-guides-heading"
+        title={heading}
+        action={
+          <Link href="/guides" className="text-sm font-medium text-violet-700 hover:underline">
+            All guides
+          </Link>
+        }
+      />
+      <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
         {guides.map((guide) => (
           <li key={guide.slug}>
             <Link
               href={`/guides/${guide.slug}`}
-              className="block h-full rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-purple-300"
+              className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-violet-300"
             >
-              <h3 className="text-md font-semibold text-slate-900">{guide.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{guide.description}</p>
+              <h3 className="text-md font-semibold text-slate-900 group-hover:text-violet-700">{guide.title}</h3>
+              <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600">{guide.description}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-violet-700">
+                Read guide <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 !bg-transparent" />
+              </span>
             </Link>
           </li>
         ))}
