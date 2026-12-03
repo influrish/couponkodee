@@ -1,9 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, BadgeCheck } from "lucide-react"
+import { BadgeCheck } from "lucide-react"
 import { getBrandLogo } from "@/lib/brand-logos"
 import { CouponModal } from "@/components/coupon-modal"
+import { GetDealButton } from "@/components/get-deal-button"
 
 interface DealCardProps {
   product: {
@@ -136,7 +137,7 @@ function DealCardContent({ product }: DealCardProps) {
           </div>
 
           {/* Desktop Offer Title */}
-          <div className="mt-3.5 min-h-[2.75rem] flex items-start">
+          <div className="mt-3.5 min-h-[2.5rem] flex items-start">
             <h3 className="text-md font-bold text-slate-900 group-hover:text-purple-700 transition-colors leading-snug tracking-tight line-clamp-2">
               {product.title}
             </h3>
@@ -144,26 +145,16 @@ function DealCardContent({ product }: DealCardProps) {
 
           {/* Desktop Description */}
           <div className="mt-1.5 flex-1 min-h-[2.25rem] flex items-start">
-            <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
+            <p className="text-xs text-slate-700 leading-relaxed line-clamp-2">
               {product.shortDescription || "Special limited-time verified discount on top products from this store."}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 4. Standardized CTA Action */}
-      <div className="mt-2.5 sm:mt-4">
-        <a
-          href={dealUrl}
-          onClick={(e) => e.stopPropagation()}
-          target="_blank"
-          rel="sponsored noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl font-bold text-xs min-[360px]:text-xs sm:text-sm bg-purple-700 hover:bg-purple-800 text-white shadow-sm hover:shadow-md hover:shadow-purple-600/25 transition-all active:scale-[0.98]"
-        >
-          <span className="sm:hidden whitespace-nowrap tracking-tight">View Deal</span>
-          <span className="hidden sm:inline whitespace-nowrap tracking-tight">Grab Deal &amp; Visit Store</span>
-          <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-0.5 transition-transform group-hover:translate-x-0.5" />
-        </a>
+      {/* 4. Single action: go to the deal */}
+      <div className="mt-2.5 sm:mt-4" onClick={(event) => event.stopPropagation()}>
+        <GetDealButton href={dealUrl} merchant={merchantName} />
       </div>
 
       {/* Deal Details Modal */}
