@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation"
+import { headers } from "next/headers"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
 import { fitTitle, getRegionPhrase, withSocialPreview } from "@/lib/seo-meta"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { JsonLd } from "@/components/json-ld"
+import { DEFAULT_REGION } from "@/lib/regions"
+import { buildItemListJsonLd } from "@/lib/structured-data"
 import { StoreOfferCard } from "@/components/store-offer-card"
 import { getBrandLogo } from "@/lib/brand-logos"
 import { StoreLogoImage } from "@/components/store-logo-image"
@@ -514,6 +518,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </div>
           )}
         </section>
+        {relevantStores.length > 0 && (
+          <JsonLd
+            data={buildItemListJsonLd(
+              `${categoryName} stores`,
+              relevantStores.map((store) => ({ name: store.name, href: `/store/${store.slug}` })),
+              (await headers()).get("x-region") || DEFAULT_REGION,
+            )}
+          />
+        )}
       </div>
     </div>
   )

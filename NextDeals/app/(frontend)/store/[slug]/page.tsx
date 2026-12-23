@@ -3,7 +3,7 @@ import Link from "@/components/localized-link"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { fitTitle, withSocialPreview } from "@/lib/seo-meta"
-import { toJsonLd } from "@/lib/structured-data"
+import { buildFaqJsonLd, buildStoreJsonLd, toJsonLd } from "@/lib/structured-data"
 import { getDbStores, getDbStoreBySlug, getDbSimilarStores } from "@/lib/db-stores"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { StoreOffersView } from "@/components/store-offers-view"
@@ -27,6 +27,7 @@ import {
   Zap,
 } from "lucide-react"
 import { getOfferCount } from "@/lib/offer-count"
+import { DEFAULT_REGION } from "@/lib/regions"
 
 // ISR revalidation
 export const revalidate = 60
@@ -72,7 +73,9 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
       `${store.name} Coupons & Promo Codes | CouponKodee`,
       `${store.name} Coupons | CouponKodee`,
     ]),
-    description: `${offers.length} verified ${store.name} offers for ${month}${codes ? `, including ${codes} working coupon ${codes === 1 ? "code" : "codes"}` : ""}${best ? `. Save up to ${best}%` : ""}. Tested daily; copy a code and shop in one click.`,
+    description: offers.length
+      ? `${offers.length} verified ${store.name} ${offers.length === 1 ? "offer" : "offers"} for ${month}${codes ? `, including ${codes} working coupon ${codes === 1 ? "code" : "codes"}` : ""}${best ? `. Save up to ${best}%` : ""}. Tested daily; copy a code and shop in one click.`
+      : `${store.name} coupons, promo codes and deals for ${month}. Check back daily; we test every offer before it goes live.`,
   }, `/store/${slug}`)
 }
 
@@ -112,16 +115,17 @@ export default async function StorePage({ params }: StorePageProps) {
     store.slug
   )}`
 
+  const region = (await headers()).get("x-region") || DEFAULT_REGION
   const structuredData = [
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+    buildFaqJsonLd(faqs),
+    buildStoreJsonLd({
+      name: store.name,
+      description: store.description,
+      logoUrl: store.logoUrl,
+      path: `/store/${store.slug}`,
+      region,
+      offers,
+    }),
   ]
 
   return (
