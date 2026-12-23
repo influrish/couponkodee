@@ -14,3 +14,23 @@ services:
     buildCommand: sh scripts/render/build.sh
     # Copies committed images onto the persistent disk if missing, then starts.
     startCommand: sh scripts/render/start.sh
+    healthCheckPath: /api/health
+    autoDeploy: true
+    # Uploads from the admin live here. Without a disk they vanish on every deploy.
+    disk:
+      name: media
+      mountPath: /opt/render/project/src/NextDeals/media
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://couponkodee.com
+      # Storefront pages live on Cloudflare; visitors who reach this server are sent there.
+      - key: STOREFRONT_URL
+        value: https://couponkodee.com
+      - key: MONGODB_URI
+        sync: false
+      # Signs admin and shopper login sessions. Only this server needs it.
+      - key: PAYLOAD_SECRET
+        generateValue: true
