@@ -16,7 +16,6 @@ import {
   Zap,
 } from "lucide-react"
 import { HeroSlidingBanners } from "@/components/hero-sliding-banners"
-import { PopularBrandsRotator } from "@/components/popular-brands-rotator"
 import { useCashbackVisibility } from "@/components/cashback-context"
 import { type HeroBannerItem } from "@/lib/cms-types"
 
@@ -149,16 +148,6 @@ export function HomeHero({ searchTerm = "", heroSettings }: HomeHeroProps) {
             </div>
           </div>
 
-        </div>
-
-        {/* Full-Width Rotating Brands Ribbon */}
-        <div className="mt-4 sm:mt-8 lg:mt-10 w-full">
-          <PopularBrandsRotator
-            stores={country.popularStores || []}
-            countryName={country.name}
-            countryCode={country.code}
-            currencySymbol={country.currency}
-          />
         </div>
       </div>
     </section>
