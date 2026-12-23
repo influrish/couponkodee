@@ -3,8 +3,6 @@ import { headers } from "next/headers"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { buildSiteGraph, toJsonLd } from "@/lib/structured-data"
 import { FaqSection } from "@/components/faq-section"
-import { HowItWorks } from "@/components/how-it-works"
-import { RelatedGuides } from "@/components/related-guides"
 import { getRequestMetaContext } from "@/lib/seo-meta"
 import { PAGE_FAQS } from "@/lib/text"
 import { NewsletterSignup } from "@/components/newsletter-signup"
@@ -343,31 +341,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </Link>
           </div>
         </section>
-
-        {/* 7. HOW IT WORKS (Configurable in Admin) */}
-        <HowItWorks
-          className="section-block"
-          title={siteSettings.howItWorks.title}
-          description={
-            !isCashbackEnabled
-              ? siteSettings.howItWorks.subtitle.replace(/and automatic cashback tracking\.?/gi, "and instant coupon discounts.")
-              : siteSettings.howItWorks.subtitle
-          }
-          steps={siteSettings.howItWorks.steps.map((step, idx) => {
-            if (isCashbackEnabled) return { title: step.title, description: step.description }
-            if (idx === 0) return { title: step.title, description: step.description.replace(/or cashback link\s*/gi, "") }
-            if (idx === 2 || step.title.toLowerCase().includes("cashback")) {
-              return {
-                title: "Enjoy Instant Savings",
-                description: "Save money instantly with verified promo codes and discount deals applied directly at checkout.",
-              }
-            }
-            return { title: step.title, description: step.description }
-          })}
-        />
-
-        {/* 8. Guides */}
-        <RelatedGuides slugs={["how-coupon-codes-work", "promo-code-not-working", "compare-deals-before-you-buy"]} />
 
         {/* 9. NEWSLETTER SUBSCRIPTION (Configurable in Admin) */}
         <NewsletterSignup

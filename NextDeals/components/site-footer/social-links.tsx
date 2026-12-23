@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Send } from "lucide-react"
 import type { FooterData } from "@/lib/cms-types"
+import { FOOTER_FOCUS_RING } from "@/components/site-footer/styles"
 import { isProfileUrl } from "@/lib/footer-utils"
 
 type SocialKey = keyof FooterData["socialLinks"]
@@ -88,7 +89,7 @@ export function SocialLinks({ links, brandName }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer me"
             aria-label={`${brandName} on ${network.label}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-violet-400/60 hover:bg-violet-500/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900 ${FOOTER_FOCUS_RING}`}
           >
             {network.icon}
           </a>

@@ -120,3 +120,59 @@ export function buildArticleJsonLd(input: {
     publisher: ORGANIZATION_REFERENCE,
   }
 }
+
+interface StoreJsonLdOffer {
+  title: string
+  description?: string
+  expiresAt?: string
+}
+
+/** ISO date for schema.org, or undefined when the stored value is missing or not a real date. */
+function toIsoDate(value?: string): string | undefined {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}
+
+/**
+ * The merchant and its live offers, so search engines and AI answers can read what the page lists.
+ * Offer urls point at this page (never at affiliate links), and only offers shown on the page are included.
+ */
+export function buildStoreJsonLd(input: {
+  name: string
+  description: string
+  logoUrl?: string
+  path: string
+  region: string
+  offers: StoreJsonLdOffer[]
+  limit?: number
+}) {
+  const pageUrl = `${SITE_ORIGIN}/${input.region}${input.path}`
+  const logo = input.logoUrl?.startsWith("/") ? `${SITE_ORIGIN}${input.logoUrl}` : input.logoUrl
+  const offers = input.offers.slice(0, input.limit ?? 10)
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${pageUrl}#merchant`,
+    name: input.name,
+    description: input.description,
+    ...(logo ? { logo } : {}),
+    mainEntityOfPage: pageUrl,
+    ...(offers.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${input.name} coupons and deals`,
+            itemListElement: offers.map((offer) => ({
+              "@type": "Offer",
+              name: offer.title,
+              ...(offer.description ? { description: offer.description } : {}),
+              url: pageUrl,
+              ...(toIsoDate(offer.expiresAt) ? { validThrough: toIsoDate(offer.expiresAt) } : {}),
+              offeredBy: { "@id": `${pageUrl}#merchant` },
+            })),
+          },
+        }
+      : {}),
+  }
+}

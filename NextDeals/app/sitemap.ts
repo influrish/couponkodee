@@ -3,7 +3,7 @@ import { COUNTRIES } from "@/lib/countries-data"
 import { FALLBACK_REGION } from "@/lib/regions"
 import { getDbStores } from "@/lib/db-stores"
 import { getCashbackVisibility } from "@/lib/cms-settings"
-import { GUIDES } from "@/lib/guides"
+import { GUIDES, GUIDES_MODIFIED } from "@/lib/guides"
 import { SITE_ORIGIN } from "@/lib/site-url"
 
 export const revalidate = 3600
@@ -47,6 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     languages["x-default"] = url(FALLBACK_REGION, path)
     return regions.map((r) => ({
       url: url(r.slug, path),
+      // Only guides have a real modified date; other pages change with CMS content, so none is claimed.
+      ...(path.startsWith("/guides/") ? { lastModified: GUIDES_MODIFIED } : {}),
       changeFrequency: path === "" || path === "/deals" || path === "/coupons" ? ("daily" as const) : ("weekly" as const),
       priority: path === "" ? 1 : path.startsWith("/store/") || path.startsWith("/guides/") ? 0.7 : 0.8,
       alternates: { languages },

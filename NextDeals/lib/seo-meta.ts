@@ -22,6 +22,22 @@ const PAGE_PATHS: Record<PageKey, string> = {
   affiliateDisclosure: "/affiliate-disclosure",
 }
 
+/** Default 1200x630 share image used on every page until a page sets its own. */
+const SOCIAL_IMAGE = {
+  url: `${SITE_ORIGIN}/og-default.png`,
+  width: 1200,
+  height: 630,
+  alt: "CouponKodee: verified coupon codes and deals",
+}
+
+/** Open Graph and Twitter tags shared by every page, so no page ships without a large preview image. */
+function buildSocialPreview(title: string | undefined, description: string | undefined, url: string): Metadata {
+  return {
+    openGraph: { type: "website", siteName: "CouponKodee", title, description, url, images: [SOCIAL_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [SOCIAL_IMAGE.url] },
+  }
+}
+
 function joinNames(names: string[]): string {
   if (names.length <= 1) return names.join("")
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`
@@ -60,14 +76,7 @@ export function buildPageMetadata(page: PageKey, region: string, cashback: boole
   return {
     title,
     description,
-    openGraph: {
-      type: "website",
-      siteName: "CouponKodee",
-      title,
-      description,
-      url: `${SITE_ORIGIN}/${region}${PAGE_PATHS[page]}`,
-    },
-    twitter: { card: "summary", title, description },
+    ...buildSocialPreview(title, description, `${SITE_ORIGIN}/${region}${PAGE_PATHS[page]}`),
   }
 }
 
@@ -95,8 +104,7 @@ export async function withSocialPreview(metadata: Metadata, path: string): Promi
   const description = metadata.description ?? undefined
   return {
     ...metadata,
-    openGraph: { type: "website", siteName: "CouponKodee", title, description, url: `${SITE_ORIGIN}/${region}${path}` },
-    twitter: { card: "summary", title, description },
+    ...buildSocialPreview(title, description, `${SITE_ORIGIN}/${region}${path}`),
   }
 }
 

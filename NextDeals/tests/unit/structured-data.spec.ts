@@ -4,6 +4,7 @@ import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildItemListJsonLd,
+  buildStoreJsonLd,
   toJsonLd,
 } from "@/lib/structured-data"
 
@@ -65,5 +66,27 @@ describe("buildArticleJsonLd", () => {
 describe("toJsonLd", () => {
   it("escapes the less-than sign so text cannot close the script tag", () => {
     expect(toJsonLd({ text: "</script><b>" })).not.toContain("</script>")
+  })
+})
+
+describe("buildStoreJsonLd", () => {
+  const base = { name: "Acme", description: "Acme store", path: "/store/acme", region: "us" }
+
+  it("lists offers with the store page as url, never an affiliate link", () => {
+    const data = buildStoreJsonLd({ ...base, offers: [{ title: "10% off", expiresAt: "2027-01-31" }] })
+    const offer = data.hasOfferCatalog?.itemListElement[0]
+    expect(offer?.url).toMatch(/\/us\/store\/acme$/)
+    expect(offer?.validThrough).toBe("2027-01-31T00:00:00.000Z")
+  })
+
+  it("leaves out validThrough for a missing or invalid date and the catalog when there are no offers", () => {
+    const withBadDate = buildStoreJsonLd({ ...base, offers: [{ title: "Deal", expiresAt: "soon" }] })
+    expect(withBadDate.hasOfferCatalog?.itemListElement[0]).not.toHaveProperty("validThrough")
+    expect(buildStoreJsonLd({ ...base, offers: [] })).not.toHaveProperty("hasOfferCatalog")
+  })
+
+  it("turns a relative logo path into an absolute url", () => {
+    const data = buildStoreJsonLd({ ...base, logoUrl: "/logos/acme.svg", offers: [] })
+    expect(data.logo).toMatch(/^https?:\/\/.+\/logos\/acme\.svg$/)
   })
 })
