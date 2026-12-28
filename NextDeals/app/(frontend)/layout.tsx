@@ -8,6 +8,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { AuthProvider } from "@/components/auth-context"
 import { CountryProvider } from "@/components/country-context"
 import { CashbackProvider } from "@/components/cashback-context"
+import { StoreLogoProvider } from "@/components/store-logo-context"
+import { getDbStores } from "@/lib/db-stores"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getHeaderData, getFooterData, getCashbackVisibility } from "@/lib/cms-settings"
@@ -62,11 +64,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [headerData, footerData, isCashbackEnabled] = await Promise.all([
+  const [headerData, footerData, isCashbackEnabled, stores] = await Promise.all([
     getHeaderData(),
     getFooterData(),
     getCashbackVisibility(),
+    getDbStores(),
   ])
+  // Only what the logo lookup needs, to keep the page payload small
+  const storeLogos = stores.map(({ name, slug, logoUrl, countries }) => ({ name, slug, logoUrl, countries }))
   const { region } = await getRequestRegion()
   const countryCode = regionToCountryCode(region)
   const locale = contentLanguage(countryCode)
@@ -88,6 +93,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
         <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <CashbackProvider enabled={isCashbackEnabled}>
             <CountryProvider initialCode={countryCode}>
+              <StoreLogoProvider stores={storeLogos}>
               <AuthProvider>
                 <a
                   href="#main-content"
@@ -101,6 +107,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
                   <Footer initialData={footerData} isCashbackEnabled={isCashbackEnabled} />
                 </div>
               </AuthProvider>
+              </StoreLogoProvider>
             </CountryProvider>
           </CashbackProvider>
         </ThemeProvider>

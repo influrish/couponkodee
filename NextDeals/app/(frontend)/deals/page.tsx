@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import Link from "@/components/localized-link"
 import { getStoreOffers } from "@/lib/stores-data"
 import { getDbStores } from "@/lib/db-stores"
@@ -134,7 +135,7 @@ export default async function DealsPage({
         {/* Interactive Deals & Coupons Explorer */}
         <DealsExplorer
           initialSearch={initialSearch}
-          initialOffers={isCashbackEnabled ? allOffers : allOffers.filter((o) => o.type !== "cashback")}
+          initialOffers={sealCodes(isCashbackEnabled ? allOffers : allOffers.filter((o) => o.type !== "cashback"))}
           stores={stores.map((s) => ({
             name: s.name,
             slug: s.slug,

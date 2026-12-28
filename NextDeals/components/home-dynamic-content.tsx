@@ -5,7 +5,8 @@ import Link from "@/components/localized-link"
 import { useCountry } from "@/components/country-context"
 import { CountryFlag } from "@/components/country-flag"
 import { isEntityInCountry } from "@/lib/countries-data"
-import { StoreItem, getStoreOffers } from "@/lib/stores-data"
+import type { StoreItem } from "@/lib/stores-data"
+import { getStoreOffers } from "@/lib/store-offers"
 import { CouponCard } from "@/components/coupon-card"
 import { CashbackCard } from "@/components/cashback-card"
 import { DealCard } from "@/components/deal-card"
@@ -41,6 +42,9 @@ export function HomeDynamicContent({
   offersByCategory,
 }: HomeDynamicContentProps) {
   const { country } = useCountry()
+  const isGlobal = country.code === "GLOBAL"
+  // The global view is not a place, so headings carry no region suffix there
+  const regionSuffix = isGlobal ? "" : ` (${country.name})`
   const isCashbackEnabled = useCashbackVisibility()
 
   // 1. Stores operating in active region
@@ -182,8 +186,8 @@ export function HomeDynamicContent({
         <section id="coupons" className="section-block">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">Handpicked for {country.name}</p>
-              <h2>{searchTerm ? `Coupons for “${searchTerm}”` : `Best Verified Coupons & Promo Codes (${country.code})`}</h2>
+              <p className="section-kicker">{isGlobal ? "Handpicked for you" : `Handpicked for ${country.name}`}</p>
+              <h2>{searchTerm ? `Coupons for “${searchTerm}”` : "Best Verified Coupons"}</h2>
             </div>
             <Link href="/coupons" className="section-link hidden sm:inline-flex">
               View all coupons <ChevronRight className="h-4 w-4" />
@@ -254,7 +258,7 @@ export function HomeDynamicContent({
               <div className="section-heading">
                 <div>
                   <p className="section-kicker">SHOP, EARN &amp; WITHDRAW</p>
-                  <h2>Top Cashback Offers Today ({country.name})</h2>
+                  <h2>Top Cashback Offers Today{regionSuffix}</h2>
                 </div>
                 <Link href="/cashback" className="section-link hidden sm:inline-flex">
                   View all cashback stores <ChevronRight className="h-4 w-4" />
@@ -294,8 +298,8 @@ export function HomeDynamicContent({
         <section id="deals" className="section-block">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">{country.code === "GLOBAL" ? "Today\u2019s deals" : `Today\u2019s deals in ${country.name}`}</p>
-              <h2>{searchTerm ? `Deals for “${searchTerm}”` : `Trending Deals of the Day (${country.name})`}</h2>
+              <p className="section-kicker">{isGlobal ? "Today\u2019s deals" : `Today\u2019s deals in ${country.name}`}</p>
+              <h2>{searchTerm ? `Deals for “${searchTerm}”` : `Trending Deals of the Day${regionSuffix}`}</h2>
             </div>
             <Link href="/deals" className="section-link hidden sm:inline-flex">
               See all deals <ChevronRight className="h-4 w-4" />

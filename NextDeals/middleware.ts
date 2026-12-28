@@ -57,5 +57,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // Storefront pages, plus the CMS paths that split hosting redirects or proxies
-  matcher: ["/((?!api|admin|out|media|_next|.*\\..*).*)", "/admin", "/admin/:path*", "/api/:path*", "/media/:path*"],
+  matcher: ["/((?!api|admin|out|reveal|media|_next|.*\\..*).*)", "/admin", "/admin/:path*", "/api/:path*", "/media/:path*"],
 }

@@ -1,3 +1,4 @@
+import { canReadCodes } from "../access/roles"
 import type { GlobalConfig } from "payload"
 import { anyone, isStaff } from "../access/roles"
 
@@ -132,7 +133,7 @@ export const SiteSettings: GlobalConfig = {
             { name: "storeName", type: "text", required: true },
             { name: "title", type: "text", required: true },
             { name: "subtitle", type: "text" },
-            { name: "code", type: "text", required: true },
+            { name: "code", type: "text", required: true, access: { read: canReadCodes } },
             { name: "cashbackRate", type: "text", defaultValue: "Up to 8.5% CB" },
             { name: "storeRating", type: "text", defaultValue: "4.9/5" },
             { name: "successRate", type: "text", defaultValue: "98.6%" },

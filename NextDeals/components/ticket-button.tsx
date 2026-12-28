@@ -15,10 +15,10 @@ interface TicketButtonProps {
 }
 
 const SHELL_CLASS =
-  "group/ticket relative block h-12 w-full overflow-hidden rounded-xl border-2 border-dashed border-violet-300 bg-violet-50 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
+  "group/ticket relative block h-10 w-full overflow-hidden rounded-xl border-2 border-dashed border-violet-300 bg-violet-50 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
 
 /**
- * Violet button with a slanted cover. About 20% of the width stays open under
+ * Violet button with a slanted cover. About 10% of the width stays open under
  * the cut; on hover the cover slides back a little, and when `revealed` it
  * slides away completely. Shared by coupon cards and deal cards.
  */
@@ -27,7 +27,7 @@ export function TicketButton({ label, tail, ariaLabel, revealed = false, tailHid
     <>
       <span
         aria-hidden={tailHidden && !revealed ? true : undefined}
-        className={`absolute inset-y-0 flex items-center font-mono text-base font-bold tracking-wider text-violet-900 ${
+        className={`absolute inset-y-0 flex items-center font-mono text-sm font-bold tracking-wider text-violet-900 ${
           revealed ? "inset-x-0 justify-center gap-2" : "right-0 w-[45%] justify-end pr-3"
         }`}
       >
@@ -38,7 +38,7 @@ export function TicketButton({ label, tail, ariaLabel, revealed = false, tailHid
       <span
         aria-hidden="true"
         className={`absolute inset-y-0 left-0 block transition-all duration-300 ease-out drop-shadow-[3px_0_3px_rgba(76,29,149,0.35)] motion-reduce:transition-none ${
-          revealed ? "w-0 opacity-0" : "w-[80%] group-hover/ticket:w-[76%]"
+          revealed ? "w-0 opacity-0" : "w-[90%] group-hover/ticket:w-[86%]"
         }`}
       >
         <span className="flex h-full w-full items-center justify-center bg-violet-700 pr-5 text-sm font-semibold text-white [clip-path:polygon(0_0,100%_0,calc(100%_-_1.75rem)_100%,0_100%)]">

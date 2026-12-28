@@ -38,3 +38,12 @@ export const publicContentAccess = {
   update: isStaff,
   delete: isStaff,
 }
+
+/**
+ * Coupon codes are readable by staff and by the storefront server, which sends
+ * CODE_SECRET. While the secret is not configured, reading stays public.
+ */
+export const canReadCodes: FieldAccess = ({ req }) => {
+  const secret = process.env.CODE_SECRET?.trim()
+  return !secret || isStaffRequest(req) || req.headers.get("x-code-secret") === secret
+}

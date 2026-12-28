@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react"
 import { TicketButton } from "@/components/ticket-button"
+import { useRevealedCode } from "@/components/use-revealed-code"
 
 interface CouponRevealButtonProps {
   code: string
@@ -13,6 +14,8 @@ interface CouponRevealButtonProps {
 
 /** "Show code" ticket button: the end of the code peeks out from under the cut until it is copied. */
 export function CouponRevealButton({ code, merchant, revealed, onReveal }: CouponRevealButtonProps) {
+  const display = useRevealedCode(code, revealed).code
+
   return (
     <TicketButton
       label="Show code"
@@ -23,7 +26,7 @@ export function CouponRevealButton({ code, merchant, revealed, onReveal }: Coupo
       tail={
         <>
           {revealed && <Check aria-hidden="true" className="h-4 w-4 text-emerald-600 !bg-transparent" />}
-          {code}
+          {display}
         </>
       }
     />

@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import { notFound } from "next/navigation"
 import { headers } from "next/headers"
 import Link from "@/components/localized-link"
@@ -490,7 +491,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {visibleCategoryOffers.slice(0, 16).map((offer) => (
                 <StoreOfferCard
                   key={offer.id}
-                  offer={{
+                  offer={sealCodes({
                     id: offer.id,
                     title: offer.title,
                     description: offer.description,
@@ -500,7 +501,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     type: offer.type,
                     affiliateUrl: offer.affiliateUrl,
                     isVerified: offer.isVerified,
-                  }}
+                  })}
                 />
               ))}
             </div>

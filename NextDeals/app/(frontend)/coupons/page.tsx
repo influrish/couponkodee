@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import Link from "@/components/localized-link"
 import { getStoreOffers } from "@/lib/stores-data"
 import { getDbStores } from "@/lib/db-stores"
@@ -128,7 +129,7 @@ export default async function CouponsPage() {
 
         {/* Coupons Explorer Component */}
         <CouponsExplorer
-          initialCoupons={allCoupons}
+          initialCoupons={sealCodes(allCoupons)}
           stores={stores.map((s) => ({
             name: s.name,
             slug: s.slug,
