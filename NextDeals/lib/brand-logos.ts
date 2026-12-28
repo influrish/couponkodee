@@ -254,7 +254,7 @@ const SUPPLIED_LOGOS: Record<string, string> = {
   carrefour: "/logos/carrefour.avif",
   cleartrip: "/logos/cleartrip.png",
   costco: "/logos/costco.png",
-  croma: "/logos/croma.jpg",
+  croma: "/logos/croma.svg",
   currys: "/logos/currys.svg",
   dominos: "/logos/dominos.png",
   ebay: "/logos/ebay.webp",
@@ -298,14 +298,18 @@ const SUPPLIED_LOGOS: Record<string, string> = {
 const LOCAL_LOGO_PATH = /^\/logos\/([a-z0-9-]+)\.[a-z]+$/
 const REGION_SUFFIX = /-(ae|au|ca|de|sg|uk|us)$/
 
+/** Supplied artwork for a store slug, including its country variants. */
+export function getSuppliedLogo(slug: string): string | null {
+  return SUPPLIED_LOGOS[slug] ?? SUPPLIED_LOGOS[slug.replace(REGION_SUFFIX, "")] ?? null
+}
+
 /**
  * Swaps any local logo path (including stale ones saved in the database) for the
  * supplied artwork. Uploaded media and external URLs are returned unchanged.
  */
 export function withSuppliedLogo(path: string): string {
   const slug = LOCAL_LOGO_PATH.exec(path)?.[1]
-  if (!slug) return path
-  return SUPPLIED_LOGOS[slug] ?? SUPPLIED_LOGOS[slug.replace(REGION_SUFFIX, "")] ?? path
+  return (slug && getSuppliedLogo(slug)) || path
 }
 
 /**
