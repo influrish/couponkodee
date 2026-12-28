@@ -1,5 +1,5 @@
 import { initialStores, getAllStores, StoreItem, StoreOffer, getStoreOffers, filterOffersByCashback, getStoreBySlug } from "@/lib/stores-data"
-import { getBrandLogo } from "@/lib/brand-logos"
+import { getBrandLogo, withSuppliedLogo } from "@/lib/brand-logos"
 import { getStoreCountries } from "@/lib/countries-data"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 
@@ -121,11 +121,11 @@ export async function getDbStores(isCashbackEnabled?: boolean): Promise<StoreIte
         const storeId = String(doc.id || doc._id || "")
         let logoUrl = ""
         if (typeof doc.customLogoUrl === "string" && doc.customLogoUrl.trim()) {
-          logoUrl = doc.customLogoUrl.trim()
+          logoUrl = withSuppliedLogo(doc.customLogoUrl.trim())
         } else if (typeof doc.logo === "object" && doc.logo?.url) {
           logoUrl = doc.logo.url
         } else if (typeof doc.logoUrl === "string" && doc.logoUrl.trim()) {
-          logoUrl = doc.logoUrl.trim()
+          logoUrl = withSuppliedLogo(doc.logoUrl.trim())
         } else {
           logoUrl = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || ""
         }
@@ -235,11 +235,11 @@ export async function getDbStoreBySlug(slug: string, isCashbackEnabled?: boolean
       const storeSlug = String(doc.slug || "").toLowerCase().trim()
       let logoUrl = ""
       if (typeof doc.customLogoUrl === "string" && doc.customLogoUrl.trim()) {
-        logoUrl = doc.customLogoUrl.trim()
+        logoUrl = withSuppliedLogo(doc.customLogoUrl.trim())
       } else if (typeof doc.logo === "object" && doc.logo?.url) {
         logoUrl = doc.logo.url
       } else if (typeof doc.logoUrl === "string" && doc.logoUrl.trim()) {
-        logoUrl = doc.logoUrl.trim()
+        logoUrl = withSuppliedLogo(doc.logoUrl.trim())
       } else {
         logoUrl = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || ""
       }
@@ -439,7 +439,7 @@ export async function getDbPopularStores(isCashbackEnabled?: boolean): Promise<A
       return result.docs.map((doc: any) => {
         const storeSlug = String(doc.slug || "").toLowerCase().trim()
         const matched = allStores.find((s) => s.slug === storeSlug)
-        let logoUrl: string = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || `/logos/${storeSlug}.svg`
+        let logoUrl: string = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || withSuppliedLogo(`/logos/${storeSlug}.svg`)
         if (typeof doc.logo === "object" && doc.logo?.url) {
           logoUrl = doc.logo.url
         }

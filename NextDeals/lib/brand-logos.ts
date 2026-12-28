@@ -231,18 +231,92 @@ const SLUG_ALIASES: Record<string, string> = {
   "2gud": "2gud",
 }
 
-const CUSTOM_BRAND_LOGOS: Record<string, string> = {
-  lenskart: "/logos/lenskart.jpg",
+/** Official logo artwork supplied for each brand, keyed by canonical slug. */
+const SUPPLIED_LOGOS: Record<string, string> = {
+  amazon: "/logos/amazon.jpg",
+  apple: "/logos/apple.svg",
+  dell: "/logos/dell.png",
+  grab: "/logos/grab.webp",
+  jbhifi: "/logos/jbhifi.jpg",
+  "marks-spencer": "/logos/marks-spencer.svg",
+  sivvi: "/logos/sivvi.png",
+  sephora: "/logos/sephora.png",
+  "tata-cliq": "/logos/tata-cliq.avif",
+  acer: "/logos/acer.svg",
   ajio: "/logos/ajio.jpg",
-  nykaa: "/logos/nykaa.jpg",
-  dominos: "/logos/dominos.jpg",
+  argos: "/logos/argos.png",
+  asos: "/logos/asos.svg",
+  bestbuy: "/logos/bestbuy.png",
+  blinkit: "/logos/blinkit.png",
+  boat: "/logos/boat.png",
+  boots: "/logos/boots.png",
+  "canadian-tire": "/logos/canadian-tire.png",
+  carrefour: "/logos/carrefour.avif",
+  cleartrip: "/logos/cleartrip.png",
+  costco: "/logos/costco.png",
   croma: "/logos/croma.jpg",
+  currys: "/logos/currys.svg",
+  dominos: "/logos/dominos.png",
+  ebay: "/logos/ebay.webp",
+  "ferns-n-petals": "/logos/ferns-n-petals.jpg",
+  flipkart: "/logos/flipkart.png",
+  hm: "/logos/hm.png",
+  hp: "/logos/hp.png",
+  "hudsons-bay": "/logos/hudsons-bay.jpg",
+  ikea: "/logos/ikea.webp",
+  jiomart: "/logos/jiomart.png",
+  kfc: "/logos/kfc.svg",
+  lazada: "/logos/lazada.png",
+  lenskart: "/logos/lenskart.jpg",
+  lululemon: "/logos/lululemon.png",
+  makemytrip: "/logos/makemytrip.avif",
+  mediamarkt: "/logos/mediamarkt.png",
+  myntra: "/logos/myntra.webp",
+  namshi: "/logos/namshi.svg",
+  netmeds: "/logos/netmeds.svg",
+  nike: "/logos/nike.svg",
+  noon: "/logos/noon.svg",
+  nykaa: "/logos/nykaa.webp",
+  otto: "/logos/otto.png",
+  pepperfry: "/logos/pepperfry.svg",
+  puma: "/logos/puma.jpg",
+  samsung: "/logos/samsung.avif",
+  "sharaf-dg": "/logos/sharaf-dg.jpg",
+  shopee: "/logos/shopee.webp",
+  swiggy: "/logos/swiggy.png",
+  target: "/logos/target.png",
+  "tata-1mg": "/logos/tata-1mg.png",
+  theiconic: "/logos/theiconic.png",
+  "urban-company": "/logos/urban-company.jpg",
+  walmart: "/logos/walmart.png",
+  woolworths: "/logos/woolworths.jpg",
+  zalando: "/logos/zalando.png",
+  zepto: "/logos/zepto.jpg",
+  zomato: "/logos/zomato.avif",
+}
+
+const LOCAL_LOGO_PATH = /^\/logos\/([a-z0-9-]+)\.[a-z]+$/
+const REGION_SUFFIX = /-(ae|au|ca|de|sg|uk|us)$/
+
+/**
+ * Swaps any local logo path (including stale ones saved in the database) for the
+ * supplied artwork. Uploaded media and external URLs are returned unchanged.
+ */
+export function withSuppliedLogo(path: string): string {
+  const slug = LOCAL_LOGO_PATH.exec(path)?.[1]
+  if (!slug) return path
+  return SUPPLIED_LOGOS[slug] ?? SUPPLIED_LOGOS[slug.replace(REGION_SUFFIX, "")] ?? path
 }
 
 /**
  * Returns the public URL of the brand logo for any merchant/store identifier.
  */
 export function getBrandLogo(identifier?: string | null): string | null {
+  const path = resolveBrandLogo(identifier)
+  return path ? withSuppliedLogo(path) : null
+}
+
+function resolveBrandLogo(identifier?: string | null): string | null {
   if (!identifier) return null
 
   // If already a valid relative or absolute URL to an existing image
@@ -258,10 +332,6 @@ export function getBrandLogo(identifier?: string | null): string | null {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "")
 
-  if (CUSTOM_BRAND_LOGOS[normalized]) {
-    return CUSTOM_BRAND_LOGOS[normalized]
-  }
-
   if (KNOWN_LOGOS.has(normalized)) {
     return `/logos/${normalized}.svg`
   }
@@ -272,10 +342,6 @@ export function getBrandLogo(identifier?: string | null): string | null {
 
   // 2. Alphanumeric only key
   const alphaNumeric = identifier.toLowerCase().replace(/[^a-z0-9]/g, "")
-  if (CUSTOM_BRAND_LOGOS[alphaNumeric]) {
-    return CUSTOM_BRAND_LOGOS[alphaNumeric]
-  }
-
   if (KNOWN_LOGOS.has(alphaNumeric)) {
     return `/logos/${alphaNumeric}.svg`
   }

@@ -1,4 +1,4 @@
-import { getBrandLogo } from "@/lib/brand-logos"
+import { getBrandLogo, withSuppliedLogo } from "@/lib/brand-logos"
 import { getStoreCountries } from "@/lib/countries-data"
 
 export interface StoreOffer {
@@ -2373,7 +2373,7 @@ export function getAllStores(isCashbackEnabled: boolean = true): StoreItem[] {
       ...s,
       offers,
       couponsCount: offers.length,
-      logoUrl: s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`,
+      logoUrl: withSuppliedLogo(s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`),
       countries: s.countries || getStoreCountries(s.slug),
     }
   })
@@ -2391,7 +2391,7 @@ export function getStoreBySlug(slug: string, isCashbackEnabled: boolean = true):
     ...store,
     offers,
     couponsCount: offers.length,
-    logoUrl: store.logoUrl || getBrandLogo(store.slug) || getBrandLogo(store.name) || `/logos/${store.slug}.svg`,
+    logoUrl: withSuppliedLogo(store.logoUrl || getBrandLogo(store.slug) || getBrandLogo(store.name) || `/logos/${store.slug}.svg`),
     countries: store.countries || getStoreCountries(store.slug),
   }
 }
@@ -2407,7 +2407,7 @@ export function getStoresByCategory(category: string, isCashbackEnabled: boolean
         ...s,
         offers,
         couponsCount: offers.length,
-        logoUrl: s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`,
+        logoUrl: withSuppliedLogo(s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`),
         countries: s.countries || getStoreCountries(s.slug),
       }
     })
@@ -2424,7 +2424,7 @@ export function getSimilarStores(currentSlug: string, category: string, limit = 
         ...s,
         offers,
         couponsCount: offers.length,
-        logoUrl: s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`,
+        logoUrl: withSuppliedLogo(s.logoUrl || getBrandLogo(s.slug) || getBrandLogo(s.name) || `/logos/${s.slug}.svg`),
         countries: s.countries || getStoreCountries(s.slug),
       }
     })
