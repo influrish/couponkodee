@@ -17,6 +17,8 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     # Uploads from the admin live here. Without a disk they vanish on every deploy.
+    # DO NOT REMOVE: deleting this block loses every uploaded logo and image.
+    # tests/unit/render-config.spec.ts checks that it stays.
     disk:
       name: media
       mountPath: /opt/render/project/src/NextDeals/media

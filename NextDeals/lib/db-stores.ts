@@ -24,17 +24,25 @@ export function getCategoryLabel(cat?: string): string {
   }
 }
 
+/** Uploads saved before this date were lost while the CMS server had no persistent disk. */
+const UPLOADS_KEPT_SINCE = Date.parse("2026-12-25T00:00:00Z")
+
 /**
- * Supplied artwork wins over anything saved in the database, because older admin
- * uploads can point to files that no longer exist.
+ * Admin changes come first so the team can change logos without a deploy.
+ * The bundled artwork covers stores whose only upload is one of the lost files.
  */
 export function resolveStoreLogo(doc: any, slug: string): string {
+  const customUrl = typeof doc.customLogoUrl === "string" ? doc.customLogoUrl.trim() : ""
+  if (customUrl && !customUrl.startsWith("/logos/")) return customUrl
+
+  const uploadUrl: string = doc.logo?.url || ""
+  if (uploadUrl && Date.parse(doc.logo.updatedAt) >= UPLOADS_KEPT_SINCE) return uploadUrl
+
   const supplied = getSuppliedLogo(slug)
   if (supplied) return supplied
 
-  const customUrl = typeof doc.customLogoUrl === "string" ? doc.customLogoUrl.trim() : ""
   if (customUrl) return withSuppliedLogo(customUrl)
-  if (typeof doc.logo === "object" && doc.logo?.url) return doc.logo.url
+  if (uploadUrl) return uploadUrl
 
   const savedUrl = typeof doc.logoUrl === "string" ? doc.logoUrl.trim() : ""
   if (savedUrl) return withSuppliedLogo(savedUrl)
