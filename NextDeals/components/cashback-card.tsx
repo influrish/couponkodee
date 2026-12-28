@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { ArrowRight, ShoppingBag, ShieldCheck, Wallet, Zap } from "lucide-react"
-import { getBrandLogo } from "@/lib/brand-logos"
+import { useStoreLogo } from "@/components/store-logo-context"
 import { useCashbackVisibility } from "@/components/cashback-context"
 
 interface CashbackCardProps {
@@ -225,7 +225,7 @@ function CashbackCardContent({ offer }: CashbackCardProps) {
     bg: "bg-purple-800",
   }
 
-  const logo = getBrandLogo(merchantName)
+  const logo = useStoreLogo(merchantName)
   const { prefix, amount } = parseCashbackRate(offer.cashbackRate)
 
   // Subtitle condition description
@@ -275,11 +275,8 @@ function CashbackCardContent({ offer }: CashbackCardProps) {
 
         {/* 2. Middle Offer Details & Big Headline */}
         <div className="flex-1 min-w-0 pr-1">
-          {/* Top row: Merchant Name & Active Badge */}
+          {/* Top row: Active badge. The logo box identifies the brand */}
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-widest truncate">
-              {merchantName}
-            </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
               <Zap className="h-3 w-3 fill-emerald-500 text-emerald-600 dark:text-emerald-400" />
               Active

@@ -1,13 +1,15 @@
 "use client"
 
 import { useEffect, useId, useMemo, useRef, useState } from "react"
+import { copyCode } from "@/lib/sealed-code"
 import { CalendarDays, ChevronDown, ChevronRight } from "lucide-react"
 import Link from "@/components/localized-link"
 import { useCountry } from "@/components/country-context"
 import { useCashbackVisibility } from "@/components/cashback-context"
 import { GetDealButton } from "@/components/get-deal-button"
 import { SectionHeader } from "@/components/section-header"
-import { TicketButton } from "@/components/ticket-button"
+import { CouponModal } from "@/components/coupon-modal"
+import { CouponRevealButton } from "@/components/coupon-reveal-button"
 import { isEntityInCountry } from "@/lib/countries-data"
 import {
   buildCategoryTabs,
@@ -15,7 +17,8 @@ import {
   formatValidTill,
   type CategoryOffer,
 } from "@/lib/offers-by-category"
-import { getStoreOffers, type StoreItem } from "@/lib/stores-data"
+import { getStoreOffers } from "@/lib/store-offers"
+import type { StoreItem } from "@/lib/stores-data"
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
@@ -39,6 +42,7 @@ function CategoryOfferCard({ offer }: { offer: CategoryOffer }) {
   const [copied, setCopied] = useState(false)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [logoFailed, setLogoFailed] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const detailsId = useId()
 
@@ -50,17 +54,29 @@ function CategoryOfferCard({ offer }: { offer: CategoryOffer }) {
   const validTill = formatValidTill(offer.expiresAt, country.code)
   const redirectUrl = buildRedirectUrl(offer)
 
-  const unlockCoupon = () => {
+  const revealCode = () => {
     if (!offer.code) return
-    navigator.clipboard?.writeText(offer.code).catch(() => {})
+    copyCode(offer.code)
     setCopied(true)
     if (resetTimer.current) clearTimeout(resetTimer.current)
     resetTimer.current = setTimeout(() => setCopied(false), COPIED_RESET_MS)
+    openOffer()
+  }
+
+  // Opens the store (which sets the affiliate cookie) and shows the offer popup
+  const openOffer = () => {
     window.open(redirectUrl, "_blank", "noopener,noreferrer")
+    setIsModalOpen(true)
+  }
+
+  const handleCardClick = () => {
+    if (isModalOpen) return
+    if (offer.code) revealCode()
+    else openOffer()
   }
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <li onClick={handleCardClick} className="flex cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="relative flex flex-1 flex-col items-center px-4 pb-4 pt-5 text-center">
         {badge && (
           <span className="absolute left-0 top-3 rounded-r bg-rose-600 px-2 py-0.5 text-[11px] font-bold leading-4 text-white">
@@ -68,9 +84,9 @@ function CategoryOfferCard({ offer }: { offer: CategoryOffer }) {
           </span>
         )}
 
-        <Link
-          href={`/store/${offer.storeSlug}`}
-          aria-label={`${offer.merchant} store page`}
+        <button
+          type="button"
+          aria-label={`Open ${offer.merchant} offer`}
           className={`flex h-[4.5rem] w-32 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-sm ${FOCUS_RING}`}
         >
           {offer.logoUrl && !logoFailed ? (
@@ -86,27 +102,20 @@ function CategoryOfferCard({ offer }: { offer: CategoryOffer }) {
           ) : (
             <span className="line-clamp-2 text-sm font-semibold text-slate-800">{offer.merchant}</span>
           )}
-        </Link>
+        </button>
 
         <p className="mt-3 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-800">{offer.title}</p>
 
-        <div className="mt-3 w-full">
+        <div className="mt-3 w-full" onClick={(event) => event.stopPropagation()}>
           {offer.code ? (
-            <TicketButton
-              label="Unlock Coupon"
-              ariaLabel={`Unlock coupon for ${offer.merchant}, copy the code and open the store`}
-              revealed={copied}
-              tailHidden
-              onClick={unlockCoupon}
-              tail={offer.code}
-            />
+            <CouponRevealButton code={offer.code} merchant={offer.merchant} revealed={copied} onReveal={revealCode} />
           ) : (
-            <GetDealButton href={redirectUrl} merchant={offer.merchant} />
+            <GetDealButton href={redirectUrl} merchant={offer.merchant} onClick={() => setIsModalOpen(true)} />
           )}
         </div>
       </div>
 
-      <div className="border-t border-slate-100 px-4 py-2.5">
+      <div className="cursor-auto border-t border-slate-100 px-4 py-2.5" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-center justify-between gap-3 text-xs">
           <button
             type="button"
@@ -132,6 +141,22 @@ function CategoryOfferCard({ offer }: { offer: CategoryOffer }) {
           {offer.description || "Terms of the store apply. Offer is subject to availability."}
         </div>
       </div>
+
+      {isModalOpen && (
+        <CouponModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          coupon={{
+            title: offer.title,
+            code: offer.code || "",
+            merchant: offer.merchant,
+            discount: offer.discount,
+            description: offer.description,
+            affiliateUrl: offer.affiliateUrl,
+            isVerified: true,
+          }}
+        />
+      )}
     </li>
   )
 }

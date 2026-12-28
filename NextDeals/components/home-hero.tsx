@@ -4,7 +4,6 @@ import { useMemo } from "react"
 import Link from "@/components/localized-link"
 import { useCountry } from "@/components/country-context"
 import { CountryFlag } from "@/components/country-flag"
-import { getAllStores } from "@/lib/stores-data"
 import { isEntityInCountry } from "@/lib/countries-data"
 import {
   BadgeCheck,

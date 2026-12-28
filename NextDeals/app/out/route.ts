@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+import { openCode } from "@/lib/code-seal"
 import { getDbStores } from "@/lib/db-stores"
+import { isSealed } from "@/lib/sealed-code"
 import { buildAffiliateRedirectUrl, hostFromUrl, isAllowedHost, normalizeMerchantSlug } from "@/lib/outbound-link"
 
 export const dynamic = "force-dynamic"
@@ -54,9 +56,12 @@ export async function GET(req: NextRequest) {
   const merchantSlug = normalizeMerchantSlug(params.get("merchant"))
   const fallback = merchantSlug ? `/store/${merchantSlug}` : "/"
 
+  const rawCode = params.get("code")
+  const code = rawCode && isSealed(rawCode) ? openCode(rawCode) : rawCode
+
   const target = buildAffiliateRedirectUrl(params.get("url"), {
     merchant: merchantSlug,
-    code: params.get("code"),
+    code,
     subid: params.get("subid") || (await getSessionSubid(req)),
   })
 

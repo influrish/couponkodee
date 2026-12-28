@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import { notFound, redirect } from "next/navigation"
 import Link from "@/components/localized-link"
 import type { Metadata } from "next"
@@ -219,7 +220,6 @@ export default async function StorePage({ params }: StorePageProps) {
                 Shop at {store.name}
                 <ExternalLink className="h-4 w-4" />
               </a>
-              <span className="text-center text-xs text-slate-500">Opens the official store</span>
             </div>
           </div>
         </section>
@@ -268,7 +268,7 @@ export default async function StorePage({ params }: StorePageProps) {
               <p className="mt-0.5 text-sm text-slate-600">Best savings first. Codes copy automatically when you click.</p>
             </div>
 
-            <StoreOffersView storeName={store.name} offers={offers} />
+            <StoreOffersView storeName={store.name} offers={sealCodes(offers)} />
 
             {/* How to use */}
             <section className="surface-card surface-card--static p-5 sm:p-6">

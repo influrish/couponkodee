@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload"
-import { publicContentAccess } from "../access/roles"
+import { canReadCodes, publicContentAccess } from "../access/roles"
 
 export const CouponOffers: CollectionConfig = {
   slug: "coupon-offers",
@@ -67,6 +67,7 @@ export const CouponOffers: CollectionConfig = {
     {
       name: "code",
       type: "text",
+      access: { read: canReadCodes },
       required: true,
       admin: {
         description: "Promo / coupon code that shoppers copy (e.g. AMZTECH10)",

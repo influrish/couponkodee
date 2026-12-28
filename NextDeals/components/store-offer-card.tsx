@@ -1,11 +1,11 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { copyCode } from "@/lib/sealed-code"
+import { CardBrand } from "@/components/card-brand"
 import {
   ArrowRight,
   BadgeCheck,
-  Check,
-  ExternalLink,
   Zap,
 } from "lucide-react"
 
@@ -41,7 +41,7 @@ function splitDiscount(badge: string, isCoupon: boolean): { amount: string; labe
   return { amount: isCoupon ? "CODE" : "DEAL", label: "VERIFIED" }
 }
 
-import { getBrandLogo } from "@/lib/brand-logos"
+import { useStoreLogo } from "@/components/store-logo-context"
 import { CouponModal } from "@/components/coupon-modal"
 import { CouponRevealButton } from "@/components/coupon-reveal-button"
 import { GetDealButton } from "@/components/get-deal-button"
@@ -85,11 +85,10 @@ function StoreOfferCardContent({
 }: StoreOfferCardProps & { isCashback: boolean }) {
   const [copied, setCopied] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [logoError, setLogoError] = useState(false)
   const copyResetTimerRef = useRef<NodeJS.Timeout | null>(null)
   const isCoupon = Boolean(offer.code && offer.code.trim().length > 0) || offer.type === "coupon"
   const merchantName = offer.merchant || "Featured Partner"
-  const logo = getBrandLogo(merchantName)
+  const logo = useStoreLogo(merchantName)
   const discountBadge = getDiscountBadge(offer.discount, offer.title)
 
   useEffect(() => {
@@ -106,9 +105,7 @@ function StoreOfferCardContent({
   const handleAction = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation()
     if (isCoupon && offer.code) {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        navigator.clipboard.writeText(offer.code).catch(() => {})
-      }
+      copyCode(offer.code)
       setCopied(true)
       if (copyResetTimerRef.current) clearTimeout(copyResetTimerRef.current)
       copyResetTimerRef.current = setTimeout(() => setCopied(false), 3500)
@@ -122,6 +119,7 @@ function StoreOfferCardContent({
     }
 
     // Direct deal or cashback - open store in another tab / new page
+    if (!isCashback) setIsModalOpen(true)
     if (typeof window !== "undefined") {
       window.open(redirectUrl, "_blank", "noopener,noreferrer")
     }
@@ -129,6 +127,8 @@ function StoreOfferCardContent({
 
   const handleCardClick = () => {
     if (isModalOpen) return
+    // Every way into the offer opens the store, so the affiliate cookie is always set
+    handleAction()
     setIsModalOpen(true)
   }
 
@@ -199,40 +199,19 @@ function StoreOfferCardContent({
           </div>
         </div>
 
-        {/* CTA: "Show Code" with a peek of the code is the highest-converting pattern for coupons */}
         <div className="shrink-0 sm:w-48">
-          {hasCode && !copied ? (
-            <button
-              type="button"
-              onClick={handleAction}
-              className="relative flex h-11 w-full items-stretch overflow-hidden rounded-xl border-2 border-dashed border-purple-400 bg-white text-sm font-bold"
-              aria-label={`Show ${merchantName} coupon code`}
-            >
-              <span className="flex flex-1 items-center justify-end pr-3 font-mono tracking-widest text-purple-700">
-                {offer.code!.slice(-3)}
-              </span>
-              <span className="absolute inset-y-0 left-0 right-12 flex items-center justify-center gap-1.5 rounded-r-[1.25rem] bg-purple-700 text-white transition-[right] group-hover:right-14">
-                Show Code
-              </span>
-            </button>
+          {hasCode ? (
+            <CouponRevealButton code={offer.code!} merchant={merchantName} revealed={copied} onReveal={handleAction} />
           ) : (
             <button
               type="button"
               onClick={handleAction}
-              className={`flex h-11 w-full items-center justify-center gap-1.5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.98] ${
-                copied ? "bg-emerald-600" : isCashback ? "bg-emerald-600 hover:bg-emerald-700" : "bg-purple-700 hover:bg-purple-800"
+              className={`flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.98] ${
+                isCashback ? "bg-emerald-600 hover:bg-emerald-700" : "bg-purple-700 hover:bg-purple-800"
               }`}
             >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4" /> Copied, store opened
-                </>
-              ) : (
-                <>
-                  {isCashback ? "Activate Cashback" : "Get Deal"}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </>
-              )}
+              {isCashback ? "Activate Cashback" : "Get Deal"}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
           )}
         </div>
@@ -250,30 +229,8 @@ function StoreOfferCardContent({
       <div className="flex-1 flex flex-col">
         {/* ==================== MOBILE LAYOUT FOR ALL OFFER CARDS (< 640px) ==================== */}
         <div className="sm:hidden flex flex-col items-center text-center">
-          {/* 1. Brand Name (Centered, prominent, matching reference spacing) */}
-          <div className="flex items-center justify-center w-full">
-            <span className="text-base font-extrabold text-slate-900 tracking-tight truncate text-center">
-              {merchantName}
-            </span>
-          </div>
-
-          {/* 2. Brand Logo (Height 1.5 cm = ~57px, original aspect ratio, centered) */}
-          <div className="flex items-center justify-center my-2 min-h-[57px] h-[57px] w-full">
-            {logo && !logoError ? (
-              <span className="h-[57px] max-h-[57px] w-auto max-w-[130px] flex items-center justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" decoding="async"
-                  src={logo}
-                  alt={merchantName}
-                  className="h-[57px] w-auto max-w-[130px] object-contain select-none"
-                  onError={() => setLogoError(true)}
-                />
-              </span>
-            ) : (
-              <span className="h-[57px] w-[57px] rounded-xl bg-purple-100 text-purple-700 font-bold text-xl flex items-center justify-center shadow-2xs">
-                {merchantName.charAt(0).toUpperCase()}
-              </span>
-            )}
+          <div className="my-2 flex w-full items-center justify-center">
+            <CardBrand name={merchantName} logo={logo} variant="stacked" />
           </div>
 
           {/* 3. Offer Details / Title (Centered, 2-line consistent height) */}
@@ -288,26 +245,7 @@ function StoreOfferCardContent({
         <div className="hidden sm:flex sm:flex-col sm:flex-1">
           {/* Desktop Brand Header */}
           <div className="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              {logo && !logoError ? (
-                <span className="h-11 w-11 surface-logo flex items-center justify-center p-1.5 shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" decoding="async"
-                    src={logo}
-                    alt={merchantName}
-                    className="h-full w-full object-contain"
-                    onError={() => setLogoError(true)}
-                  />
-                </span>
-              ) : (
-                <span className="h-11 w-11 rounded-xl bg-purple-100 text-purple-700 font-bold text-base flex items-center justify-center shadow-2xs shrink-0">
-                  {merchantName.charAt(0).toUpperCase()}
-                </span>
-              )}
-              <span className="text-base font-bold text-slate-900 truncate tracking-tight">
-                {merchantName}
-              </span>
-            </div>
+            <CardBrand name={merchantName} logo={logo} variant="header" />
 
             <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
               <BadgeCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
@@ -337,14 +275,6 @@ function StoreOfferCardContent({
         {isCoupon && offer.code ? (
           <>
             <CouponRevealButton code={offer.code} merchant={merchantName} revealed={copied} onReveal={handleAction} />
-            <a
-              href={redirectUrl}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="mt-1.5 flex min-h-10 items-center justify-center gap-1 rounded-lg text-sm font-semibold text-violet-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"
-            >
-              Visit store <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 !bg-transparent" />
-            </a>
             <span role="status" className="sr-only">
               {copied ? "Code copied. The store opened in a new tab." : ""}
             </span>
@@ -353,13 +283,13 @@ function StoreOfferCardContent({
           <button
             type="button"
             onClick={handleAction}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             <Zap aria-hidden="true" className="h-4 w-4 shrink-0" />
             Activate Cashback &amp; Shop
           </button>
         ) : (
-          <GetDealButton href={redirectUrl} merchant={merchantName} />
+          <GetDealButton href={redirectUrl} merchant={merchantName} onClick={() => setIsModalOpen(true)} />
         )}
       </div>
 

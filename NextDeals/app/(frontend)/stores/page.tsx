@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import { getDbStores } from "@/lib/db-stores"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 import { Breadcrumb } from "@/components/breadcrumb"
@@ -53,7 +54,7 @@ export default async function StoresPage({
         </section>
 
         {/* 3. Stores Explorer (Search, Categories, Filters, Alphabet, Grid, Load More) */}
-        <StoresExplorer stores={stores} initialSearch={initialSearch} />
+        <StoresExplorer stores={sealCodes(stores)} initialSearch={initialSearch} />
 
         {/* 4. Explainer, FAQs and guides (copy lives in lib/text.ts) */}
         <SeoCopyBlock section={SEO_SECTIONS.stores(context)} />

@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import Link from "@/components/localized-link"
 import {
   getStoresByCategory,
@@ -269,7 +270,7 @@ export default async function CategoriesPage() {
                       {categoryOffers.map((offer) => (
                         <StoreOfferCard
                           key={offer.id}
-                          offer={{
+                          offer={sealCodes({
                             id: offer.id,
                             title: offer.title,
                             description: offer.description,
@@ -279,7 +280,7 @@ export default async function CategoriesPage() {
                             type: offer.type,
                             affiliateUrl: offer.affiliateUrl,
                             isVerified: offer.isVerified,
-                          }}
+                          })}
                         />
                       ))}
                     </div>

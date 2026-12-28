@@ -23,7 +23,6 @@ export interface BannerSlide {
   cashbackTag: string
   title: string
   subtitle: string
-  promoCode: string
   rating: string
   successRate: string
   gradientAccent: string
@@ -150,7 +149,6 @@ export function HeroSlidingBanners({
             subtitle:
               b.subtitle ||
               `Valid across popular categories in ${country.name} with verified single-click coupon code.`,
-            promoCode: b.code,
             rating: b.storeRating || "4.9/5 Store Rating",
             successRate: b.successRate || "98.6% Success Rate",
             gradientAccent:
@@ -181,7 +179,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 8.5% CB",
           title: "Flat 25% Off + Extra £ 450 Cashback",
           subtitle: "Valid across popular categories with verified single-click coupon code.",
-          promoCode: "UKSAVE25",
           rating: "4.9/5 Store Rating",
           successRate: "98.6% Success Rate",
           gradientAccent: "from-purple-500/15",
@@ -197,7 +194,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 6.0% CB",
           title: "Up to 30% Off Fresh Outfits + £ 280 Cashback",
           subtitle: "Exclusive verified promo code on streetwear, dresses & footwear.",
-          promoCode: "ASOSUK30",
           rating: "4.8/5 Store Rating",
           successRate: "99.1% Success Rate",
           gradientAccent: "from-pink-500/15",
@@ -213,7 +209,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 5.0% CB",
           title: "Save £ 100 on Tech, Laptops & Appliances",
           subtitle: "Instant verified discount across computers, smartphones and TVs.",
-          promoCode: "CURRYS100",
           rating: "4.7/5 Store Rating",
           successRate: "97.8% Success Rate",
           gradientAccent: "from-blue-500/15",
@@ -229,7 +224,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 7.5% CB",
           title: "Buy 1 Get 1 Half Price + Extra £ 180 Cashback",
           subtitle: "Premium skincare, luxury perfumes and wellness essentials.",
-          promoCode: "BOOTSGLAM",
           rating: "4.9/5 Store Rating",
           successRate: "99.3% Success Rate",
           gradientAccent: "from-emerald-500/15",
@@ -245,7 +239,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 4.5% CB",
           title: "Flat 20% Off Toys, Home & Tech Deals",
           subtitle: "Save big on household appliances, furniture and garden items.",
-          promoCode: "ARGOS20",
           rating: "4.8/5 Store Rating",
           successRate: "98.2% Success Rate",
           gradientAccent: "from-amber-500/15",
@@ -267,7 +260,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 8.5% CB",
           title: "Flat 25% Off + Extra ₹450 Bank Cashback",
           subtitle: "Valid across mobiles, electronics, daily pantry & fashion.",
-          promoCode: "INSAVE25",
           rating: "4.9/5 Store Rating",
           successRate: "98.6% Success Rate",
           gradientAccent: "from-purple-500/15",
@@ -283,7 +275,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 7.0% CB",
           title: "Up to 60% Off Flash Deals + ₹300 Cashback",
           subtitle: "Exclusive verified coupon on smartphones, laptops and appliances.",
-          promoCode: "FLIPKART60",
           rating: "4.8/5 Store Rating",
           successRate: "98.1% Success Rate",
           gradientAccent: "from-blue-500/15",
@@ -299,7 +290,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 6.5% CB",
           title: "Flat ₹400 Off on Orders Above ₹1,499",
           subtitle: "Save on top apparel, sneakers, watches and beauty brands.",
-          promoCode: "MYNTRA400",
           rating: "4.9/5 Store Rating",
           successRate: "99.2% Success Rate",
           gradientAccent: "from-pink-500/15",
@@ -315,7 +305,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 5.0% CB",
           title: "Up to 50% Off First 3 Food Orders + Free Delivery",
           subtitle: "Delicious dining discounts and instant grocery essentials.",
-          promoCode: "SWIGGY50",
           rating: "4.8/5 Store Rating",
           successRate: "98.9% Success Rate",
           gradientAccent: "from-amber-500/15",
@@ -331,7 +320,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 8.0% CB",
           title: "Flat ₹500 Off on Trending Footwear & Clothes",
           subtitle: "Use verified voucher on international and indie fashion labels.",
-          promoCode: "AJIO500",
           rating: "4.7/5 Store Rating",
           successRate: "97.5% Success Rate",
           gradientAccent: "from-emerald-500/15",
@@ -353,7 +341,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 8.5% CB",
           title: "Flat 25% Off + Extra $45.00 Cashback",
           subtitle: "Prime eligible discounts on gadgets, home, electronics and apparel.",
-          promoCode: "USSAVE25",
           rating: "4.9/5 Store Rating",
           successRate: "98.6% Success Rate",
           gradientAccent: "from-purple-500/15",
@@ -369,7 +356,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 5.0% CB",
           title: "Up to 50% Off Rollbacks & Tech Deals",
           subtitle: "Extra savings on household essentials, electronics and groceries.",
-          promoCode: "WALMART20",
           rating: "4.8/5 Store Rating",
           successRate: "98.2% Success Rate",
           gradientAccent: "from-blue-500/15",
@@ -385,7 +371,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 4.5% CB",
           title: "Extra 20% Off Home, Kitchen & Apparel",
           subtitle: "Apply exclusive digital promo code at online checkout.",
-          promoCode: "TARGET20",
           rating: "4.8/5 Store Rating",
           successRate: "98.4% Success Rate",
           gradientAccent: "from-red-500/15",
@@ -401,7 +386,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 4.0% CB",
           title: "Save Up to $150 on Laptops, 4K TVs & Audio",
           subtitle: "Verified discount with manufacturer warranty and free store pickup.",
-          promoCode: "BBTECH15",
           rating: "4.7/5 Store Rating",
           successRate: "97.9% Success Rate",
           gradientAccent: "from-amber-500/15",
@@ -417,7 +401,6 @@ export function HeroSlidingBanners({
           cashbackTag: "Up to 7.0% CB",
           title: "Flat 20% Off Running Shoes & Sportswear",
           subtitle: "Score verified promo code on Jordan, Air Max and training gear.",
-          promoCode: "NIKEPRO20",
           rating: "4.9/5 Store Rating",
           successRate: "99.4% Success Rate",
           gradientAccent: "from-slate-500/15",
@@ -462,7 +445,6 @@ export function HeroSlidingBanners({
         cashbackTag: `Up to ${7.5 + (i % 3) * 0.5}% CB`,
         title: discountHeadlines[i % discountHeadlines.length],
         subtitle: `Valid across popular categories in ${country.name} with verified single-click coupon code.`,
-        promoCode: `${code}${cleanSlug || "SAVE"}25`,
         rating: "4.9/5 Store Rating",
         successRate: "98.6% Success Rate",
         gradientAccent:
@@ -581,9 +563,6 @@ export function HeroSlidingBanners({
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/20 font-mono text-xs sm:text-sm font-bold text-cyan-400">
-                        {slide.promoCode}
-                      </span>
                       <span className="px-3 py-1.5 rounded-xl bg-purple-700 text-white font-bold text-xs sm:text-sm">
                         Shop Now ↗
                       </span>

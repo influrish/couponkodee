@@ -46,6 +46,17 @@ The existing Worker `couponkodee` keeps its domain and GitHub build. In **Worker
 
 `MONGODB_URI` is no longer used by the Worker once `CMS_URL` is set; delete it from the Worker after verifying, so the database password lives only on Render.
 
+## Hiding coupon codes (`CODE_SECRET`)
+
+Without this setting, codes are sent to the browser as before. With it, pages carry only the last two characters; the full code is returned by `/reveal` after a click.
+
+1. Generate a long random value, for example `openssl rand -hex 32`. Do not commit it.
+2. **Cloudflare first:** Workers & Pages → `couponkodee` → Settings → Variables and Secrets → add `CODE_SECRET` as a **Secret**.
+3. Check that codes still show on the live site.
+4. **Then Render:** `couponkodee-cms` → Environment → add `CODE_SECRET` with the same value. This stops `/api/coupon-offers` returning codes to the public.
+
+The order matters: if Render has the secret and Cloudflare does not (or the values differ), the storefront receives no codes. Changing these settings does not touch the media disk.
+
 ## 4. Verify
 
 - `https://couponkodee.com/in` and a store page show live data

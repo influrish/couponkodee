@@ -1,3 +1,4 @@
+import { sealCodes } from "@/lib/code-seal"
 import { notFound } from "next/navigation"
 import Link from "@/components/localized-link"
 import { getDbStores } from "@/lib/db-stores"
@@ -122,7 +123,7 @@ export default async function CashbackPage() {
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               {dbCashbackOffers.map((offer) => (
-                <CashbackCard key={offer.id} offer={offer} />
+                <CashbackCard key={offer.id} offer={sealCodes(offer)} />
               ))}
             </div>
           </section>
@@ -142,7 +143,7 @@ export default async function CashbackPage() {
             </p>
           </div>
 
-          <CashbackExplorer stores={cashbackStores} />
+          <CashbackExplorer stores={sealCodes(cashbackStores)} />
         </section>
 
         {/* 5. Explainer, FAQs and guides (copy lives in lib/text.ts) */}

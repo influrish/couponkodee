@@ -29,7 +29,7 @@ function isProxiedToCms(pathname: string): boolean {
 /** Storefront pages: everything except the CMS, APIs, tracker, media, Next internals and static files. */
 export function isStorefrontPath(pathname: string): boolean {
   if (isAdminPath(pathname) || isProxiedToCms(pathname)) return false
-  if (pathname === "/api" || pathname === "/out" || pathname.startsWith("/_next/")) return false
+  if (pathname === "/api" || pathname === "/out" || pathname === "/reveal" || pathname.startsWith("/_next/")) return false
   return !/\.[^/]+$/.test(pathname)
 }
 

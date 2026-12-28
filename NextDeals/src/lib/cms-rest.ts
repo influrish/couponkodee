@@ -68,6 +68,12 @@ function buildUrl(baseUrl: string, path: string, query: Record<string, QueryValu
   return `${baseUrl}/api/${path}${queryString ? `?${queryString}` : ""}`
 }
 
+/** Lets the storefront server read coupon codes that are hidden from the public API. */
+function codeHeaders(): Record<string, string> {
+  const secret = process.env.CODE_SECRET?.trim()
+  return secret ? { "x-code-secret": secret } : {}
+}
+
 async function getJson<T>(url: string, extraHeaders: Record<string, string> = {}): Promise<T> {
   const response = await fetch(url, {
     headers: { Accept: "application/json", ...extraHeaders },
@@ -85,11 +91,11 @@ export function createRestPayloadClient(baseUrl: string) {
   return {
     find<T = any>({ collection, where, limit, sort, depth, page }: RestFindArgs): Promise<RestFindResult<T>> {
       const url = buildUrl(baseUrl, encodeURIComponent(collection), { where, limit, sort, depth, page })
-      return cachedRead(url, () => getJson(url))
+      return cachedRead(url, () => getJson(url, codeHeaders()))
     },
     findGlobal<T = any>({ slug, depth }: RestFindGlobalArgs): Promise<T> {
       const url = buildUrl(baseUrl, `globals/${encodeURIComponent(slug)}`, { depth })
-      return cachedRead(url, () => getJson(url))
+      return cachedRead(url, () => getJson(url, codeHeaders()))
     },
     /** Resolves the signed-in user from the visitor's own session cookie. */
     async auth({ headers }: { headers: Headers }): Promise<{ user: { id: string } | null }> {
