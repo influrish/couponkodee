@@ -1,5 +1,5 @@
 import { initialStores, getAllStores, StoreItem, StoreOffer, getStoreOffers, filterOffersByCashback, getStoreBySlug } from "@/lib/stores-data"
-import { getBrandLogo, withSuppliedLogo } from "@/lib/brand-logos"
+import { getBrandLogo, getSuppliedLogo, withSuppliedLogo } from "@/lib/brand-logos"
 import { getStoreCountries } from "@/lib/countries-data"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 
@@ -22,6 +22,23 @@ export function getCategoryLabel(cat?: string): string {
     default:
       return "All Categories"
   }
+}
+
+/**
+ * Supplied artwork wins over anything saved in the database, because older admin
+ * uploads can point to files that no longer exist.
+ */
+export function resolveStoreLogo(doc: any, slug: string): string {
+  const supplied = getSuppliedLogo(slug)
+  if (supplied) return supplied
+
+  const customUrl = typeof doc.customLogoUrl === "string" ? doc.customLogoUrl.trim() : ""
+  if (customUrl) return withSuppliedLogo(customUrl)
+  if (typeof doc.logo === "object" && doc.logo?.url) return doc.logo.url
+
+  const savedUrl = typeof doc.logoUrl === "string" ? doc.logoUrl.trim() : ""
+  if (savedUrl) return withSuppliedLogo(savedUrl)
+  return getBrandLogo(slug) || getBrandLogo(doc.name) || ""
 }
 
 /**
@@ -119,16 +136,7 @@ export async function getDbStores(isCashbackEnabled?: boolean): Promise<StoreIte
       const dbStores = result.docs.map((doc: any): StoreItem => {
         const storeSlug = String(doc.slug || "").toLowerCase().trim()
         const storeId = String(doc.id || doc._id || "")
-        let logoUrl = ""
-        if (typeof doc.customLogoUrl === "string" && doc.customLogoUrl.trim()) {
-          logoUrl = withSuppliedLogo(doc.customLogoUrl.trim())
-        } else if (typeof doc.logo === "object" && doc.logo?.url) {
-          logoUrl = doc.logo.url
-        } else if (typeof doc.logoUrl === "string" && doc.logoUrl.trim()) {
-          logoUrl = withSuppliedLogo(doc.logoUrl.trim())
-        } else {
-          logoUrl = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || ""
-        }
+        const logoUrl = resolveStoreLogo(doc, storeSlug)
 
         const rawStoreDbOffers = [
           ...(dbOffersBySlug.get(storeSlug) || []),
@@ -233,16 +241,7 @@ export async function getDbStoreBySlug(slug: string, isCashbackEnabled?: boolean
     if (storeResult.docs.length > 0) {
       const doc: any = storeResult.docs[0]
       const storeSlug = String(doc.slug || "").toLowerCase().trim()
-      let logoUrl = ""
-      if (typeof doc.customLogoUrl === "string" && doc.customLogoUrl.trim()) {
-        logoUrl = withSuppliedLogo(doc.customLogoUrl.trim())
-      } else if (typeof doc.logo === "object" && doc.logo?.url) {
-        logoUrl = doc.logo.url
-      } else if (typeof doc.logoUrl === "string" && doc.logoUrl.trim()) {
-        logoUrl = withSuppliedLogo(doc.logoUrl.trim())
-      } else {
-        logoUrl = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || ""
-      }
+      const logoUrl = resolveStoreLogo(doc, storeSlug)
 
       // Fetch dynamic offers from DB for this store
       const dbOffers: StoreOffer[] = []
@@ -439,10 +438,7 @@ export async function getDbPopularStores(isCashbackEnabled?: boolean): Promise<A
       return result.docs.map((doc: any) => {
         const storeSlug = String(doc.slug || "").toLowerCase().trim()
         const matched = allStores.find((s) => s.slug === storeSlug)
-        let logoUrl: string = getBrandLogo(storeSlug) || getBrandLogo(doc.name) || withSuppliedLogo(`/logos/${storeSlug}.svg`)
-        if (typeof doc.logo === "object" && doc.logo?.url) {
-          logoUrl = doc.logo.url
-        }
+        const logoUrl = resolveStoreLogo(doc, storeSlug)
 
         const count = matched ? (matched.offers?.length ?? matched.couponsCount ?? 0) : 0
 
