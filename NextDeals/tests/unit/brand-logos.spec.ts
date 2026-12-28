@@ -33,13 +33,25 @@ describe('brand logo resolution', () => {
 })
 
 describe('store logo priority', () => {
-  const uploaded = { logo: { url: '/api/media/file/walmart.png' } }
+  const url = '/api/media/file/walmart-new.png'
+  const newUpload = { logo: { url, updatedAt: '2026-12-29T10:00:00Z' } }
+  const lostUpload = { logo: { url, updatedAt: '2026-12-23T10:00:00Z' } }
 
-  it('uses the supplied artwork instead of an admin upload for the same brand', () => {
-    expect(resolveStoreLogo(uploaded, 'walmart-ca')).toBe('/logos/walmart.png')
+  it('shows a new admin upload instead of the bundled artwork', () => {
+    expect(resolveStoreLogo(newUpload, 'walmart-ca')).toBe(url)
   })
 
-  it('keeps the admin upload for a brand without supplied artwork', () => {
-    expect(resolveStoreLogo(uploaded, '2gud')).toBe('/api/media/file/walmart.png')
+  it('shows the bundled artwork when the only upload is a lost one', () => {
+    expect(resolveStoreLogo(lostUpload, 'walmart-ca')).toBe('/logos/walmart.png')
+  })
+
+  it('shows a new admin upload even when an old local logo path is saved', () => {
+    const store = { ...newUpload, customLogoUrl: '/logos/walmart.svg' }
+
+    expect(resolveStoreLogo(store, 'walmart')).toBe(url)
+  })
+
+  it('keeps the existing upload for a brand without bundled artwork', () => {
+    expect(resolveStoreLogo(lostUpload, '2gud')).toBe(url)
   })
 })
