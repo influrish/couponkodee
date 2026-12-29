@@ -11,6 +11,22 @@ export const SiteSettings: GlobalConfig = {
   },
   fields: [
     {
+      name: "accountsVisibility",
+      type: "radio",
+      label: "Sign In / Join Free Visibility",
+      defaultValue: "on",
+      required: true,
+      admin: {
+        description:
+          "OFF hides the Sign In and Join Free buttons and closes the /login and /signup pages. Existing accounts are kept, and admin login is not affected.",
+        layout: "horizontal",
+      },
+      options: [
+        { label: "ON - Show Sign In and Join Free (Default)", value: "on" },
+        { label: "OFF - Hide them from the public website", value: "off" },
+      ],
+    },
+    {
       name: "cashbackVisibility",
       type: "radio",
       label: "Cashback Visibility",

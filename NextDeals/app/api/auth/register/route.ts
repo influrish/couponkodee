@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit"
+import { getAccountsVisibility } from "@/lib/cms-settings"
 export const dynamic = "force-dynamic"
 
 export async function POST(req: NextRequest) {
@@ -9,6 +10,10 @@ export async function POST(req: NextRequest) {
       { error: "Too many sign-up attempts. Please try again later." },
       { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } }
     )
+  }
+
+  if (!(await getAccountsVisibility())) {
+    return NextResponse.json({ error: "Sign-up is currently closed." }, { status: 403 })
   }
 
   try {

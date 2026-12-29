@@ -13,7 +13,7 @@ import { StoreLogoProvider } from "@/components/store-logo-context"
 import { getDbStores } from "@/lib/db-stores"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { getHeaderData, getFooterData, getCashbackVisibility } from "@/lib/cms-settings"
+import { getHeaderData, getFooterData, getCashbackVisibility, getAccountsVisibility } from "@/lib/cms-settings"
 import { headers } from "next/headers"
 import Script from "next/script"
 import { COUNTRIES } from "@/lib/countries-data"
@@ -71,10 +71,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [headerData, footerData, isCashbackEnabled, stores] = await Promise.all([
+  const [headerData, footerData, isCashbackEnabled, areAccountsEnabled, stores] = await Promise.all([
     getHeaderData(),
     getFooterData(),
     getCashbackVisibility(),
+    getAccountsVisibility(),
     getDbStores(),
   ])
   // Only what the logo lookup needs, to keep the page payload small
@@ -109,7 +110,11 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
                   Skip to main content
                 </a>
                 <div className="min-h-screen flex flex-col overflow-x-clip w-full">
-                  <Header initialData={headerData} isCashbackEnabled={isCashbackEnabled} />
+                  <Header
+                    initialData={headerData}
+                    isCashbackEnabled={isCashbackEnabled}
+                    areAccountsEnabled={areAccountsEnabled}
+                  />
                   <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-clip outline-none">{children}</main>
                   <Footer initialData={footerData} isCashbackEnabled={isCashbackEnabled} />
                 </div>
