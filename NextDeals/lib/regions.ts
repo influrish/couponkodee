@@ -15,6 +15,13 @@ export const FALLBACK_REGION = "global"
 /** Paths that are never region-prefixed: CMS, APIs, tracking redirect, media. */
 const UNLOCALIZED_PREFIXES = ["/admin", "/api", "/out", "/media", "/_next"]
 
+// Apps that fetch a page only to draw a link preview card
+const LINK_PREVIEW_AGENTS = /whatsapp|facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|discordbot|skypeuripreview/i
+
+export function isLinkPreviewAgent(userAgent: string | null | undefined): boolean {
+  return LINK_PREVIEW_AGENTS.test(userAgent ?? "")
+}
+
 // ISO country codes that differ from our region codes
 const ISO_TO_REGION: Record<string, string> = { gb: "uk" }
 
