@@ -1,5 +1,6 @@
 "use client"
 
+import { BrandMark } from "@/components/brand-logo"
 import Link from "@/components/localized-link"
 import { useNewsletterSignup } from "@/components/use-newsletter-signup"
 
@@ -9,7 +10,12 @@ export function CouponModalSubscribe() {
 
   return (
     <div className="bg-violet-800 px-6 py-4 text-center text-white">
-      <p className="text-sm font-bold">Get the latest deal alerts from CouponKodee</p>
+      <p className="flex items-center justify-center gap-2 text-sm font-bold">
+        <span className="rounded-md bg-white p-1">
+          <BrandMark className="h-4" />
+        </span>
+        Get the latest deal alerts from CouponKodee
+      </p>
 
       {isSubscribed ? (
         <p role="status" className="mt-2 text-sm">You&apos;re subscribed. Watch your inbox for fresh deals.</p>

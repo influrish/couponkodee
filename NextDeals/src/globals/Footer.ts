@@ -43,7 +43,7 @@ export const Footer: GlobalConfig = {
           name: "customLogoUrl",
           type: "text",
           admin: {
-            description: "Optional URL for custom image logo (overrides text logo if provided)",
+            description: "Optional URL for a custom image logo (replaces the built-in CouponKodee logo)",
           },
         },
         {

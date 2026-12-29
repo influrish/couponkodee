@@ -192,6 +192,10 @@ export interface Store {
    */
   description: string;
   /**
+   * Regions that list this store. Leave empty to decide from the store's slug.
+   */
+  countries?: ('IN' | 'US' | 'UK' | 'AE' | 'CA' | 'AU' | 'SG' | 'DE')[] | null;
+  /**
    * 1-letter logo placeholder (e.g. 'A' for Amazon, 'F' for Flipkart)
    */
   initial?: string | null;
@@ -840,6 +844,7 @@ export interface StoresSelect<T extends boolean = true> {
   category?: T;
   categoryName?: T;
   description?: T;
+  countries?: T;
   initial?: T;
   logo?: T;
   customLogoUrl?: T;
@@ -1159,7 +1164,7 @@ export interface Header {
      */
     brandHighlight: string;
     /**
-     * Optional URL for custom image logo (overrides text logo if provided)
+     * Optional URL for a custom image logo (replaces the built-in CouponKodee logo)
      */
     customLogoUrl?: string | null;
   };
@@ -1240,7 +1245,7 @@ export interface Footer {
     brandHighlight: string;
     tagline?: string | null;
     /**
-     * Optional URL for custom image logo (overrides text logo if provided)
+     * Optional URL for a custom image logo (replaces the built-in CouponKodee logo)
      */
     customLogoUrl?: string | null;
     bio: string;
@@ -1371,12 +1376,6 @@ export interface SiteSetting {
         }[]
       | null;
   };
-  offersByCategory?: {
-    enabled?: boolean | null;
-    title?: string | null;
-    cardsPerTab?: number | null;
-    hiddenCategories?: ('fashion' | 'electronics' | 'food' | 'travel' | 'beauty' | 'home' | 'grocery')[] | null;
-  };
   howItWorks?: {
     kicker?: string | null;
     title?: string | null;
@@ -1389,6 +1388,24 @@ export interface SiteSetting {
           id?: string | null;
         }[]
       | null;
+  };
+  /**
+   * Tabs come from each store's Category. Offers come from Stores, Coupon Offers and Deals, so editing those updates this section.
+   */
+  offersByCategory?: {
+    /**
+     * Show this section on the homepage
+     */
+    enabled?: boolean | null;
+    title?: string | null;
+    /**
+     * Offer cards shown under each category tab (3 to 12)
+     */
+    cardsPerTab?: number | null;
+    /**
+     * Categories to leave out of the tabs
+     */
+    hiddenCategories?: ('fashion' | 'electronics' | 'food' | 'travel' | 'beauty' | 'home' | 'grocery')[] | null;
   };
   faqs?: {
     title?: string | null;
@@ -1605,6 +1622,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               description?: T;
               id?: T;
             };
+      };
+  offersByCategory?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        cardsPerTab?: T;
+        hiddenCategories?: T;
       };
   faqs?:
     | T

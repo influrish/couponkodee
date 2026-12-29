@@ -1,4 +1,5 @@
 /* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
+import { BRAND_ASSETS } from '../../lib/brand-assets'
 import config from '@payload-config'
 import '@payloadcms/next/css'
 import type { ServerFunctionClient } from 'payload'
@@ -38,7 +39,7 @@ export default async function PayloadLayout({ children }: { children: React.Reac
           <div style={{ maxWidth: '640px', width: '100%', backgroundColor: '#131c2e', border: '1px solid #1e293b', borderRadius: '1rem', padding: '2rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand-mark.svg" alt="" width={40} height={40} style={{ borderRadius: '0.5rem' }} />
+              <img src={BRAND_ASSETS.mark.src} alt="" width={40} height={31} />
               <div>
                 <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700', color: '#ffffff' }}>CouponKodee Admin Portal</h1>
                 <p style={{ margin: 0, fontSize: '0.875rem', color: '#94a3b8' }}>Cloudflare Edge &amp; Payload CMS Configuration</p>

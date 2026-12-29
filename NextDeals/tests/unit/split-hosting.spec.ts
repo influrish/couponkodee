@@ -36,7 +36,7 @@ describe("resolveSplitRoute on the CMS server", () => {
     expect(resolveSplitRoute("/", "", CMS)).toEqual({ action: "redirect", url: "https://couponkodee.com" })
   })
 
-  it.each(["/admin", "/api/health", "/media/a.svg", "/out", "/brand-mark.svg"])("keeps serving %s", (path) => {
+  it.each(["/admin", "/api/health", "/media/a.svg", "/out", "/brand/mark.png"])("keeps serving %s", (path) => {
     expect(resolveSplitRoute(path, "", CMS)).toEqual({ action: "none" })
   })
 })

@@ -43,14 +43,14 @@
     <text x="245" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">🇦🇪 AE</text>
   </g>
 
-  <!-- Brand Name & Kicker -->
+  <!-- Brand Name &amp; Kicker -->
   <text x="60" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="900" fill="#A5B4FC" letter-spacing="3" text-transform="uppercase">
-    NOON UAE &bull; YELLOW FRIDAY & MEGA DEALS
+    NOON UAE &#8226; YELLOW FRIDAY &amp; MEGA DEALS
   </text>
 
   <!-- Main Promo Headline -->
   <text x="60" y="215" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" filter="url(#shadow)" letter-spacing="-0.5">
-    Up to 70% Off Electronics, Fashion & Fragrances
+    Up to 70% Off Electronics, Fashion &amp; Fragrances
   </text>
 
   <!-- Subtitle Explainer -->
@@ -64,7 +64,7 @@
     <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1">VERIFIED COUPON CODE</text>
     <text x="24" y="56" font-family="monospace, monospace" font-size="22" font-weight="900" fill="#38BDF8" letter-spacing="3">AESAVE25</text>
 
-    <!-- Copy & Shop Action Pill -->
+    <!-- Copy &amp; Shop Action Pill -->
     <rect x="220" y="14" width="125" height="42" rx="14" fill="url(#goldPill)" />
     <text x="282" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">SHOP NOW ↗</text>
   </g>
@@ -72,7 +72,7 @@
   <!-- Bottom Guarantee Badges -->
   <g transform="translate(60, 445)">
     <text font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#CBD5E1">
-      ✓ 100% Verified Today  &bull;  ⚡ Instant Single-Click Activation  &bull;  🛡️ Official Merchant Link
+      ✓ 100% Verified Today  &#8226;  ⚡ Instant Single-Click Activation  &#8226;  🛡️ Official Merchant Link
     </text>
   </g>
 

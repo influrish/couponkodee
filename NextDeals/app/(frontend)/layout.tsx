@@ -1,3 +1,4 @@
+import { BRAND_ASSETS } from "@/lib/brand-assets"
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 // Self-hosted variable font: no runtime request to Google, works offline, and
@@ -59,7 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_ORIGIN),
     ...buildPageMetadata("home", region, true),
     alternates: { canonical: regionUrl(region, path), languages },
-    icons: { icon: [{ url: "/brand-mark.svg", type: "image/svg+xml" }] },
+    icons: {
+      icon: [
+        { url: BRAND_ASSETS.favicon, sizes: "48x48" },
+        { url: BRAND_ASSETS.icon, type: "image/png", sizes: "192x192" },
+      ],
+      apple: BRAND_ASSETS.appleIcon,
+    },
   }
 }
 
