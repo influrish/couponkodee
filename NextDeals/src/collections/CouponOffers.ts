@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload"
 import { canReadCodes, publicContentAccess } from "../access/roles"
+import { countriesField } from "../fields/countries"
 
 export const CouponOffers: CollectionConfig = {
   slug: "coupon-offers",
@@ -81,6 +82,7 @@ export const CouponOffers: CollectionConfig = {
         description: "Discount badge text (e.g. '20% OFF', 'FLAT ₹500')",
       },
     },
+    countriesField("Regions that show this offer. Leave empty to follow the store."),
     {
       name: "affiliateUrl",
       type: "text",

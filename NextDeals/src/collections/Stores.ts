@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload"
-import { COUNTRIES } from "../../lib/countries-data"
 import { publicContentAccess } from "../access/roles"
+import { countriesField } from "../fields/countries"
 
 export const Stores: CollectionConfig = {
   slug: "stores",
@@ -61,15 +61,7 @@ export const Stores: CollectionConfig = {
         description: "Full store description, savings overview and shopping tips",
       },
     },
-    {
-      name: "countries",
-      type: "select",
-      hasMany: true,
-      options: COUNTRIES.filter((c) => c.code !== "GLOBAL").map((c) => ({ label: c.name, value: c.code })),
-      admin: {
-        description: "Regions that list this store. Leave empty to decide from the store's slug.",
-      },
-    },
+    countriesField("Regions that list this store. Leave empty to decide from the store's slug."),
     {
       name: "initial",
       type: "text",

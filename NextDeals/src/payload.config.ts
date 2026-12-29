@@ -1,3 +1,4 @@
+import { bulkImportEndpoint } from './endpoints/bulk-import'
 import { BRAND_ASSETS } from '../lib/brand-assets'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import {
@@ -57,11 +58,19 @@ export default buildConfig({
         Logo: '/components/admin/AdminBrand#AdminLogo',
         Icon: '/components/admin/AdminBrand#AdminIcon',
       },
+      afterNavLinks: ['/components/admin/BulkUploadLink#BulkUploadLink'],
+      views: {
+        bulkUpload: {
+          Component: '/components/admin/BulkUploadView#BulkUploadView',
+          path: '/bulk-upload',
+        },
+      },
     },
     importMap: {
       baseDir: dirname ? path.resolve(dirname) : process.cwd(),
     },
   },
+  endpoints: [bulkImportEndpoint],
   collections: [
     Users,
     Stores,
