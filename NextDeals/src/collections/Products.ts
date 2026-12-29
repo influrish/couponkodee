@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload"
 import { publicContentAccess } from "../access/roles"
+import { countriesField } from "../fields/countries"
 
 export const Products: CollectionConfig = {
   slug: "products",
@@ -131,6 +132,7 @@ export const Products: CollectionConfig = {
         },
       ],
     },
+    countriesField("Regions that show this offer. Leave empty to follow the store."),
     {
       name: "affiliateUrl",
       type: "text",

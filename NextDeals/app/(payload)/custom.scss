@@ -155,3 +155,58 @@ html[data-theme='dark'] .ck-wordmark--on-light,
 html:not([data-theme='dark']) .ck-wordmark--on-dark {
   display: none;
 }
+
+/* Bulk Upload page */
+.ck-bulk {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 56rem;
+  padding-block: 1.5rem;
+
+  p {
+    margin: 0;
+  }
+  label,
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+  select,
+  input {
+    padding: 0.5rem;
+    color: var(--theme-text);
+    background: var(--theme-input-bg);
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 4px;
+  }
+  .ck-bulk__actions {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+  .ck-bulk__actions .btn {
+    margin: 0;
+    padding: 0.6rem 1.25rem;
+  }
+  .ck-bulk__error,
+  tr[data-status='error'] td {
+    color: var(--theme-error-500);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  caption {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid var(--theme-elevation-100);
+  }
+}

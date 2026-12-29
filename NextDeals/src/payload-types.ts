@@ -343,6 +343,10 @@ export interface CouponOffer {
    */
   discount: string;
   /**
+   * Regions that show this offer. Leave empty to follow the store.
+   */
+  countries?: ('IN' | 'US' | 'UK' | 'AE' | 'CA' | 'AU' | 'SG' | 'DE')[] | null;
+  /**
    * Direct tracking link with your affiliate tags
    */
   affiliateUrl: string;
@@ -433,6 +437,10 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Regions that show this offer. Leave empty to follow the store.
+   */
+  countries?: ('IN' | 'US' | 'UK' | 'AE' | 'CA' | 'AU' | 'SG' | 'DE')[] | null;
   /**
    * Affiliate link to the product
    */
@@ -876,6 +884,7 @@ export interface CouponOffersSelect<T extends boolean = true> {
   category?: T;
   code?: T;
   discount?: T;
+  countries?: T;
   affiliateUrl?: T;
   expiresAt?: T;
   isVerified?: T;
@@ -915,6 +924,7 @@ export interface ProductsSelect<T extends boolean = true> {
         alt?: T;
         id?: T;
       };
+  countries?: T;
   affiliateUrl?: T;
   merchant?: T;
   features?:

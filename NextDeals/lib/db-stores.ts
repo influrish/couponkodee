@@ -3,6 +3,10 @@ import { getBrandLogo, getSuppliedLogo, withSuppliedLogo } from "@/lib/brand-log
 import { getStoreCountries } from "@/lib/countries-data"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 
+// High enough for bulk uploads; rows past a limit would silently not show
+const MAX_STORES = 2000
+const MAX_OFFERS = 5000
+
 export function getCategoryLabel(cat?: string): string {
   switch (cat) {
     case "fashion":
@@ -66,16 +70,16 @@ export async function getDbStores(isCashbackEnabled?: boolean): Promise<StoreIte
       where: {
         isActive: { equals: true },
       },
-      limit: 300,
+      limit: MAX_STORES,
       sort: ["-sortOrder", "name"],
     })
 
     if (result.docs.length > 0) {
       // Fetch DB active offers to map exact counts
       const [couponDocs, productDocs, cashbackDocs] = await Promise.all([
-        payload.find({ collection: "coupon-offers", where: { isActive: { equals: true } }, limit: 500 }).catch(() => ({ docs: [] })),
-        payload.find({ collection: "products", where: { "status.isActive": { equals: true } }, limit: 500 }).catch(() => ({ docs: [] })),
-        payload.find({ collection: "cashback-offers", where: { isActive: { equals: true } }, limit: 500 }).catch(() => ({ docs: [] })),
+        payload.find({ collection: "coupon-offers", where: { isActive: { equals: true } }, limit: MAX_OFFERS }).catch(() => ({ docs: [] })),
+        payload.find({ collection: "products", where: { "status.isActive": { equals: true } }, limit: MAX_OFFERS }).catch(() => ({ docs: [] })),
+        payload.find({ collection: "cashback-offers", where: { isActive: { equals: true } }, limit: MAX_OFFERS }).catch(() => ({ docs: [] })),
       ])
 
       const dbOffersBySlug = new Map<string, StoreOffer[]>()
