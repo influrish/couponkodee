@@ -238,6 +238,83 @@
     aspect-ratio: 2.4 / 1;
   }
 
+  /* Full-width banner carousel: 1, 2 or 3 cards per view.
+     Keep the breakpoints in step with useSlidesPerView. */
+  .hero-carousel {
+    --per-view: 1;
+    --slide-gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-carousel {
+      --per-view: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-carousel {
+      --per-view: 3;
+      --slide-gap: 0.75rem;
+    }
+  }
+
+  /* The negative margin cancels the outer half-gaps of the first and last card */
+  .hero-carousel-track {
+    margin-inline: calc(var(--slide-gap) / -2);
+    transform: translateX(calc(var(--slide-index) * -100% / var(--per-view)));
+  }
+
+  .hero-carousel-slide {
+    flex: 0 0 calc(100% / var(--per-view));
+    padding-inline: calc(var(--slide-gap) / 2);
+  }
+
+  /* Auto-sliding coupon rows. Items carry the spacing as padding so that
+     half the track is exactly one loop. */
+  .coupon-marquee-row {
+    overflow: hidden;
+  }
+  .coupon-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: coupon-marquee linear infinite;
+  }
+  .coupon-marquee-item {
+    display: flex;
+    flex-direction: column;
+    width: 11.5rem;
+    padding: 0.375rem;
+  }
+  @media (min-width: 640px) {
+    .coupon-marquee-item {
+      width: 19rem;
+      padding: 0.625rem;
+    }
+  }
+  .coupon-marquee-row:hover .coupon-marquee-track,
+  .coupon-marquee-row:focus-within .coupon-marquee-track,
+  .coupon-marquee--paused .coupon-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes coupon-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* No motion: each row becomes a normal swipeable list */
+  @media (prefers-reduced-motion: reduce) {
+    .coupon-marquee-row {
+      overflow-x: auto;
+    }
+    .coupon-marquee-track {
+      animation: none;
+    }
+    .coupon-marquee-repeat,
+    .coupon-marquee-toggle {
+      display: none !important;
+    }
+  }
+
   /* Homepage store tile (desktop variant applied with sm:store-card) */
   .store-card {
     display: flex;

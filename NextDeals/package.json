@@ -17,6 +17,7 @@
     "seed": "tsx scripts/seed-complete-database.ts",
     "seed:payload": "tsx scripts/seed-payload-mongodb.ts",
     "seed:sample": "tsx scripts/seed-sample-offers.ts",
+    "seed:regional-stores": "tsx scripts/seed-regional-stores.ts",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "test": "pnpm run test:unit && pnpm run test:int && pnpm run test:e2e",

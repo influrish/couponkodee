@@ -279,7 +279,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <div className="couponkodee-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(buildSiteGraph(region)) }} />
       {/* 1. HERO SECTION (Dynamic by Country & CMS) */}
-      <HomeHero searchTerm={searchTerm} heroSettings={sealCodes(siteSettings.hero)} />
+      <HomeHero heroSettings={sealCodes(siteSettings.hero)} />
 
       {/* 2, 4, 5, 6: REGIONAL STORES, COUPONS, CASHBACK & DEALS (Dynamic by Country) */}
       <HomeDynamicContent

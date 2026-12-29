@@ -7,7 +7,7 @@ import { CountryFlag } from "@/components/country-flag"
 import { isEntityInCountry } from "@/lib/countries-data"
 import type { StoreItem } from "@/lib/stores-data"
 import { getStoreOffers } from "@/lib/store-offers"
-import { CouponCard } from "@/components/coupon-card"
+import { CouponMarquee } from "@/components/coupon-marquee"
 import { CashbackCard } from "@/components/cashback-card"
 import { DealCard } from "@/components/deal-card"
 import { StoreOfferCard } from "@/components/store-offer-card"
@@ -21,8 +21,11 @@ import {
   Zap,
 } from "lucide-react"
 import { useCashbackVisibility } from "@/components/cashback-context"
+import { createUniqueFilter } from "@/lib/unique-offers"
 import { PopularStores } from "@/components/popular-stores"
 import { OffersByCategory } from "@/components/offers-by-category"
+
+const MAX_HOME_COUPONS = 16
 
 interface HomeDynamicContentProps {
   allStores: StoreItem[]
@@ -49,9 +52,12 @@ export function HomeDynamicContent({
 
   // 1. Stores operating in active region
   const regionalStores = useMemo(() => {
-    return allStores.filter((store) =>
+    const inRegion = allStores.filter((store) =>
       isEntityInCountry(store.countries, store.slug, country.code)
     )
+    // The global view lists every region, so show each brand name once
+    const isNewName = createUniqueFilter()
+    return inRegion.filter((store) => isNewName(store.name.toLowerCase()))
   }, [allStores, country.code])
 
   // 2. Coupons valid in active region
@@ -64,10 +70,10 @@ export function HomeDynamicContent({
     const seenCodes = new Set(list.map((c) => `${c.merchant?.toLowerCase()}::${c.code || c.title}`))
 
     for (const store of regionalStores) {
-      if (list.length >= 8) break
+      if (list.length >= MAX_HOME_COUPONS) break
       const offers = getStoreOffers(store)
       for (const o of offers) {
-        if (list.length >= 8) break
+        if (list.length >= MAX_HOME_COUPONS) break
         const key = `${store.name.toLowerCase()}::${o.code || o.title}`
         if ((o.type === "coupon" || o.code) && !seenCodes.has(key)) {
           seenCodes.add(key)
@@ -86,7 +92,7 @@ export function HomeDynamicContent({
       }
     }
 
-    return list.slice(0, 8)
+    return list.slice(0, MAX_HOME_COUPONS)
   }, [initialCoupons, regionalStores, country.code])
 
   // 3. Cashback Offers valid in active region
@@ -147,7 +153,9 @@ export function HomeDynamicContent({
     )
 
     const list = [...directMatches]
-    const seenTitles = new Set(list.map((d) => `${(d.merchant || "").toLowerCase()}::${d.title?.toLowerCase()}`))
+    // One product can arrive twice: as a featured deal and as a store offer
+    const isNewDeal = createUniqueFilter()
+    list.forEach((d) => isNewDeal(String(d.id), `${(d.merchant || "").toLowerCase()}::${d.title?.toLowerCase()}`))
 
     for (const store of regionalStores) {
       if (list.length >= 8) break
@@ -155,8 +163,7 @@ export function HomeDynamicContent({
       const topDeal = offers.find((o) => o.type === "deal") || offers[0]
       if (topDeal) {
         const key = `${store.name.toLowerCase()}::${topDeal.title.toLowerCase()}`
-        if (!seenTitles.has(key)) {
-          seenTitles.add(key)
+        if (isNewDeal(String(topDeal.id), key)) {
           list.push({
             id: topDeal.id,
             title: topDeal.title,
@@ -195,11 +202,7 @@ export function HomeDynamicContent({
           </div>
 
           {regionalCoupons.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-              {regionalCoupons.map((coupon: any) => (
-                <CouponCard key={coupon.id} coupon={coupon} />
-              ))}
-            </div>
+            <CouponMarquee coupons={regionalCoupons} />
           ) : (
             <div className="empty-deals">
               No coupons found for {country.name}. Try browsing our global stores or search another keyword.

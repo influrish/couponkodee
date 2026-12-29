@@ -169,7 +169,7 @@ export function PopularStores({ stores, title }: PopularStoresProps) {
           <FeaturedStore store={featured} />
         </div>
 
-        <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:col-start-2 lg:row-start-1 lg:grid-cols-5">
+        <ul className="grid grid-cols-3 content-start gap-2.5 sm:grid-cols-4 sm:gap-3 lg:col-start-2 lg:row-start-1 lg:grid-cols-5">
             {visible.map((store, index) => (
               <li
                 key={store.slug}

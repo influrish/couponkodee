@@ -1,3 +1,4 @@
+import { BRAND_ASSETS } from '../lib/brand-assets'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import {
   lexicalEditor,
@@ -49,7 +50,7 @@ export default buildConfig({
     autoLogin: false,
     meta: {
       titleSuffix: ' | CouponKodee Admin',
-      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand-mark.svg' }],
+      icons: [{ rel: 'icon', type: 'image/png', url: BRAND_ASSETS.icon }],
     },
     components: {
       graphics: {

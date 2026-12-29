@@ -1,3 +1,4 @@
+import { BRAND_ASSETS } from "./brand-assets"
 import { SITE_ORIGIN } from "@/lib/site-url"
 
 /** Brand facts used in Organization/WebSite JSON-LD. Only add facts that are true and public. */
@@ -18,7 +19,7 @@ export function buildSiteGraph(region: string) {
         "@id": `${SITE_ORIGIN}/#organization`,
         name: BRAND.name,
         url: SITE_ORIGIN,
-        logo: `${SITE_ORIGIN}/brand-mark.svg`,
+        logo: `${SITE_ORIGIN}${BRAND_ASSETS.icon}`,
         description: BRAND.description,
       },
       {
@@ -48,7 +49,7 @@ const ORGANIZATION_REFERENCE = {
   "@type": "Organization",
   name: BRAND.name,
   url: SITE_ORIGIN,
-  logo: `${SITE_ORIGIN}/brand-mark.svg`,
+  logo: `${SITE_ORIGIN}${BRAND_ASSETS.icon}`,
 }
 
 export interface BreadcrumbEntry {

@@ -149,3 +149,9 @@
   letter-spacing: -0.01em;
   font-weight: 700;
 }
+
+/* Admin login wordmark follows the light or dark theme */
+html[data-theme='dark'] .ck-wordmark--on-light,
+html:not([data-theme='dark']) .ck-wordmark--on-dark {
+  display: none;
+}
