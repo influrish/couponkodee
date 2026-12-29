@@ -25,9 +25,10 @@ import { HeaderData, defaultHeaderData } from "@/lib/cms-types"
 interface HeaderProps {
   initialData?: HeaderData
   isCashbackEnabled?: boolean
+  areAccountsEnabled?: boolean
 }
 
-export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderProps) {
+export function Header({ initialData, isCashbackEnabled: propCashback, areAccountsEnabled = true }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const { user, logout } = useAuth()
@@ -340,7 +341,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                     </div>
                   )}
                 </div>
-              ) : (
+              ) : areAccountsEnabled ? (
                 /* User is Logged Out: Auth Buttons */
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
@@ -356,7 +357,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                     {features.signupLabel || "Join Free"}
                   </Link>
                 </div>
-              )}
+              ) : null}
 
               {/* Mobile Hamburger Toggle */}
               <button
@@ -460,7 +461,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                     </button>
                   </div>
                 </div>
-              ) : (
+              ) : areAccountsEnabled ? (
                 <div className="flex gap-2">
                   <Link
                     href="/login"
@@ -477,7 +478,7 @@ export function Header({ initialData, isCashbackEnabled: propCashback }: HeaderP
                     {features.signupLabel || "Join Free"}
                   </Link>
                 </div>
-              )}
+              ) : null}
             </div>
           </div>
         )}

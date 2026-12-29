@@ -17,6 +17,24 @@ export const REGION_WORDING: Record<string, { in: string; adjective: string }> =
   GLOBAL: { in: "worldwide", adjective: "global" },
 }
 
+/** Brands named on a country's home page link preview (WhatsApp, iMessage, LinkedIn...). */
+export const SHARE_BRANDS: Record<string, string[]> = {
+  IN: ["MakeMyTrip", "JioMart", "Tata CLiQ"],
+  US: ["Amazon", "Walmart", "Target"],
+  UK: ["Amazon", "ASOS", "Currys"],
+  AE: ["Amazon", "Noon", "Namshi"],
+  CA: ["Amazon", "Walmart", "Best Buy"],
+  AU: ["Amazon", "Woolworths", "JB Hi-Fi"],
+  SG: ["Shopee", "Lazada", "Amazon"],
+  DE: ["Amazon", "Zalando", "MediaMarkt"],
+  GLOBAL: ["Amazon", "Nike", "AliExpress", "eBay", "Booking.com"],
+}
+
+export const SHARE_COPY = {
+  title: (where: string) => `${BRAND} | Coupons & Deals ${where}`,
+  description: (brands: string[]) => `Verified codes and deals from ${brands.join(", ")} and more.`,
+}
+
 export interface MetaContext {
   /** "in India", or "worldwide" for the global region */
   where: string

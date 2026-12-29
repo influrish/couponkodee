@@ -4,7 +4,14 @@ import { COUNTRIES } from "@/lib/countries-data"
 import { getCashbackVisibility } from "@/lib/cms-settings"
 import { DEFAULT_REGION } from "@/lib/regions"
 import { SITE_ORIGIN } from "@/lib/site-url"
-import { PAGE_COPY, REGION_WORDING, type MetaContext, type PageKey } from "@/lib/text"
+import {
+  PAGE_COPY,
+  REGION_WORDING,
+  SHARE_BRANDS,
+  SHARE_COPY,
+  type MetaContext,
+  type PageKey,
+} from "@/lib/text"
 
 const PAGE_PATHS: Record<PageKey, string> = {
   home: "",
@@ -24,7 +31,7 @@ const PAGE_PATHS: Record<PageKey, string> = {
 
 /** Default 1200x630 share image used on every page until a page sets its own. */
 const SOCIAL_IMAGE = {
-  url: `${SITE_ORIGIN}/og-default.png`,
+  url: `${SITE_ORIGIN}/og-share.png`,
   width: 1200,
   height: 630,
   alt: "CouponKodee: verified coupon codes and deals",
@@ -67,16 +74,27 @@ export async function getRequestMetaContext(cashback: boolean): Promise<MetaCont
   return buildMetaContext(region, cashback)
 }
 
+/** Home page links are what people share, so they get their own short, brand-led preview. */
+function buildShareText({ countryCode, isGlobal, where }: MetaContext) {
+  const country = COUNTRIES.find((c) => c.code === countryCode)
+  const brands = SHARE_BRANDS[countryCode] ?? (country?.popularStores ?? []).slice(0, 3)
+  return {
+    title: SHARE_COPY.title(isGlobal ? "Worldwide" : where),
+    description: SHARE_COPY.description(brands),
+  }
+}
+
 /** Title, description and social preview for a page in one region. Canonical and hreflang come from the layout. */
 export function buildPageMetadata(page: PageKey, region: string, cashback: boolean): Metadata {
   const copy = PAGE_COPY[page]
   const context = buildMetaContext(region, cashback)
   const title = copy.title(context)
   const description = copy.description(context)
+  const share = page === "home" ? buildShareText(context) : { title, description }
   return {
     title,
     description,
-    ...buildSocialPreview(title, description, `${SITE_ORIGIN}/${region}${PAGE_PATHS[page]}`),
+    ...buildSocialPreview(share.title, share.description, `${SITE_ORIGIN}/${region}${PAGE_PATHS[page]}`),
   }
 }
 

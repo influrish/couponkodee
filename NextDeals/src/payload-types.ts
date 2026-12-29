@@ -1336,6 +1336,10 @@ export interface Footer {
 export interface SiteSetting {
   id: string;
   /**
+   * OFF hides the Sign In and Join Free buttons and closes the /login and /signup pages. Existing accounts are kept, and admin login is not affected.
+   */
+  accountsVisibility: 'on' | 'off';
+  /**
    * Controls whether cashback functionality, sections, rates, badges, tabs, and routes are shown or completely hidden on the public website. Default is OFF.
    */
   cashbackVisibility: 'off' | 'on';
@@ -1584,6 +1588,7 @@ export interface FooterSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  accountsVisibility?: T;
   cashbackVisibility?: T;
   appearance?:
     | T

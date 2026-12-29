@@ -164,6 +164,23 @@ export async function getCashbackVisibility(): Promise<boolean> {
   return false
 }
 
+/** Sign In / Join Free stay visible unless an admin turns them off. */
+export async function getAccountsVisibility(): Promise<boolean> {
+  try {
+    const { getPayloadClient } = await import("@/src/lib/payload")
+    const payload = await getPayloadClient()
+    const globalData = await payload.findGlobal({
+      slug: "site-settings",
+    })
+
+    return (globalData as any)?.accountsVisibility !== "off"
+  } catch (err) {
+    console.warn("Unable to fetch site-settings global for account visibility:", err)
+  }
+
+  return true
+}
+
 export async function getSiteSettingsData(): Promise<SiteSettingsData> {
   try {
     const { getPayloadClient } = await import("@/src/lib/payload")

@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server"
 import {
   DEFAULT_REGION,
+  FALLBACK_REGION,
   REGION_COOKIE,
   countryCodeToRegion,
+  isLinkPreviewAgent,
   isRegionSlug,
   regionFromIsoCountry,
   regionToCountryCode,
@@ -41,6 +43,14 @@ export function middleware(req: NextRequest) {
       res.cookies.set(REGION_COOKIE, countryCode, { path: "/", maxAge: ONE_YEAR, sameSite: "lax" })
     }
     return res
+  }
+
+  // A shared link to the bare domain shows the worldwide card, whatever the sender's country
+  if (pathname === "/" && isLinkPreviewAgent(req.headers.get("user-agent"))) {
+    const headers = new Headers(req.headers)
+    headers.set("x-region", FALLBACK_REGION)
+    headers.set("x-pathname", "/")
+    return NextResponse.rewrite(req.nextUrl.clone(), { request: { headers } })
   }
 
   const saved = req.cookies.get(REGION_COOKIE)?.value
